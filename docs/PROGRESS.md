@@ -103,6 +103,15 @@ DAY 5 GATE: PASSED (A/B on the same 10 questions with numbers; no uncited answer
 - + bge-reranker-base on hybrid top-100: nDCG 0.3950ᵃ (sig. vs hybrid) / MRR 0.5684 / MRR(rel=3) 0.3836 / R@10 0.43;
   better 48, worse 29; 0.64 s/query rerank cost -> ADOPTED (new bar: 0.3950). Paper's distilled reranker NOT used
   (trained on the corpus's distillation set; overlap with Eval100 unverified -> possible leakage)
+- Spot-check (scripts/spot_check_passages.py, seed 6): 12,604 instruments indexed; 5/5 URLs resolve;
+  text match 85-96% of 5-word sequences vs legislation.gov.uk LATEST (revised) text. First checker (char
+  snippets) wrongly failed: CLML stores <Pnumber>1</Pnumber>, corpus has rendered "(1)"/"25.—".
+  Findings: corpus = revised text but NO version date recorded -> Statute must fetch dct:valid at answer time
+  (Day 7, reuse fetch.py); some passages are editorial/revoked notices ("F1 ... revoked") -> filter (Day 8).
+DAY 6 GATE: PASSED (20+ instruments: 12,604; 5 passages spot-checked vs source/URL/version; nDCG@10 0.3950 vs
+BM25 0.2781 and MRR@10 0.5684 vs 0.4208, each stage significant vs the previous adopted system)
+Next (Day 7, Huyen Ch. 6 agents): wire retrieval -> answer; citation verifier (version date fetch, support check);
+"no provision found" path; 20 answers checked by hand
 
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 

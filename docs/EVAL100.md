@@ -95,5 +95,7 @@ Otherwise the change is reverted and the reason written in `docs/PROGRESS.md`.
 1. **Decided 2026-12-01 (user):** Statute retrieves over the UK-StatuteCorpus passages (124,796).
    Our Day 2 fetcher/parser is reused to verify citations (version date, later amendments) against
    legislation.gov.uk, not as the retrieval index.
-2. Version date per passage: derive from `source_url` (`/made` = as made) and verify against
-   legislation.gov.uk before citing; flag passages whose version is unclear.
+2. Version date per passage: measured on Day 6 — corpus text matches legislation.gov.uk's **latest
+   revised** text (85–96% of 5-word sequences on 5 spot-checked passages), but the corpus does not
+   record which date's version it holds. Citations must fetch the provision's `dct:valid` at answer time.
+3. Some passages are editorial notices (e.g. "F1 … Regulations revoked") rather than law — must not be cited.
