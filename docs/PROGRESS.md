@@ -17,5 +17,24 @@ Moved (2026-12-01, user's choice): repo now in C:\Users\himal\OneDrive\Desktop\P
 Broke / fixed:
 - WSL2 "Virtual Machine Platform" off -> wsl --install --no-distribution + reboot
 - PowerShell->wsl quoting mangled git config -> run commands from .sh files
-Next (Day 2): SPEC.md; tokens/context/sampling; choose 7-8B model; legislation.gov.uk /data.xml fetcher; ingest 3 Acts
+## Day 2 — 2026-12-01 — Spec + ingest (block 1)
+Done:
+- SPEC.md v0.1 drafted (awaiting user review)
+- src/statute/fetch.py: whole-Act /data.xml -> data/raw/<act>/<dct:valid>.xml + .json sidecar (url, sha256, licence)
+- src/statute/clml.py: CLML -> provisions JSONL (stable ID, citation, title, heading path, text, url,
+  version_url, version_date, extent, status, unapplied-effects flag)
+- 3 Acts: CRA 2015 c.15 (434, v2026-10-29), EqA 2010 c.15 (561, v2026-10-30), ERA 1996 c.18 (527, v2026-10-30)
+  = 1522 provisions, 1522 unique IDs, 0 missing version_date/url
+- tests: 8 passing (fixtures: CRA s.9, ERA s.43K)
+- spot-check: 10 random provisions, pinned version_url HTTP 200, text identical to per-provision feed
+Broke / fixed:
+- editable pip install fails on /mnt/c (chmod) -> .pth file in ~/.venvs/statute pointing at src/
+- per-provision DocumentURI carries a /YYYY-MM-DD suffix -> stable_id() strips it
+- literal newlines inside CLML text -> whitespace collapsed; only block elements start lines
+- table cells ran together -> " | " separators
+- CRA NumberOfProvisions 472 vs 434 parsed: the 38 extra P1s are BlockAmendment text quoted into other Acts (correctly excluded)
+Known limits: "orLocal Health Board" (ERA s.43K) — adjacent amendment elements with no space in source; spot-check uses the same parser both sides (consistency, not independent truth)
+Next: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
+
+Day 2 plan (original): SPEC.md; tokens/context/sampling; choose 7-8B model; legislation.gov.uk /data.xml fetcher; ingest 3 Acts
 Open questions: Antigravity WSL remote support; Ollama update 0.40.19 available
