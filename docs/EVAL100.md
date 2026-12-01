@@ -36,8 +36,10 @@ answers           exactly 3 items, rels {3, 2, 1}:
 ```
 
 ## Corpus passage
-`{"content": str, "metadata": str}` — **metadata is a Python-literal string** (single quotes), parse with
-`ast.literal_eval` (never `eval`). Fields (present on all 124,796): `doc_id, chunk_id, source_url,
+`{"content": str, "metadata": {…}}` — metadata is a normal JSON object (a dict after `json.loads`) on all
+124,796 passages and all 300 Eval100 answer chunks (measured). *Correction: an earlier version of this doc
+said it was a Python-literal string — that came from a debugging print that wrapped the dict in `str()`.*
+Fields (present on all 124,796): `doc_id, chunk_id, source_url,
 n_chunks_in_doc, year, LegislationType, file_name, chunk_position, chunk_title, chunk_summary,
 subjects, token_count`.
 

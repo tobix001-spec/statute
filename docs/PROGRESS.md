@@ -62,7 +62,9 @@ Next (Day 3): download Eval100, document its real layout, eval harness skeleton,
 - Found Eval100 = UK-StatuteCorpus v1.0 (Alshehri et al., AI & Law 2026; Durham doi:10.15128/r14x51hj064, CC BY 4.0 + OGL)
 - scripts/get_corpus.py: downloaded zip, MD5 verified; scripts/inspect_corpus.py: Eval100 -> data/gold/eval100 (read-only)
 - scripts/eval100_stats.py: 100 q / 300 judgements, (1,2,3) per query, 300/300 answers in own doc and in corpus,
-  only 1/100 UKPGA; metadata is a Python-literal string; source_url version not uniform (42% /made)
+  only 1/100 UKPGA; source_url version not uniform (42% /made)
+  CORRECTION (Day 4): metadata is a real JSON dict on all 124,796 passages (tutor misread a str() debug print);
+  bm25_baseline.py crashed on ast.literal_eval(dict) -> use p["metadata"]["chunk_id"] directly
 - docs/EVAL100.md: layout + metric definitions (nDCG@10 graded, MRR@10 binary + rel=3, Recall@10, citation precision)
 - DECISION (user): retrieve over the UK-StatuteCorpus passages; Day 2 fetcher/parser used for citation verification
 - src/statute/metrics.py (nDCG@10, RR@10 with min_rel, Recall@10) + tests/test_metrics.py (4 hand-worked tests)

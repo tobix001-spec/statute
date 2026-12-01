@@ -49,7 +49,7 @@ if __name__ == "__main__":
     args = ap.parse_args()
 
     gold = load_gold()
-    run = dummy_run(args.dummy, gold) if args.dummy else json.loads(args.run.read_text())
+    run = dummy_run(args.dummy, gold) if args.dummy else json.loads(args.run.read_text())["run"]
     ours, theirs = score(run, gold), ranx_check(run, gold)
     print(f"Run: {args.dummy or args.run}   queries: {len(gold)}")
     for name, value in ours.items():
