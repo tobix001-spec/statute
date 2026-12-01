@@ -34,6 +34,15 @@ Broke / fixed:
 - table cells ran together -> " | " separators
 - CRA NumberOfProvisions 472 vs 434 parsed: the 38 extra P1s are BlockAmendment text quoted into other Acts (correctly excluded)
 Known limits: "orLocal Health Board" (ERA s.43K) — adjacent amendment elements with no space in source; spot-check uses the same parser both sides (consistency, not independent truth)
+
+## Day 2 — block 2 — Full environment
+- pyproject.toml declares every 14-day dependency (core + retrieval/eval/finetune/dev groups); uv.lock pins 141 packages
+- scripts/setup_wsl.sh = one-command rebuild (uv sync -> ~/.venvs/statute, .pth link, .env, db up, verify)
+- scripts/verify_env.py: python, imports, torch+CUDA, bitsandbytes 4-bit on GPU, pgvector, ollama, tests -> 7/7 OK
+- Broke/fixed: WSL could not reach Windows Ollama (127.0.0.1 only, WSL NAT) -> ~/.wslconfig networkingMode=mirrored + wsl --shutdown
+- DB container now restart: unless-stopped
+- Deferred: vLLM gets its own env on Day 10 (pins its own torch)
+
 Next: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
 Day 2 plan (original): SPEC.md; tokens/context/sampling; choose 7-8B model; legislation.gov.uk /data.xml fetcher; ingest 3 Acts

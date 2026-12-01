@@ -4,6 +4,7 @@ services:
   db:
     image: pgvector/pgvector:pg17
     container_name: statute-db
+    restart: unless-stopped   # come back up whenever Docker Desktop starts
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
