@@ -1,0 +1,19 @@
+[
+    {
+        "name": "good_cited_answer",
+        "passages": [
+            "[P1] Consumer Rights Act 2015 s. 9(1): Every contract to supply goods is to be treated as including a term that the quality of the goods is satisfactory.",
+            "[P2] Consumer Rights Act 2015 s. 9(3): The quality of goods includes their state and condition; and the following aspects (among others) are in appropriate cases aspects of the quality of goods— (a) fitness for all the purposes for which goods of that kind are usually supplied; (b) appearance and finish; (c) freedom from minor defects; (d) safety; (e) durability."
+        ],
+        "question": "I bought a kettle and the lid has a small crack. Does the law say the kettle should be free of that kind of defect?",
+        "answer": "Yes: a contract to supply goods is treated as including a term that the goods are of satisfactory quality [P1]. Quality can include freedom from minor defects, appearance and finish, and durability [P2].\nGeneral information only, not legal advice."
+    },
+    {
+        "name": "no_provision_found",
+        "passages": [
+            "[P1] Consumer Rights Act 2015 s. 9(1): Every contract to supply goods is to be treated as including a term that the quality of the goods is satisfactory."
+        ],
+        "question": "How much notice must my landlord give before entering my flat?",
+        "answer": "No provision found.\nThe passages cover the quality of goods supplied under a contract, not a landlord's access to a rented home.\nGeneral information only, not legal advice."
+    }
+]
