@@ -65,7 +65,11 @@ Next (Day 3): download Eval100, document its real layout, eval harness skeleton,
   only 1/100 UKPGA; metadata is a Python-literal string; source_url version not uniform (42% /made)
 - docs/EVAL100.md: layout + metric definitions (nDCG@10 graded, MRR@10 binary + rel=3, Recall@10, citation precision)
 - DECISION (user): retrieve over the UK-StatuteCorpus passages; Day 2 fetcher/parser used for citation verification
-Next: metrics module + evals/run_eval100.py on dummy data (Day 3 gate)
+- src/statute/metrics.py (nDCG@10, RR@10 with min_rel, Recall@10) + tests/test_metrics.py (4 hand-worked tests)
+- evals/run_eval100.py: dummy oracle 1.0 / reversed nDCG 0.7900, MRR 1.0, MRR(rel=3) 0.3333 / wrong 0.0;
+  all match ranx to 4 dp. (Tutor's hand-calc 0.7045 was wrong; code + ranx agree on 0.7900.)
+DAY 3 GATE: PASSED (harness runs on dummy data; metrics defined in docs/EVAL100.md)
+Next (Day 4): BM25-only baseline over the 124,796 corpus passages -> evals/RESULTS.md
 
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
