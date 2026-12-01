@@ -71,7 +71,15 @@ Next (Day 3): download Eval100, document its real layout, eval harness skeleton,
 - evals/run_eval100.py: dummy oracle 1.0 / reversed nDCG 0.7900, MRR 1.0, MRR(rel=3) 0.3333 / wrong 0.0;
   all match ranx to 4 dp. (Tutor's hand-calc 0.7045 was wrong; code + ranx agree on 0.7900.)
 DAY 3 GATE: PASSED (harness runs on dummy data; metrics defined in docs/EVAL100.md)
-Next (Day 4): BM25-only baseline over the 124,796 corpus passages -> evals/RESULTS.md
+
+## Day 4 — 2026-12-01 — Baseline (Huyen Ch. 4)
+- evals/bm25_baseline.py: bm25s 0.3.17, k1 1.5, b 0.75, english stopwords, no stemmer, text=content;
+  124,796 passages loaded 3s, indexed 19s
+- BM25 baseline: nDCG@10 0.2781 | MRR@10 0.4208 | MRR@10(rel=3) 0.2421 | Recall@10 0.3400 (ranx matches)
+- evals/record_result.py appends rows (date, git hash, config, metrics) to evals/RESULTS.md
+- Improvement rule written in docs/EVAL100.md before any neural component
+DAY 4 GATE: PASSED (baseline exists before any neural component; improvement criteria stated)
+Next (Day 5, Huyen Ch. 5): Statute prompts v1 in src/prompts/, A/B on 10 Eval100 questions
 
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 

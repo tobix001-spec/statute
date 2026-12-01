@@ -74,6 +74,19 @@ are a lower bound on true quality.
 
 Cross-check: our own nDCG/MRR implementation must match `ranx` on the same run to 4 decimal places.
 
+## What counts as an improvement (fixed on Day 4, before any neural component)
+Baseline: BM25 row 1 of `evals/RESULTS.md` — nDCG@10 0.2781, MRR@10 0.4208, Recall@10 0.3400.
+
+A retrieval change counts as an improvement only if **all** hold:
+1. **Primary metric:** nDCG@10 is higher than the baseline.
+2. **Not noise:** the difference is statistically significant on the 100 queries —
+   paired Fisher randomization test, p < 0.05 (`ranx.compare`). With only 100 queries,
+   differences of ~0.01–0.02 can easily be chance.
+3. **No hidden cost:** MRR@10 and Recall@10 are not lower than the baseline.
+4. **No exam tuning:** settings were not chosen by trying values on Eval100. Parameter choices
+   are made on a separate dev set (built Day 8) or taken from published defaults.
+Otherwise the change is reverted and the reason written in `docs/PROGRESS.md`.
+
 ## Rules
 - `data/gold/eval100/` is read-only (files are chmod read-only). Never edit labels, never tune on it.
 - Every Eval100 run is appended to `evals/RESULTS.md`: date, git hash, config, nDCG@10, MRR@10, Recall@10.
