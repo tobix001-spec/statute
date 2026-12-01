@@ -100,6 +100,9 @@ DAY 5 GATE: PASSED (A/B on the same 10 questions with numbers; no uncited answer
 - Dense only: nDCG 0.3154 / MRR 0.4272 / R@10 0.36 — vs BM25 better 45, worse 34; Fisher p>=0.05 -> NOT adopted
 - Hybrid RRF (k=60 from Cormack 2009, depth 100 each): nDCG 0.3278ᵃ / MRR 0.4907ᵃ / R@10 0.38;
   better 49, worse 23 -> passes all 4 improvement rules -> ADOPTED (new bar: 0.3278)
+- + bge-reranker-base on hybrid top-100: nDCG 0.3950ᵃ (sig. vs hybrid) / MRR 0.5684 / MRR(rel=3) 0.3836 / R@10 0.43;
+  better 48, worse 29; 0.64 s/query rerank cost -> ADOPTED (new bar: 0.3950). Paper's distilled reranker NOT used
+  (trained on the corpus's distillation set; overlap with Eval100 unverified -> possible leakage)
 
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
