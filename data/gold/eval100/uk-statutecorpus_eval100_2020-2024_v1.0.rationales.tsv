@@ -1,0 +1,301 @@
+qid	chunk_id	rel	why
+Q0001	unitedkingdom:2020:13ebe8c785#58a64694291e252	3	The text directly states that contravening a direction is an offence.
+Q0001	unitedkingdom:2020:13ebe8c785#c9cad1e47754d6f	2	The text details the types of premises where directions cannot be given, which may relate to contravening a direction.
+Q0001	unitedkingdom:2020:13ebe8c785#fbb314712773133	1	The text provides context on the purpose and conditions for giving directions, which may be relevant to contravening a direction.
+Q0002	unitedkingdom:2020:600ef0f7f3#8a56bf6d29c53a9	3	Directly amends the Landfill Regulations (Northern Ireland) 2003
+Q0002	unitedkingdom:2020:600ef0f7f3#c9209362fa0615d	1	Supports context on amendments to the Directive
+Q0002	unitedkingdom:2020:600ef0f7f3#6794bb118c6c938	2	Provides related context on Hazardous Waste Regulations (Northern Ireland)
+Q0003	unitedkingdom:2020:685096bfdc#55c8e3de9c36c42	3	The provided chunk directly states the regulations laid before Parliament.
+Q0003	unitedkingdom:2020:685096bfdc#af715a4090b43b0	2	This chunk amends specific regulations relevant to the draft instruments.
+Q0003	unitedkingdom:2020:685096bfdc#ab8e57798fc94ad	1	Although this chunk provides context on amendments, it is not directly relevant.
+Q0004	unitedkingdom:2020:70156c81f7#7af4df45661430a	3	Directly amends the specified regulations by omitting and inserting definitions.
+Q0004	unitedkingdom:2020:70156c81f7#f66b642953bb5ab	2	Supports amendments to hygiene and sampling regulations by referencing Regulation 2017/625.
+Q0004	unitedkingdom:2020:70156c81f7#9e2fbaec97f15b3	1	Provides context on the purpose of amending regulations, referencing Regulation (EU) 2017/625.
+Q0005	unitedkingdom:2020:7295a7df4c#9c6cd37c4557b09	3	direct list of constituencies
+Q0005	unitedkingdom:2020:7295a7df4c#ba36556e062fc51	2	list of regions supporting the constituencies
+Q0005	unitedkingdom:2020:7295a7df4c#041c2e63946f14b	1	explanation and source of changes to constituency and region boundaries
+Q0006	unitedkingdom:2020:7d83f92ff7#a8a551b3cc182fb	3	Directly modifies the Social Security (Scotland) Act 2018 for terminal illness diagnosis.
+Q0006	unitedkingdom:2020:7d83f92ff7#57782fc1ea3c042	2	Modifies tribunal authorization, contextually relevant.
+Q0006	unitedkingdom:2020:7d83f92ff7#6933f6e948eaf6a	1	Consequential modifications to the Tribunals Act, not directly related.
+Q0007	unitedkingdom:2020:92ce71aadb#4639cff6ede0b31	3	Directly amends Civil Partnership Act to accommodate different sex relationships.
+Q0007	unitedkingdom:2020:92ce71aadb#7ec58968176ddc8	2	Provides context on enabling marriages to become civil partnerships, which may be relevant to recognition and registration of different sex relationships.
+Q0007	unitedkingdom:2020:92ce71aadb#51c94841255e48c	1	Supports recognition of different sex relationships by applying the Civil Partnership Act to such relationships formed outwith Scotland.
+Q0008	unitedkingdom:2020:939eddd62a#50229e910c30397	3	The obligations for producers in relation to scheme packaging and deposits are directly defined.
+Q0008	unitedkingdom:2020:939eddd62a#ad7e8f446bc11c6	2	Retailer obligations for scheme articles are detailed.
+Q0008	unitedkingdom:2020:939eddd62a#ece7e18e038daa9	1	Producers' obligations including return of packaging are outlined.
+Q0009	unitedkingdom:2020:9526fcd72d#537999a80a884dd	3	Details specific duties of producers.
+Q0009	unitedkingdom:2020:9526fcd72d#ee1112defcdcf49	2	Cancellation rules for producers, including breach of obligations.
+Q0009	unitedkingdom:2020:9526fcd72d#8856ab157728b26	1	Defines key terms relevant to producer obligations and cancellation.
+Q0010	unitedkingdom:2020:c63b276203#ad5a03480f944b8	2	Provides context on the legislation type.
+Q0010	unitedkingdom:2020:c63b276203#28e43be2c4413dc	3	Directly amends enforcement authorities and appointment of inspectors.
+Q0010	unitedkingdom:2020:c63b276203#8d90e927799e004	1	Amends the Official Feed and Food Controls (Scotland) Regulations 2009 to transfer functions from Local Authorities to Food Standards Scotland.
+Q0011	unitedkingdom:2020:ce7edf5dd4#b49a11d62d8136d	3	The legislation type and context are directly stated.
+Q0011	unitedkingdom:2020:ce7edf5dd4#9c210de603827e9	2	Relevant definitions for election material are provided.
+Q0011	unitedkingdom:2020:ce7edf5dd4#933c3979abea296	1	The purpose of the regulations on election material is explained.
+Q0012	unitedkingdom:2020:fe144484fa#e0c7bf1aabd3fc5	3	Directly amends feed regulations by inserting a new section 67A.
+Q0012	unitedkingdom:2020:fe144484fa#a51a0d4b0b820c3	2	Explains the transfer of functions from Local Authorities to Food Standards Scotland.
+Q0012	unitedkingdom:2020:fe144484fa#801c860ccbc974b	1	Repeals section relevant to feed law enforcement, allowing new responsibilities for Food Standards Scotland.
+Q0013	unitedkingdom:2020:ff78d7e521#ae6961659b3c129	2	Provides an overview of the revoked regulations.
+Q0013	unitedkingdom:2020:ff78d7e521#51b02f0e109f479	1	Modifies the Public Contracts (Scotland) Regulations 2012 to continue having prospective effect.
+Q0013	unitedkingdom:2020:ff78d7e521#2729220ff660cb3	3	Directly states the regulations being amended and coming into force.
+Q0014	unitedkingdom:2021:14d13d5d25#91188579988e14f	3	The text directly states account requirements for schemes.
+Q0014	unitedkingdom:2021:14d13d5d25#6d8de80c91ad0bd	2	This portion supports the procedural context of scheme operation by outlining hearing procedures.
+Q0014	unitedkingdom:2021:14d13d5d25#bcf6b5efea57b42	1	This text provides procedural context for inquiry sessions, including notice requirements.
+Q0015	unitedkingdom:2021:20ca0a2445#9dceba61cb1ce79	3	Directly addresses pleasure craft regulations.
+Q0015	unitedkingdom:2021:20ca0a2445#edcc1687eca6bd9	2	Provides context for the Order's creation and scope, including harbour management.
+Q0015	unitedkingdom:2021:20ca0a2445#d3b32938e3859b5	1	General regulation of harbour management, including byelaws for efficient management and regulation.
+Q0016	unitedkingdom:2021:2e2098f6a0#bcf713d5dc1aa03	3	The amendment regulations are directly stated.
+Q0016	unitedkingdom:2021:2e2098f6a0#5178b74589ef29c	2	It provides context on scheme registration amendments and details specific changes to registrable information.
+Q0016	unitedkingdom:2021:2e2098f6a0#e125444f2f13d1e	1	The amendments apply to occupational pension schemes in relation to the first scheme year.
+Q0017	unitedkingdom:2021:3c1e379023#de18f5df4f43fcd	3	The text directly outlines procedural requirements for appeals against sheriff decisions.
+Q0017	unitedkingdom:2021:3c1e379023#16c5bdc952c4b28	2	It supports context for procedural rules by defining relevant terms.
+Q0017	unitedkingdom:2021:3c1e379023#54bf6037d8fe465	1	The text provides related context on taxation procedures, which may be applicable to appeals.
+Q0018	unitedkingdom:2021:43a224e777#d55739839f88b3a	3	The provisions directly state expiring.
+Q0018	unitedkingdom:2021:43a224e777#206a632f6d2c050	2	Supports with minor amendments.
+Q0018	unitedkingdom:2021:43a224e777#06ddb22b736d2c5	1	Contextual reporting requirements.
+Q0019	unitedkingdom:2021:5b919d9d25#16f3fc25430d04d	3	The text directly states governance requirements for schemes.
+Q0019	unitedkingdom:2021:5b919d9d25#9ee439e88b62e4a	2	This section details reporting and publication requirements.
+Q0019	unitedkingdom:2021:5b919d9d25#f75ae8bbffbd15c	1	The text provides information on penalties for non-compliance and related context.
+Q0020	unitedkingdom:2021:75f3a97653#d900ecd85dd65f6	3	The Order directly states its purpose and approval process.
+Q0020	unitedkingdom:2021:75f3a97653#191af2efc566456	2	The levy for construction establishments is assessed, including the rate and calculation method.
+Q0020	unitedkingdom:2021:75f3a97653#75c6440e029b907	1	The Industrial Training Levy Order provides relevant citations, commencement date and definitions.
+Q0021	unitedkingdom:2021:8502ec4add#cd64e62f508049b	3	The answer directly addresses the application requirements.
+Q0021	unitedkingdom:2021:8502ec4add#cb64bfbf0d4a2b0	2	This answer provides context on postal administration applications.
+Q0021	unitedkingdom:2021:8502ec4add#edf44e2536459b9	1	The answer describes the process for ending a postal administration.
+Q0022	unitedkingdom:2021:b14a040b57#2ae4ead5382b67d	3	The eligibility criteria for student support post-Brexit are directly stated.
+Q0022	unitedkingdom:2021:b14a040b57#91c014cc5813279	2	This provides context and purpose of the regulations regarding student support post-Brexit.
+Q0022	unitedkingdom:2021:b14a040b57#1562b858eca99ae	1	This explains the purpose of the regulations and their context regarding student support post-Brexit.
+Q0023	unitedkingdom:2021:b5c8fe22cf#3ac3dc38c5cb3ef	3	Defines key terms directly.
+Q0023	unitedkingdom:2021:b5c8fe22cf#6a251c7eb090815	2	Directly addresses authorization requirements.
+Q0023	unitedkingdom:2021:b5c8fe22cf#fa5b7e28983b7b9	1	Provides decision criteria for authorizations.
+Q0024	unitedkingdom:2021:c482f75294#c3d6248c13b03df	3	The purpose of the regulations is directly stated.
+Q0024	unitedkingdom:2021:c482f75294#20925377cec72f9	2	Regulation 5(1) is amended to include new categories for eligible students.
+Q0024	unitedkingdom:2021:c482f75294#ff0891eb4f7fee2	1	Specific amendments are made to student support regulations in Part 6 (loans for living costs).
+Q0025	unitedkingdom:2021:ed18876305#a185cdbc904f82f	3	The conditions for heat networks licences are directly stated.
+Q0025	unitedkingdom:2021:ed18876305#9779c014e34d565	2	Enforcement of heat networks licences is strongly supported.
+Q0025	unitedkingdom:2021:ed18876305#f65a3e04ac6abf6	1	This context discusses appeals related to licences.
+Q0026	unitedkingdom:2021:ee7a6274da#71183455941049d	2	Support for informed choices in the redress process.
+Q0026	unitedkingdom:2021:ee7a6274da#48e28b0e9f1d762	3	Details on contributors and funding of the scheme.
+Q0026	unitedkingdom:2021:ee7a6274da#7c5780662594760	1	Overview of Act provisions related to redress payments.
+Q0027	unitedkingdom:2022:01dc136121#0f026d418fb2eaa	3	Directly amends income-related benefit regulations.
+Q0027	unitedkingdom:2022:01dc136121#5a97dc4b7cb212b	2	Refers to relevant Acts and Orders, coming into operation on October 18th, 2022.
+Q0027	unitedkingdom:2022:01dc136121#db002eab7fdb351	1	Amends disability and carers benefits, related context.
+Q0028	unitedkingdom:2022:066a2af07d#7e12b21c159a8ff	3	The answer directly addresses regulations on carbon units.
+Q0028	unitedkingdom:2022:066a2af07d#035bd7458ad2e5e	1	This answer provides context on departmental policies and climate change mitigation.
+Q0028	unitedkingdom:2022:066a2af07d#92776ea9bb938eb	2	The answer details final statements including carbon unit credits/debits for emissions accounting.
+Q0029	unitedkingdom:2022:0f5fd8967e#e0df71446b4dccc	3	Directly amends the Firefighters' Pension Scheme Order (Northern Ireland) 2007.
+Q0029	unitedkingdom:2022:0f5fd8967e#931984a46d86f62	2	Amends another part of the Firefighters' Pension Scheme Order (Northern Ireland) 2007.
+Q0029	unitedkingdom:2022:0f5fd8967e#10c8100dd86d4ee	1	Explains amendments to multiple orders including the Firefighters' Pension Scheme Order (Northern Ireland) 2007.
+Q0030	unitedkingdom:2022:195beb2e40#5506c749bdd7cf6	3	Details the notification process for transferring entitlements.
+Q0030	unitedkingdom:2022:195beb2e40#5a7d6069a9ca266	2	Describes the determination process for transfer without application.
+Q0030	unitedkingdom:2022:195beb2e40#986dc47eb8223d7	1	Transfers individuals from Disability Living Allowance to Adult Disability Payment.
+Q0031	unitedkingdom:2022:21349454cd#330b6b54ac0943c	3	Directly amends the fees for solicitors and clerks.
+Q0031	unitedkingdom:2022:21349454cd#f44fe611358d845	2	Provides additional fee adjustments for solicitors and clerks.
+Q0031	unitedkingdom:2022:21349454cd#b4a0ec7326ce89e	1	Includes relevant fee changes for junior with senior juniors alone.
+Q0032	unitedkingdom:2022:3941bc5920#0752ea27ce508ed	3	The direct definition of stalking and further conditions
+Q0032	unitedkingdom:2022:3941bc5920#fac0bd47fee899c	2	Interim protection orders for stalking, including the application process
+Q0032	unitedkingdom:2022:3941bc5920#c3a0dc41181f328	1	Notification requirements for individuals subject to stalking protection orders
+Q0033	unitedkingdom:2022:3abd074e76#11e802fa3f59324	3	The answer directly addresses Adult Disability Payment after reaching the relevant age.
+Q0033	unitedkingdom:2022:3abd074e76#7d64660215dd0ba	2	The answer details exceptions for Adult Disability Payment after reaching the relevant age.
+Q0033	unitedkingdom:2022:3abd074e76#5b40ec761dd3510	1	The answer provides context on presence conditions, which are indirectly related.
+Q0034	unitedkingdom:2022:3f22ed6eef#88d9856cd0d1ccb	3	Direct conditions for payment of an allowance.
+Q0034	unitedkingdom:2022:3f22ed6eef#c0dfd96cba69f44	2	Repeats and reinforces the conditions for payment.
+Q0034	unitedkingdom:2022:3f22ed6eef#6586d075e44b49b	1	Transfer of eligibility, related to allowance conditions.
+Q0035	unitedkingdom:2022:71c75306de#ac1c48e95273261	3	Specific rules for repeat applications following a withdrawal or decision.
+Q0035	unitedkingdom:2022:71c75306de#834d8b4a5367f33	2	Conditions for approval, consent or agreement required by a condition imposed on a grant of planning permission in principle.
+Q0035	unitedkingdom:2022:71c75306de#589a75dbee166dd	1	Definitions of key terms related to repeat applications and conditions.
+Q0036	unitedkingdom:2022:85bf36c823#543ee8ae6416b71	1	Introduction to regulations
+Q0036	unitedkingdom:2022:85bf36c823#256134249961540	2	Provides definitions needed for application conditions
+Q0036	unitedkingdom:2022:85bf36c823#2e7452eddbc98a8	3	Direct conditions for application to HMRC
+Q0037	unitedkingdom:2022:890e32ed87#29883c9a82cde84	3	Directly addresses notice requirements and prescribed particulars.
+Q0037	unitedkingdom:2022:890e32ed87#b6bef7295aa8736	2	Indirectly relevant to payment options context.
+Q0037	unitedkingdom:2022:890e32ed87#e44bbc355df08cb	1	Related to tenancy conditions but not directly notice requirements.
+Q0038	unitedkingdom:2022:95f5b1e28f#c285f9dc62ccacd	3	Direct regulations enabling digital registration.
+Q0038	unitedkingdom:2022:95f5b1e28f#8bb637c8b726c33	2	Amends regulations for electronic documents, specifically annexations to e-documents.
+Q0038	unitedkingdom:2022:95f5b1e28f#317d71de93b6646	1	Explanation of changes enabling digital registration in the Land Register of Scotland.
+Q0039	unitedkingdom:2022:b5e2444a6c#d2ff299f62d7dbf	3	The amendments are directly stated for their purpose.
+Q0039	unitedkingdom:2022:b5e2444a6c#c51996a2f3fe82b	1	The purpose and scope of the amendments are explained.
+Q0039	unitedkingdom:2022:b5e2444a6c#67388895e2674e2	2	Specific details on the amendment to chemical parameters are provided.
+Q0040	unitedkingdom:2022:f5f3e9acd5#78a2e4d4bb941d9	3	Directly amends relevant Act sections.
+Q0040	unitedkingdom:2022:f5f3e9acd5#ba3560d4a6ee96f	2	Amends regulations for birth registration forms to include remote submission capabilities.
+Q0040	unitedkingdom:2022:f5f3e9acd5#90bbbfb1712657f	1	Explains the provisions enabling remote submission of birth or death registration details.
+Q0041	unitedkingdom:2023:03dda6f5fc#b008d30b3df4718	3	Direct amendment of Income Support (General) Regulations (Northern Ireland) 1987
+Q0041	unitedkingdom:2023:03dda6f5fc#6114a0f005626a0	2	Strongly supporting amendment of Housing Benefit Regulations (Northern Ireland) 2006
+Q0041	unitedkingdom:2023:03dda6f5fc#3d063e09d2d949e	1	Related context amendment of Housing Benefit (Persons who have attained the qualifying age for state pension credit) Regulations (Northern Ireland) 2006
+Q0042	unitedkingdom:2023:0e091efc77#56987607ce1bee0	3	Direct requirements for connection according to the connection deadline.
+Q0042	unitedkingdom:2023:0e091efc77#53e062a1627b695	2	Strongly supporting context on connection and functionality.
+Q0042	unitedkingdom:2023:0e091efc77#a44471e12543457	1	Related requirements for providing pensions information after connection.
+Q0043	unitedkingdom:2023:10990d15aa#521f5b51ae9c6cf	3	The regulations directly cite.
+Q0043	unitedkingdom:2023:10990d15aa#ee4e31dc210e3e2	2	It details the notification process for liability treatment.
+Q0043	unitedkingdom:2023:10990d15aa#387ea2ab4da828a	1	Artificial avoidance arrangements in relation to non-domestic rates are defined.
+Q0044	unitedkingdom:2023:1dcf347720#7b9ab0fb09e7afa	3	Provides a formula for calculating transitional limit.
+Q0044	unitedkingdom:2023:1dcf347720#05305d10c4f0f45	2	Includes relevant enactments affecting rateable values.
+Q0044	unitedkingdom:2023:1dcf347720#e490f9ffba6f296	1	Defines key terms used in transitional limits.
+Q0045	unitedkingdom:2023:347ac3ff65#110b9b21124532e	3	The answer directly states the eligibility conditions.
+Q0045	unitedkingdom:2023:347ac3ff65#3986eddaedc0904	2	This answer details about abatement and relevant benefits affecting payment.
+Q0045	unitedkingdom:2023:347ac3ff65#7ffb7a0fce05cf2	1	The answer explains exemptions for education courses impacting eligibility.
+Q0046	unitedkingdom:2023:485f5145fc#71b22085e2b0dc4	3	Directly amends rules for membership of regional boards.
+Q0046	unitedkingdom:2023:485f5145fc#3674e43555caddf	2	Amends the Lanarkshire Colleges Order, supporting amendment of constitution and proceedings.
+Q0046	unitedkingdom:2023:485f5145fc#fc44061915bbc08	1	Provides context for amendments to the constitution and proceedings of boards.
+Q0047	unitedkingdom:2023:4fe26ed3cf#64791b62c55f0bc	3	The Acts of the Scottish Parliament directly specify disqualification offences.
+Q0047	unitedkingdom:2023:4fe26ed3cf#d08109c92151cff	2	The Acts of the Scottish Parliament expand on senior management functions disqualification.
+Q0047	unitedkingdom:2023:4fe26ed3cf#3198870ec43fa46	1	The Acts of the Scottish Parliament provide contextual record keeping for removed trustees.
+Q0048	unitedkingdom:2023:7330416735#8854626a60274a8	3	Direct amendment details of disability and carer’s benefit legislation
+Q0048	unitedkingdom:2023:7330416735#f9067503cb8c3c5	2	Supporting residence requirement amendments for individuals arriving from Sudan
+Q0048	unitedkingdom:2023:7330416735#4e3d223aaf24cf6	1	Contextual social security assistance entitlement for certain persons arriving in Scotland from Sudan
+Q0049	unitedkingdom:2023:763e60f51b#4432fb16fa1a747	3	Directly amends the specified regulations.
+Q0049	unitedkingdom:2023:763e60f51b#aa369474a725945	2	Provides an explanatory note on the amendments made to various instruments.
+Q0049	unitedkingdom:2023:763e60f51b#4293f505800b7cc	1	Lists fees for work other than or subsequent to that described in schedule 1B of the Criminal Legal Aid (Fixed Payments) (Scotland) Regulations 1999.
+Q0050	unitedkingdom:2023:78081044d9#fda3dde1c5e39f5	2	Provides specific requirements for statements.
+Q0050	unitedkingdom:2023:78081044d9#79b570b941a18ad	3	Directly states the regulations.
+Q0050	unitedkingdom:2023:78081044d9#f6fcf115b5b08fc	1	Related context for election in relation to PCSPS(NI) opted-out service
+Q0051	unitedkingdom:2023:c66ecf8dc3#df98c877de18ae1	3	Directly amends income-related benefit legislation.
+Q0051	unitedkingdom:2023:c66ecf8dc3#0b5cb568c807d5c	2	Amends disability and carer’s benefit legislation to include Sudanese refugees.
+Q0051	unitedkingdom:2023:c66ecf8dc3#2c421d36b0383fc	1	Provides explanatory note on regulations for income-related benefits.
+Q0052	unitedkingdom:2023:d084b78388#fc44061915bbc08	3	Directly amends membership rules for regional and non-regional colleges.
+Q0052	unitedkingdom:2023:d084b78388#71b22085e2b0dc4	2	Amends membership rules for regional boards, closely related to the changes in the other orders.
+Q0052	unitedkingdom:2023:d084b78388#3674e43555caddf	1	Provides context by amending specific college orders that are affected by the changes.
+Q0053	unitedkingdom:2023:f011a25561#9ce22e970f84ed5	3	Direct amendment to regulations for carer support payments.
+Q0053	unitedkingdom:2023:f011a25561#4e754e5b825383c	2	Amends regulations including definition of carer support payment in Council Tax Reduction (Scotland) Regulations 2021.
+Q0053	unitedkingdom:2023:f011a25561#9e13f6774386f26	1	Amends regulations including definition of carer support payment in Council Tax Reduction (State Pension Credit) (Scotland) Regulations 2012.
+Q0054	unitedkingdom:2024:228ac300de#50a4a27328ef532	3	Provides direct application details for a certificate of exemption
+Q0054	unitedkingdom:2024:228ac300de#c1b1dfd976ebfac	2	Outlines the requirements that must be met to obtain an exemption
+Q0054	unitedkingdom:2024:228ac300de#22439c93982fb05	1	Offers context on dog types and designated breeds in this section
+Q0055	unitedkingdom:2024:316837d0cb#4948ea6e89ed519	3	The requirements for the strategy are directly outlined.
+Q0055	unitedkingdom:2024:316837d0cb#5648fb02a2ea47a	2	Supporting details related to the strategy's targets are provided.
+Q0055	unitedkingdom:2024:316837d0cb#78ce540e72a7f7d	1	The context provides information on waste reduction measures.
+Q0056	unitedkingdom:2024:45eaa70341#06d064bd89efce4	3	The powers of the Scottish Ministers regarding evacuation are directly addressed.
+Q0056	unitedkingdom:2024:45eaa70341#eff58a3364194a4	2	The remediation work procedures are strongly supported.
+Q0056	unitedkingdom:2024:45eaa70341#603f0dd30cdbb30	1	The context on reporting requirements for responsible developers scheme is provided.
+Q0057	unitedkingdom:2024:5523098772#891af81aa3f9ec4	3	The text directly states the requirements for public authorities.
+Q0057	unitedkingdom:2024:5523098772#7b29da65c0e61d6	2	It defines key terms used in the requirements.
+Q0057	unitedkingdom:2024:5523098772#70108154f4123a9	1	The text outlines the children's rights scheme and participation
+Q0058	unitedkingdom:2024:58c913e593#319f8a4b42ebdf1	3	The answer directly states the entitlement conditions.
+Q0058	unitedkingdom:2024:58c913e593#5e2dd6fb8e5a629	2	This answer provides an explanatory note on regulations and entitlement conditions.
+Q0058	unitedkingdom:2024:58c913e593#76a1b69ec74c549	1	This answer describes the circumstances for making a Winter Fuel Payment without a claim.
+Q0059	unitedkingdom:2024:58ca3524b7#03a9f3980e42ebd	3	Directly outlines landlord duties regarding electrical safety standards in private tenancies.
+Q0059	unitedkingdom:2024:58ca3524b7#10863c5b9a460dd	2	Supports enforcement actions for non-compliance with landlord duties regarding electrical safety standards in private tenancies.
+Q0059	unitedkingdom:2024:58ca3524b7#81faa655ec66408	1	Provides context on urgent remedial actions by council for non-compliance with landlord duties regarding electrical safety standards in private tenancies.
+Q0060	unitedkingdom:2024:6ee7660b1e#b58de82e1a6181d	3	The provided text directly states modifications to the regulation.
+Q0060	unitedkingdom:2024:6ee7660b1e#15d484dc9ac240a	2	This text provides transitional provisions for modified Bacillus velezensis.
+Q0060	unitedkingdom:2024:6ee7660b1e#121869c3c88efd1	1	The text details another feed additive authorisation, contextually related.
+Q0061	unitedkingdom:2024:8b1f00a93c#f9dc5317816d848	3	The answer directly addresses REM system failures for pelagic boats.
+Q0061	unitedkingdom:2024:8b1f00a93c#c6f3c16869cdfe6	2	The answer details penalties and jurisdiction for contravening REM system regulations, which are closely related.
+Q0061	unitedkingdom:2024:8b1f00a93c#0ba85a138ba6b03	1	The answer provides definitions of relevant terms for pelagic boats, which are indirectly related.
+Q0062	unitedkingdom:2024:8fb4638a02#1d1eccd2a0738d6	3	The text directly specifies notification requirements.
+Q0062	unitedkingdom:2024:8fb4638a02#5ea0ef054d84cc3	2	It details the implementation strategy content and relevant context.
+Q0062	unitedkingdom:2024:8fb4638a02#95d72fc261236c2	1	The text discusses administration charges during triggering events.
+Q0063	unitedkingdom:2024:a17dc7061a#a141849e756e05c	3	Directly amends regulations for pension age disability payment.
+Q0063	unitedkingdom:2024:a17dc7061a#425b0bd373aeafc	2	Amends council tax reduction regulations to include pension age disability payment.
+Q0063	unitedkingdom:2024:a17dc7061a#37b4f63a4e9311c	1	Amends bus travel concessions to include pension age disability payment as a valid reason for concession.
+Q0064	unitedkingdom:2024:ba2bc3001d#9444c7b00ac011b	3	Defines key requirements for scheme funder's activities in relation to Master Trust schemes.
+Q0064	unitedkingdom:2024:ba2bc3001d#61c187069d24965	2	Provides context on the interpretation of key terms relevant to Master Trust schemes.
+Q0064	unitedkingdom:2024:ba2bc3001d#1f37097c3043ef5	1	Details specific requirements for scheme funder's accounts in relation to Master Trust schemes.
+Q0065	unitedkingdom:2024:c83fd857b7#0a458df22dd92bc	3	Directly amends definition for bereaved partners and children.
+Q0065	unitedkingdom:2024:c83fd857b7#c9b7129431856f2	1	Related context on amendments to student finance regulations, specifically master's students.
+Q0065	unitedkingdom:2024:c83fd857b7#0c1a062945ab77c	2	Strongly supporting amendment for bereaved partners and children by amending the 2007 Regulations.
+Q0066	unitedkingdom:2024:ca51febf41#63e4b4085a80cc9	3	The eligibility criteria are directly stated.
+Q0066	unitedkingdom:2024:ca51febf41#a2585b769d7df8e	2	Eligibility for renal dialysis patients is closely related.
+Q0066	unitedkingdom:2024:ca51febf41#820ff356d0d3bd0	1	The application process and conditions are overviewed.
+Q0067	wales:2020:02f4463eec#a8e4b1efd244f91	3	Directly amends points related to direct payments.
+Q0067	wales:2020:02f4463eec#d645c2844c705b4	2	Amends financial management rules for direct payment support.
+Q0067	wales:2020:02f4463eec#73f5e7d2d7a41b2	1	Regulations address deficiencies arising from the UK's withdrawal from the European Union, affecting direct payment schemes.
+Q0068	wales:2020:0595e68cd1#99500ebc3e9c4c2	3	Directly outlines the notice and evidence requirements for statutory parental bereavement pay.
+Q0068	wales:2020:0595e68cd1#a0a5c4f2f1812d5	2	Provides context on draft regulations related to notice and evidence requirements.
+Q0068	wales:2020:0595e68cd1#4889db1177a5b97	1	Related context on employment status, which is relevant to statutory parental bereavement pay.
+Q0069	wales:2020:05e24b5308#6e080aa8980c5ae	3	Directly outlines consultation requirements.
+Q0069	wales:2020:05e24b5308#6586e04708ad4a6	2	Provides context on dispensing doctor lists relevant to pharmaceutical services.
+Q0069	wales:2020:05e24b5308#3b4352636adcf9f	1	Related context on reserved locations for pharmaceutical services.
+Q0070	wales:2020:07d391ef36#2ce81894a904c62	3	Provides information on quarantine pests relevant to plant movement regulations
+Q0070	wales:2020:07d391ef36#2609c9f2c1cd252	2	Details plants and plant products moving within GB or being introduced from a CD territory
+Q0070	wales:2020:07d391ef36#b2e767f898bfb5b	1	Lists plants requiring a UK plant passport for movement within Great Britain or introduction from a CD territory
+Q0071	wales:2020:099f00d42e#b2072da6a38ec5b	3	Provides direct answer on penalties for failing to surrender allowances.
+Q0071	wales:2020:099f00d42e#8b121da816efbd2	2	Offers context of notification requirements for hospitals and small emitters.
+Q0071	wales:2020:099f00d42e#630e66b7e50f617	1	Relates to carbon price calculation method.
+Q0072	wales:2020:09f03422ed#85cca938e2262d3	3	Specific transitional provisions for financial holding companies and mixed financial holding companies
+Q0072	wales:2020:09f03422ed#a74dd714fa411c2	2	Direct reference to draft regulations and parent financial holding companies and mixed financial holding companies
+Q0072	wales:2020:09f03422ed#114727c79a382e3	1	Interpretation of relevant entities, parent financial holding companies and mixed financial holding companies
+Q0073	wales:2020:0bbeb341b3#7cce7842239182f	3	Direct duties of landlords on electrical safety.
+Q0073	wales:2020:0bbeb341b3#1cf8c40bb76c196	2	Local housing authority action if landlord breaches duty.
+Q0073	wales:2020:0bbeb341b3#db84be79c9a9686	1	Regulations impose duties on private landlords of residential premises in England.
+Q0074	wales:2020:11f973b4f1#c01d151cd0ed028	3	The text directly states the reimbursement rules for SSP.
+Q0074	wales:2020:11f973b4f1#c45593f3a3d6b7f	2	The text defines eligible employers for SSP reimbursement, including employee count and financial status.
+Q0074	wales:2020:11f973b4f1#4e6151286305ffe	1	The text explains the purpose of regulations regarding SSP reclaim, including scope and applicability.
+Q0075	wales:2020:124186a1b2#8e31d27015e4d63	3	Direct amendment details.
+Q0075	wales:2020:124186a1b2#76ce63ac2caab08	2	Supporting regulation amendments and revocation of previous regulations.
+Q0075	wales:2020:124186a1b2#8f7e7f29e660f78	1	Contextual background information on Utilities Contracts Regulations modification.
+Q0076	wales:2020:15eb834398#226310054c59c43	3	The provided chunk directly outlines the process for granting or rejecting applications.
+Q0076	wales:2020:15eb834398#aa41c48d4777d39	2	This chunk details the effects of a pavement licence and provides relevant context.
+Q0076	wales:2020:15eb834398#b8c8cae373d6d84	1	The provided chunk offers definitions important for understanding pavement licences.
+Q0077	wales:2020:1753d2ca81#ce3fed42768f9b4	3	The answer directly addresses notice and evidence requirements.
+Q0077	wales:2020:1753d2ca81#67b73b7e0bb6de0	2	This answer provides context for the regulations regarding the time when statutory parental bereavement pay is to be paid.
+Q0077	wales:2020:1753d2ca81#ac5f12498a1baf2	1	This answer is related to liability but not specific requirements for notice and evidence.
+Q0078	wales:2020:1de34202d1#695f9c7140425df	3	Directly amends Article 4 for GB imports
+Q0078	wales:2020:1de34202d1#29228e82f5b2706	2	Amends Article 8 to align with EU regulations
+Q0078	wales:2020:1de34202d1#c9896989ecc8d3d	1	Omit unrelated Article 19 and substitute new Articles
+Q0079	wales:2020:2231a92430#c8df03e27941876	3	The answer directly addresses the legal representation rights.
+Q0079	wales:2020:2231a92430#56b21de22a2a9c8	2	This answer provides context on the officer's status during hearings.
+Q0079	wales:2020:2231a92430#f65853b0063f4b7	1	The answer mentions the misconduct hearing procedures.
+Q0080	wales:2020:22389bfc33#a270425f38dd5d8	3	Directly addresses regulation 15B concerning administrative cooperation under the EEA EFTA citizens’ rights agreement.
+Q0080	wales:2020:22389bfc33#6b9e8c4d3e519ed	2	Supports context on equal treatment and administrative cooperation under the Swiss citizens’ rights agreement.
+Q0080	wales:2020:22389bfc33#4c20ba1688840ee	1	Related to social care provisions and visiting Swiss social workers and managers
+Q0081	wales:2020:235aefc189#9c6dbe29e12c3c0	3	Directly amends the Bank Recovery and Resolution (No.2) Order 2014.
+Q0081	wales:2020:235aefc189#c53f35aa634e394	2	Provides amendments related to the suspension of termination rights prior to the exercise of stabilisation powers.
+Q0081	wales:2020:235aefc189#1ecba93da743ae1	1	Contains transitional provisions for insolvency proceedings.
+Q0082	wales:2020:26cacdf747#f87eee6c5a73080	3	Directly lists specific particulars required in returns
+Q0082	wales:2020:26cacdf747#fd76a6acadbcb7b	2	Provides definitions and context for the particulars
+Q0082	wales:2020:26cacdf747#e5b84b7f092f8ae	1	Explains the purpose of the Order in relation to census returns
+Q0083	wales:2020:27c199ad7d#9069927c7a38a55	3	Directly addresses amendments for animal welfare.
+Q0083	wales:2020:27c199ad7d#2af6746a0af7aa3	2	Supports context on invasive species regulation amendments.
+Q0083	wales:2020:27c199ad7d#175da19e05d200d	1	Explains purpose of regulations addressing deficiencies.
+Q0084	wales:2020:287d1a306e#00f2ba168affbab	3	Directly amends the ISIL regulations.
+Q0084	wales:2020:287d1a306e#a82e52f24ccaddf	2	Amends related sanctions regulations to include amendments to primary and secondary legislation, consequential on the coming into force of the 2019 Regulations.
+Q0084	wales:2020:287d1a306e#fb31692ed6d7b8e	1	Provides explanatory note on amendments to primary and secondary legislation, consequential on the coming into force of the 2019 Regulations.
+Q0085	wales:2020:2c05c45f90#c1ed4f0fbc15deb	3	Goods in Great Britain are treated as domestic goods.
+Q0085	wales:2020:2c05c45f90#7d0401d7930c8d6	2	Non-Union goods subject to Article 49(1) of the EU withdrawal agreement are treated as imported into the United Kingdom.
+Q0085	wales:2020:2c05c45f90#79ba92e518c17e8	1	Interpretation of key terms such as UCC and IA.
+Q0086	wales:2020:2dbb2d6db9#e3513ee2b0ea29b	3	Direct amendment of member state references.
+Q0086	wales:2020:2dbb2d6db9#975f220b91d3dea	2	Specific amendments for Northern Ireland including relevant territory and fiscal warehousing regime.
+Q0086	wales:2020:2dbb2d6db9#c8b0c0dba8b0e60	1	Related context on call-off stock arrangements in NI, including submission of statements to Commissioners.
+Q0087	wales:2020:2dfd574cab#4590adb7ee45565	3	The answer directly states the Order's legal basis.
+Q0087	wales:2020:2dfd574cab#d4ce83b3c66d55b	1	This answer lists specific functions of the Combined Authority, including housing and regeneration powers.
+Q0087	wales:2020:2dfd574cab#6fb0e81f004f8c7	2	The answer provides context for Mayoral development corporation incidental provisions.
+Q0088	wales:2020:2fc657a0e7#aae6bb5dd85ca0f	3	The answer directly addresses amendments to ordinary residence requirements.
+Q0088	wales:2020:2fc657a0e7#ceabb4bf77c492f	2	This answer strongly supports with specific amendments for European University Institute Regulations.
+Q0088	wales:2020:2fc657a0e7#28af35c5e42cf92	1	This answer is related to the context on ordinary residence requirements amendments.
+Q0089	wales:2020:30a8882b62#845f39852ebb544	3	The answer directly addresses general provisions for Treasury licences.
+Q0089	wales:2020:30a8882b62#a60c9d0321254d8	1	This answer provides information on the conditions and duration of Treasury licences.
+Q0089	wales:2020:30a8882b62#21daefc434ad7d8	2	The answer strongly supports context on finance powers to request information.
+Q0090	wales:2020:325fdb5d45#6de59eb529edcc4	3	Details of Aquatic Animal Health and Plant Health (Legislative Functions) (EU Exit) Regulations 2019 amendment.
+Q0090	wales:2020:325fdb5d45#cde7b8054376cf3	2	Amendments to Animals (Legislative Functions) (EU Exit) Regulations 2019.
+Q0090	wales:2020:325fdb5d45#e3c8c4e669f486a	1	Context amendments to Commission Implementing Regulation (EU) No 577/2013.
+Q0091	wales:2020:3350429bd3#0fa47fadc5ce93a	3	The document directly lists incorporated sections of Railway Clauses Acts.
+Q0091	wales:2020:3350429bd3#ba88c6fcc699a6f	2	The document strongly supports context on construction and maintenance of railway works.
+Q0091	wales:2020:3350429bd3#ede67c3a53c0403	1	The document is related to footpath level crossings, which is relevant context.
+Q0092	wales:2020:3758eb58af#4be1b24ddb92594	3	Directly addresses the transitional provisions for financial holding companies and mixed financial holding companies.
+Q0092	wales:2020:3758eb58af#ee4c2c7a3e144fc	2	Amends regulations related to disclosure of confidential information, which is relevant to the approval and capital requirements of financial holding companies and mixed financial holding companies.
+Q0092	wales:2020:3758eb58af#5d897662b9041cd	1	Provides definitions related to G-SIIs, which is relevant to the approval and capital requirements of financial holding companies and mixed financial holding companies
+Q0093	wales:2020:376383641d#c91522080970b26	3	The text directly states the cargo transfer requirements.
+Q0093	wales:2020:376383641d#690fa98c10927e0	2	It details the oil transfer licensing process and provides relevant context.
+Q0093	wales:2020:376383641d#504eb50c5b79655	1	This text defines the gross tonnage for United Kingdom ships and other ships.
+Q0094	wales:2020:37f8ec321b#5e90319d07219b0	3	The text directly states the powers of entry for enforcement officers.
+Q0094	wales:2020:37f8ec321b#a45da5661594761	2	This text provides context on assistance during inspections, including entry requirements.
+Q0094	wales:2020:37f8ec321b#e31cbb2fd070031	1	The text provides context on the legal basis and scope of regulations, but it is not directly related to entry requirements.
+Q0095	wales:2020:38c1375d77#2b9bcabae4e6a00	3	Direct amendment details
+Q0095	wales:2020:38c1375d77#c2dde1db4f66532	2	Amendments to relevant regulations
+Q0095	wales:2020:38c1375d77#7b0f164d9b718d6	1	Purpose and scope of the Regulations
+Q0096	wales:2020:3b9c8866c0#321cdb16c1ac5aa	3	Direct amendment details of regulation 3
+Q0096	wales:2020:3b9c8866c0#212171cd9bdb611	2	Supporting amendments to similar regulations in Schedule 1 and Part 2
+Q0096	wales:2020:3b9c8866c0#098b5272b1c4696	1	Contextual amendment process of Environment, Food and Rural Affairs (Amendment) (EU Exit) Regulations 2019
+Q0097	wales:2020:3c5bee7cf0#35dfab8928e0314	3	Directly amends the Agriculture (Legislative Functions) (EU Exit) Regulations 2019.
+Q0097	wales:2020:3c5bee7cf0#b979561e35ab049	2	Amends related EU Exit Regulations.
+Q0097	wales:2020:3c5bee7cf0#602b223dc1151fc	1	Provides context on legislative continuity and Brexit protocol implementation.
+Q0098	wales:2020:4193c6f246#5d9d16104127d62	2	The chunk directly states the legislation type and context.
+Q0098	wales:2020:4193c6f246#c51580e8bfa2482	1	This chunk defines key terms used in enforcement regulations.
+Q0098	wales:2020:4193c6f246#106ff5593bd98d3	3	The chunk lists the general powers of an authorised person during enforcement.
+Q0099	wales:2020:41ceb82004#80bd7326077d25d	3	The answer directly addresses conditions for relief from duty charged under section 40A.
+Q0099	wales:2020:41ceb82004#fee7b842022caed	2	This answer provides information on relief from duty charged under section 40A, including relevant legislation and documents.
+Q0099	wales:2020:41ceb82004#08657eda743bbb5	1	The context provided is on conditions for goods to be subject to an EU steel safeguarding measure, but it does not directly address the query.
+Q0100	wales:2020:41e271eb25#cbb9599396b5d35	3	Direct amendment of the Aliens' Employment Act 1955.
+Q0100	wales:2020:41e271eb25#fd1b54c1a376d1c	2	Supporting context for immigration rules amendment.
+Q0100	wales:2020:41e271eb25#504941ffd074324	1	Related amendment of the Nationality, Immigration and Asylum Act 2002.

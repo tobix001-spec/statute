@@ -58,6 +58,15 @@ DAY 2 GATE: PASSED (SPEC reviewed; 3 Acts parsed with IDs; tokens/context demons
 user's own runs; sampling covered by decision only — noted as a gap).
 Next (Day 3): download Eval100, document its real layout, eval harness skeleton, metric definitions.
 
+## Day 3 — 2026-12-01 — Evaluation methodology (block 1)
+- Found Eval100 = UK-StatuteCorpus v1.0 (Alshehri et al., AI & Law 2026; Durham doi:10.15128/r14x51hj064, CC BY 4.0 + OGL)
+- scripts/get_corpus.py: downloaded zip, MD5 verified; scripts/inspect_corpus.py: Eval100 -> data/gold/eval100 (read-only)
+- scripts/eval100_stats.py: 100 q / 300 judgements, (1,2,3) per query, 300/300 answers in own doc and in corpus,
+  only 1/100 UKPGA; metadata is a Python-literal string; source_url version not uniform (42% /made)
+- docs/EVAL100.md: layout + metric definitions (nDCG@10 graded, MRR@10 binary + rel=3, Recall@10, citation precision)
+- DECISION (user): retrieve over the UK-StatuteCorpus passages; Day 2 fetcher/parser used for citation verification
+Next: metrics module + evals/run_eval100.py on dummy data (Day 3 gate)
+
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
 Day 2 plan (original): SPEC.md; tokens/context/sampling; choose 7-8B model; legislation.gov.uk /data.xml fetcher; ingest 3 Acts
