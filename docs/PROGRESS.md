@@ -43,7 +43,22 @@ Known limits: "orLocal Health Board" (ERA s.43K) — adjacent amendment elements
 - DB container now restart: unless-stopped
 - Deferred: vLLM gets its own env on Day 10 (pins its own torch)
 
-Next: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
+
+## Day 2 — block 3 — Concepts by experiment + gate
+- Tokens: s.9(1) 21 words = 22 tokens; "goods" 1, "the" 1, "Pblock" 2, "antidisestablishmentarianism" 6
+- Context: CRA 2015 whole Act (62,164 words) -> model read 2,050 tokens at num_ctx 4096, 4,098 at 8192
+  (Ollama keeps ~num_ctx/2 when over). Asked for s.9(1): model confidently quoted a letting-agent
+  schedule paragraph instead. User: "didn't [see it], [answered] confidently".
+- Sampling: demo prepared but skipped by user; decision recorded: temperature 0.
+- Teaching style switched to code-along (AGENTS.md). User rebuilt the fetcher as src/statute/my_fetch.py
+  (pieces 1–5; CLI tests 2–3 skipped). Parser rebuild skipped (user chose to move on).
+- Windows venv ~/.venvs/statute-win + .vscode config: Antigravity Run uses project env (confirmed).
+- SPEC.md reviewed: E&W default + flag other extents; CLI then web UI Day 11+; qwen2.5:7b v0.
+DAY 2 GATE: PASSED (SPEC reviewed; 3 Acts parsed with IDs; tokens/context demonstrated by
+user's own runs; sampling covered by decision only — noted as a gap).
+Next (Day 3): download Eval100, document its real layout, eval harness skeleton, metric definitions.
+
+Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
 Day 2 plan (original): SPEC.md; tokens/context/sampling; choose 7-8B model; legislation.gov.uk /data.xml fetcher; ingest 3 Acts
 Open questions: Antigravity WSL remote support; Ollama update 0.40.19 available

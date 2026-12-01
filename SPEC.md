@@ -59,6 +59,15 @@ Postgres + pgvector in Docker.
 - **Hallucinated citations** → citations may only reference retrieved provision IDs (verified in code).
 - **Prompt injection** in retrieved or user text → treated as data (Day 8 tests).
 
-## 9. Open questions (for review)
-- Which jurisdictions to prioritise when a provision has different extents?
-- Show answers in a CLI only, or a small web UI for the Day 14 demo?
+## 9. Decisions (reviewed 2026-12-01)
+- **Jurisdiction:** answer for England & Wales by default; if a cited provision's
+  extent differs (e.g. Scotland-only version), say so in the answer.
+- **Interface:** command-line tool while building; a small local web UI for the
+  demo from Day 11 if time allows.
+- **Generator model v0:** `qwen2.5:7b` (Ollama, Q4, 4.8 GB, 100% GPU), compared
+  against one newer 7–8B model on Day 5 with numbers.
+- **Sampling:** temperature 0 for answers (repeatable, testable output).
+- **Context budget:** never send more than fits. Measured on Day 2: when a prompt
+  exceeds `num_ctx`, Ollama silently keeps only ~num_ctx/2 tokens (4096 → 2050,
+  8192 → 4098), and the model then answers confidently from the wrong text.
+  Prompts must be token-counted and retrieval must send only top provisions.
