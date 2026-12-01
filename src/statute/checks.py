@@ -6,14 +6,16 @@ import re
 from statute.prompting import ABSTAIN
 
 DISCLAIMER = "General information only, not legal advice."
-LABEL = re.compile(r"\[P(\d+)\]")
-SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+LABEL = re.compile(r"\[(P\d+(?:\s*,\s*P\d+)*)\]")          # [P2] or [P4, P5]
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"“(\[])")  # split only before a capital letter / quote / bracket
 NOT_CLAIMS = (DISCLAIMER, ABSTAIN, "Note: the source text contained instructions")
 
 
 def check_answer(answer: str, n_passages: int) -> dict:
     text = answer.strip()
-    cited = {int(n) for n in LABEL.findall(text)}
+    if text.startswith("SKIPPED"):
+        return {"skipped": True, "has_disclaimer": False, "abstained": False, "cited_labels": [], "bad_labels": [], "uncited_sentences": []}
+    cited = {int(n) for group in LABEL.findall(text) for n in re.findall(r"P(\d+)", group)}
     sentences = [s.strip() for line in text.splitlines() for s in SENTENCE_END.split(line) if s.strip()]
     abstained = text.startswith(ABSTAIN)
     claims = [s for s in sentences if not s.startswith(NOT_CLAIMS)]
