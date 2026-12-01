@@ -92,7 +92,14 @@ DAY 4 GATE: PASSED (baseline exists before any neural component; improvement cri
 - Tests: 16 passing (clml 8, metrics 4, answer 4 with fake model)
 - Open: Q0001 off-target without abstaining; abstain 0/10; unsupported-but-cited claims need Day 7 support check
 DAY 5 GATE: PASSED (A/B on the same 10 questions with numbers; no uncited answers in the sample)
-Next (Day 6, Huyen Ch. 6): chunking with stable IDs into pgvector, dense embeddings, hybrid BM25+vector, reranker
+
+## Day 6 — 2026-12-01 — RAG retrieval (Huyen Ch. 6)
+- Chunking: kept the corpus's own passages (Eval100 scores those chunk_ids); 25,702/124,796 (21%) exceed 512 tokens
+  and are truncated for embedding
+- bge-small-en-v1.5 (384-d): 374 passages/s probe, full corpus 3.9 min, 0.76 GB VRAM; pgvector table `passages` + HNSW cosine
+- Dense only: nDCG 0.3154 / MRR 0.4272 / R@10 0.36 — vs BM25 better 45, worse 34; Fisher p>=0.05 -> NOT adopted
+- Hybrid RRF (k=60 from Cormack 2009, depth 100 each): nDCG 0.3278ᵃ / MRR 0.4907ᵃ / R@10 0.38;
+  better 49, worse 23 -> passes all 4 improvement rules -> ADOPTED (new bar: 0.3278)
 
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
