@@ -70,13 +70,15 @@ def _():
     return f"pgvector {v[0]}"
 
 
-@check("ollama reachable from WSL")
+@check("ollama reachable")
 def _():
     import httpx
     hosts = [os.environ.get("OLLAMA_HOST", ""), "http://127.0.0.1:11434"]
-    gw = subprocess.run(["sh", "-c", "ip route show default | awk '{print $3}'"], capture_output=True, text=True).stdout.strip()
-    if gw:
-        hosts.append(f"http://{gw}:11434")
+    if sys.platform.startswith("linux"):  # WSL fallback: the Windows host is the default gateway
+        gw = subprocess.run(["sh", "-c", "ip route show default | awk '{print $3}'"],
+                            capture_output=True, text=True).stdout.strip()
+        if gw:
+            hosts.append(f"http://{gw}:11434")
     errors = []
     for h in filter(None, hosts):
         try:
