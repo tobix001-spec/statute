@@ -4,7 +4,6 @@
 import json, subprocess, sys
 from datetime import date
 from pathlib import Path
-
 from run_eval100 import load_gold, score
 
 RESULTS = Path("evals/RESULTS.md")
@@ -25,6 +24,9 @@ def git_hash() -> str:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 3:    
+        print(__doc__    )
+        sys.exit(2)
     run_path, label = Path(sys.argv[1]), sys.argv[2]
     data = json.loads(run_path.read_text())
     m = score(data["run"], load_gold())
