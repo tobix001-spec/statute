@@ -12,6 +12,7 @@ CORPUS = "uk-statutecorpus_v1.0/corpus/uk-statutecorpus_passages_2020-2024_v1.0.
 GOLD = Path("data/gold/eval100/uk-statutecorpus_eval100_2020-2024_v1.0.jsonl")
 RUN = Path("evals/runs/bm25_v1.json")
 TOP_N = 5
+MAX_CHARS = 2500        # per passage; keeps 5 passages + prompt inside num_ctx 8192
 
 version = sys.argv[1] if len(sys.argv) > 1 else "v1"
 queries = {q["qid"]: q["query"] for q in map(json.loads, GOLD.open(encoding="utf-8"))}
@@ -25,7 +26,8 @@ with zipfile.ZipFile(ZIP) as z, z.open(CORPUS) as raw:
         p = json.loads(line)
         if p["metadata"]["chunk_id"] in need:
             title = p["metadata"]["file_name"].removesuffix(".txt")
-            texts[p["metadata"]["chunk_id"]] = f"{title}: {p['content']}"
+            body = p["content"] if len(p["content"]) <= MAX_CHARS else p["content"][:MAX_CHARS] + " …[passage truncated]"
+            texts[p["metadata"]["chunk_id"]] = f"{title}: {body}"
 
 out = Path(f"evals/answers/{version}.jsonl")
 out.parent.mkdir(parents=True, exist_ok=True)
@@ -36,7 +38,7 @@ with out.open("w", encoding="utf-8") as f:
             r = ask(build_messages(queries[qid], [texts[p] for p in pids], version))
         except ValueError as e:                     # the context-budget guard refused
             r = {"answer": f"SKIPPED: {e}", "prompt_tokens": 0, "answer_tokens": 0, "seconds": 0.0}
-        row = {"qid": qid, "version": version, "question": queries[qid], "passage_ids": pids, **r,
+        row = {"qid": qid, "version": version, "max_chars": MAX_CHARS, "question": queries[qid], "passage_ids": pids, **r,
                "checks": check_answer(r["answer"], len(pids))}
         f.write(json.dumps(row, ensure_ascii=False) + "\n")
         c = row["checks"]
