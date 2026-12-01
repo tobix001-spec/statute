@@ -22,3 +22,17 @@ num_ctx 8192. Answers: `evals/answers/<version>.jsonl`. Checks: `src/statute/che
 - **Decision: not adopted** (no improvement on the gate metric; spraying slightly worse). v1 remains default.
 - Lesson: on a 7B model, adding rules in the system prompt did not change the two behaviours we
   targeted (uncited opening summary, failing to abstain). Rules alone are not enough → enforce in code.
+
+## v1 + repair — 2026-12-01 (code: src/statute/answer.py, prompt: repair_v1.md)
+- Pipeline: answer → check_answer → if uncited sentences, ONE repair turn naming them → keep the
+  retry only if it is no worse → strip any sentence still uncited → if nothing left, abstain.
+- First attempt (retry always kept): Q0041's repair pasted raw legislation fragments (4 uncited);
+  stripping left unreadable quotes → hit the metric (0 uncited), missed the goal. Fixed with
+  "keep the retry only if no worse".
+- Result: **uncited sentences 0/10 answers** (gate met); Q0091 repaired and kept; Q0041 repair
+  rejected, its one uncited opening sentence stripped; 8/10 untouched. Extra latency only on
+  repaired answers (+2–4 s). Disclaimer 10/10, bad labels 0.
+- Still open (not fixable by format checks): Q0001 answers a different question; abstain 0/10;
+  first smoke test showed an unsupported-but-cited claim → needs a support check (Day 7).
+- Note: temperature 0 is not bit-exact on GPU — Q0091's repaired text differed between two runs.
+- **Decision: adopt v1 + repair as Statute's answer step.**

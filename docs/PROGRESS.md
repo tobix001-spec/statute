@@ -79,7 +79,20 @@ DAY 3 GATE: PASSED (harness runs on dummy data; metrics defined in docs/EVAL100.
 - evals/record_result.py appends rows (date, git hash, config, metrics) to evals/RESULTS.md
 - Improvement rule written in docs/EVAL100.md before any neural component
 DAY 4 GATE: PASSED (baseline exists before any neural component; improvement criteria stated)
-Next (Day 5, Huyen Ch. 5): Statute prompts v1 in src/prompts/, A/B on 10 Eval100 questions
+
+## Day 5 — 2026-12-01 — Prompt engineering (Huyen Ch. 5)
+- src/prompts/: system_v1/v2.md, user_v1/v2.md, fewshot_v1/v2.json (CRA s.9 examples, not from Eval100), repair_v1.md,
+  ITERATION_LOG.md. Code: src/statute/prompting.py (build messages, context guard, temp 0, num_ctx 8192),
+  checks.py (format checks), answer.py (check -> repair once -> keep-if-not-worse -> strip -> abstain fallback)
+- Sample: 10 Eval100 q (every 10th), BM25 top-5, passages capped 2,500 chars
+- A/B: v1 uncited-answers 2/10, v2 2/10 (spraying slightly worse) -> v2 NOT adopted
+- v1 + repair: uncited 0/10, disclaimer 10/10, bad labels 0 -> adopted
+- Broke/fixed: checker missed [P4, P5] + split at "No." (fixed); 2/10 skipped by context guard (passage cap);
+  repair made Q0041 worse (keep-if-not-worse rule); tutor's edit instructions not applied by user -> Claude applied
+- Tests: 16 passing (clml 8, metrics 4, answer 4 with fake model)
+- Open: Q0001 off-target without abstaining; abstain 0/10; unsupported-but-cited claims need Day 7 support check
+DAY 5 GATE: PASSED (A/B on the same 10 questions with numbers; no uncited answers in the sample)
+Next (Day 6, Huyen Ch. 6): chunking with stable IDs into pgvector, dense embeddings, hybrid BM25+vector, reranker
 
 Day 2 old next-list: gate items — user explains tokens/context/sampling; user reviews SPEC.md; model choice
 
