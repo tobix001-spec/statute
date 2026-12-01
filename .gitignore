@@ -21,3 +21,7 @@ models/
 *.pdf
 # Docker volume
 pgdata/
+
+# Local copies of the user's original files (kept on disk, not tracked)
+AGENTS.original.md
+MASTER_PROPMT.md
