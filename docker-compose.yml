@@ -1,4 +1,5 @@
 # Postgres + pgvector for Statute. Credentials come from .env (gitignored).
+name: statute   # fixed project name -> volume stays "statute_statute_pgdata" whatever the folder is called
 services:
   db:
     image: pgvector/pgvector:pg17
