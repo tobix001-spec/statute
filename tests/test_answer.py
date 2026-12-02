@@ -17,14 +17,14 @@ def test_clean_answer_is_not_repaired(monkeypatch):
 
 
 def test_good_repair_is_kept(monkeypatch):
-    monkeypatch.setattr(A, "ask", fake_model([f"Summary. A thing must be done [P1].\n{DISCLAIMER}",
+    monkeypatch.setattr(A, "ask", fake_model([f"A thing must be done [P1]. Summary.\n{DISCLAIMER}",
                                              f"A thing must be done [P1].\n{DISCLAIMER}"]))
     r = A.answer("q?", PASSAGES)
     assert r["repaired"] and not r.get("repair_rejected") and r["answer"].startswith("A thing must be done [P1].")
 
 
 def test_worse_repair_is_rejected_and_original_stripped(monkeypatch):
-    monkeypatch.setattr(A, "ask", fake_model([f"Summary. A thing must be done [P1].\n{DISCLAIMER}",
+    monkeypatch.setattr(A, "ask", fake_model([f"A thing must be done [P1]. Summary.\n{DISCLAIMER}",
                                              f"Junk one. Junk two. Junk three.\n{DISCLAIMER}"]))
     r = A.answer("q?", PASSAGES)
     assert r["repair_rejected"] and r["stripped"] == ["Summary."]

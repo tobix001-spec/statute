@@ -8,12 +8,6 @@ For each sentence: SUPPORTED / NOT SUPPORTED / PARTLY by its cited source.
 **Statute:**
 
 No provision found.
-The passages do cover amendments to the Animal Feed (Composition, Marketing and Use) Regulations (Northern Ireland) 2016, but do not provide specific details on the amendments made [1, 2, 3].
-
-Sources:
-[1] The Food and Feed Hygiene and Safety (Miscellaneous Amendments) Regulations (Northern Ireland) 2020, regulation 4 (version unknown) — https://www.legislation.gov.uk/nisr/2020/291/regulation/4/made
-[2] The Food and Feed Hygiene and Safety (Miscellaneous Amendments) Regulations (Northern Ireland) 2020, regulation 5 (version unknown) — https://www.legislation.gov.uk/nisr/2020/291/regulation/5/made
-[3] The Retained EU Law (Revocation and Reform) Act 2023 (Consequential Amendments) (Wales) Regulations 2023, regulation 18 (version unknown) — https://www.legislation.gov.uk/wsi/2023/1332/regulation/18/made
 
 General information only, not legal advice.
 
@@ -74,29 +68,73 @@ General information only, not legal advice.
 
 **Statute:**
 
-No provision found.
+Producers must collect and keep records of scheme packaging for at least four years, provide these records to SEPA, accept returns of scheme packaging, and pay a deposit to retailers for returned packaging [1, 2].
+
+Sources:
+[1] The Deposit and Return Scheme for Scotland Regulations 2020, regulation 11 (version 2022-07-01) — https://www.legislation.gov.uk/sdsi/2020/9780111044681/regulation/11
+[2] The Deposit and Return Scheme for Scotland Regulations 2020, regulation 11 (version 2025-07-01) — https://www.legislation.gov.uk/ssi/2020/154/regulation/11  ⚠ live text differs from the indexed copy — check the source
 
 General information only, not legal advice.
 
 <details><summary>Cited passage text</summary>
 
-**P5** (verified) https://www.legislation.gov.uk/ukdsi/2022/9780348241549/regulation/12
+**P3** (verified) https://www.legislation.gov.uk/sdsi/2020/9780111044681/regulation/11
 
-> Exempt packaging
-> 12.—(1) A producer is not subject to data collection obligations or data reporting obligations in relation to any packaging or packaging materials which is exempt in relation to that producer.
-> (2) Packaging and packaging materials are exempt in relation to a producer (“P”) for the purposes of these Regulations, where the packaging or packaging materials are—
+> Producer obligations: further provision
+> 11.—(1) A registered producer must—
 > (a)
-> reused packaging which is primary packaging;
+> collect and keep for at least four years from the date on which the information is collected a record of the information specified in paragraph (2),
 > (b)
-> production residues from the production of packaging or packaging materials or from any other production process occurring before, during or after P handled the packaging or packaging materials;
+> provide that information to SEPA in such form and at such intervals as SEPA may require,
 > (c)
-> any packaging or packaging materials exported from the United Kingdom by P, including packaging or packaging materials exported through an agent acting on P’s behalf or which to P’s reasonable knowledge were otherwise exported from the United Kingdom (with the exception of any packaging or packaging materials exported from the United Kingdom to a marine installation);
+> accept the return by a retailer or wholesaler of any scheme packaging that was—
+> (i)
+> first made available by the producer to be marketed, offered for sale or sold for the purposes of its retail sale in Scotland, and
+> (ii)
+> sold by that producer to that retailer or wholesaler,
 > (d)
-> reused secondary or tertiary packaging, with the exception of any such reused packaging imported into the United Kingdom; or
+> pay a sum equal to the deposit to a retailer or wholesaler for each item of scheme packaging returned in accordance with sub-paragraph (c),
 > (e)
-> packaging which is scheme packaging.
-> (3) In paragraph (2)(c), “marine installation” means any artificial island, installation or structure at sea, other than a vessel.
-> (4) In paragraph (2)(e), “scheme packaging” means the packaging for a Scottish scheme article that is conceived or designed to come in direct contact with a drink (within the meaning of regulation 2
+> within the time limits specified in the producer’s operational plan, collect scheme packaging first made available by that producer to be marketed, offered for sale or sold for the purposes of its retail sale in Scotland from any of the following—
+> (i)
+> a return point operator,
+> (ii)
+> a retailer operating a takeback service,
+> (iii)
+> a hospitality retailer,
+> (f)
+> within the time limits specified in the producer’s operational plan, pay to a person from whom the producer has collected scheme packaging in accordance with sub-paragraph (e) a sum equal to the deposit for each item of scheme packaging collected,
+> (g)
+> within the time limits specified in the producer’s operational plan, pay to the person from whom the producer has collected scheme packaging in
+
+**P4** (text_differs) https://www.legislation.gov.uk/ssi/2020/154/regulation/11
+
+> Producer obligations: further provision
+> 11.—(1) A registered producer must—
+> (a)
+> collect and keep for at least four years from the date on which the information is collected a record of the information specified in paragraph (2),
+> (b)
+> provide that information to SEPA in such form and at such intervals as SEPA may require,
+> (c)
+> accept the return by a retailer or wholesaler of any scheme packaging that was—
+> (i)
+> first made available by the producer to be marketed, offered for sale or sold for the purposes of its retail sale in Scotland, and
+> (ii)
+> sold by that producer to that retailer or wholesaler,
+> (d)
+> pay a sum equal to the deposit to a retailer or wholesaler for each item of scheme packaging returned in accordance with sub-paragraph (c),
+> (e)
+> within the time limits specified in the producer’s operational plan, collect scheme packaging first made available by that producer to be marketed, offered for sale or sold for the purposes of its retail sale in Scotland from any of the following—
+> (i)
+> a return point operator,
+> (ii)
+> a retailer operating a takeback service,
+> (iii)
+> a hospitality retailer,
+> (f)
+> within the time limits specified in the producer’s operational plan, pay to a person from whom the producer has collected scheme packaging in accordance with sub-paragraph (e) a sum equal to the deposit for each item of scheme packaging collected,
+> (g)
+> within the time limits specified in the producer’s operational plan, pay to the person from whom the producer has collected scheme packaging in
 
 </details>
 
@@ -302,7 +340,7 @@ General information only, not legal advice.
 
 **Statute:**
 
-Provisions of the Coronavirus (Scotland) Act 2020 set to expire at the end of September 2021 include those in schedule 2, paragraphs 2 and 3 (moratorium on diligence: multiple applications); schedule 3 (children and vulnerable adults); schedule 4, paragraphs 11, 12, 14, and 15 (various modifications); schedule 5, paragraph 4 (alcohol licensing: licensing boards etc.); schedule 6, paragraphs 6, 13, and 15; and schedule 7, paragraphs 1, 5, 23 to 30 [1].
+Provisions of the Coronavirus (Scotland) Act 2020 set to expire at the end of September 2021 include those in schedule 2, paragraphs 2 and 3 (moratorium on diligence: multiple applications); schedule 3 (children and vulnerable adults); schedule 4, paragraphs 11, 12, 14, and 15 (various modifications); schedule 5, paragraph 4 (alcohol licensing: licensing boards etc.); schedule 6, paragraphs 6, 13, and 15 (various modifications); and schedule 7, paragraphs 1, 5, 23 to 30 (various modifications) [1].
 
 Sources:
 [1] Coronavirus (Extension and Expiry) (Scotland) Act 2021, section 2 (version 2021-08-05) — https://www.legislation.gov.uk/asp/2021/19/section/2
@@ -394,10 +432,10 @@ General information only, not legal advice.
 
 **Statute:**
 
-The Department of Agriculture, Environment and Rural Affairs can make regulations about the circumstances in which carbon units may or may not be credited to, or debited from, the net Northern Ireland emissions account [1]. These regulations must ensure that credited carbon units cease to be available to offset other greenhouse gas emissions and set a limit on the net amount of carbon units by which the account may be reduced [1].
+The Department of Agriculture, Environment and Rural Affairs can make regulations about the circumstances in which carbon units may or may not be credited to, or debited from, the net Northern Ireland emissions account [1]. These regulations must ensure that credited carbon units cease to be available to offset other greenhouse gas emissions and set a limit on the net amount of carbon units that can reduce the account, which cannot exceed 25% of the aggregate amount of net Northern Ireland emissions for the period [1].
 
 Sources:
-[1] Climate Change Act (Northern Ireland) 2022, section 11 (version unknown) — https://www.legislation.gov.uk/nia/2022/31/section/11/enacted
+[1] Climate Change Act (Northern Ireland) 2022, section 11 (as enacted 2022-06-06) — https://www.legislation.gov.uk/nia/2022/31/section/11/enacted
 
 General information only, not legal advice.
 
@@ -428,15 +466,27 @@ General information only, not legal advice.
 
 **Statute:**
 
-The conditions for payment of an allowance include the receipt of an application by the Scottish Ministers by a specified date, which must include an undertaking to repay any amount requested following a revision [1, 2]. Additionally, the application must accept the terms of repayment if requested [1, 2].
+The conditions for payment of an allowance include the receipt of an application by the Scottish Ministers by a specified date, which must include an undertaking by the applicant to repay any amount requested following a revision [2, 3]. Additionally, the holder must be accepted for admission to the course of education for which the allowance is awarded [1, 4].
 
 Sources:
-[1] The Student Support (Scotland) Regulations 2022, regulation 5 (version 2026-08-01) — https://www.legislation.gov.uk/ssi/2022/157/regulation/5
-[2] The Student Support (Scotland) Regulations 2022, regulation 9 (version 2026-08-01) — https://www.legislation.gov.uk/ssi/2022/157/regulation/9
+[1] The Student Support (Scotland) Regulations 2022, regulation 10 (version 2026-08-01) — https://www.legislation.gov.uk/ssi/2022/157/regulation/10
+[2] The Student Support (Scotland) Regulations 2022, regulation 5 (version 2026-08-01) — https://www.legislation.gov.uk/ssi/2022/157/regulation/5
+[3] The Student Support (Scotland) Regulations 2022, regulation 9 (version 2026-08-01) — https://www.legislation.gov.uk/ssi/2022/157/regulation/9
+[4] The Children’s Hearings (Scotland) Act 2011 (Children’s Advocacy Services) Regulations 2020, regulation 6 (as made 2020-11-10) — https://www.legislation.gov.uk/ssi/2020/370/regulation/6/made
 
 General information only, not legal advice.
 
 <details><summary>Cited passage text</summary>
+
+**P1** (verified) https://www.legislation.gov.uk/ssi/2022/157/regulation/10
+
+> Method of payment
+> 10.—(1) The allowance may be paid to the holder or to another person for their benefit, or in part to the holder and in part to such other person, and any sum in respect of fees payable to an educational institution which is included in the amount of the allowance may be paid on behalf of the holder to the institution.
+> (2) The allowance may be paid in a single payment or by instalments as the Scottish Ministers think fit, but no payment is to be made before the holder has been accepted for admission to the course of education for which the allowance is awarded.
+> (3) Payments may be made in such manner as the Scottish Ministers consider appropriate, and they may make it a condition of entitlement to payment that the person eligible for support must provide them with particulars of a bank or building society account in the United Kingdom into which payments may be made by electronic transfer.
+> Commencement Information
+> I1
+> Reg. 10 in force at 1.8.2022, see reg. 1
 
 **P2** (verified) https://www.legislation.gov.uk/ssi/2022/157/regulation/5
 
@@ -468,6 +518,11 @@ General information only, not legal advice.
 > (a)
 > by subtracting the amount of which the Scottish Ministers request repayment following revisal in terms of regulation 8(4) from the amount of any other allowance payable under these Regulations for which the student is eligible in respect of any oth
 
+**P6** (verified) https://www.legislation.gov.uk/ssi/2020/370/regulation/6/made
+
+> Payment of fees, expenses and allowances to persons providing children’s advocacy services
+> 6.  Where a service provider has entered into arrangements with the Scottish Ministers in accordance with section 122(5) of the Act, they shall be entitled to the payment of fees, expenses and allowances in accordance with those arrangements.
+
 </details>
 
 ---
@@ -476,24 +531,40 @@ General information only, not legal advice.
 
 **Statute:**
 
-No provision found.
+(Scotland) Regulations 2014 to require deeds to be registered in the Land Register by electronic means in circumstances set out in the Regulations [1].
+
+Sources:
+[1] The Registers of Scotland (Digital Registration, etc.) Regulations 2022, regulation 2 (version 2022-01-01) — https://www.legislation.gov.uk/sdsi/2022/9780111052754/regulation/2
 
 General information only, not legal advice.
 
 <details><summary>Cited passage text</summary>
 
-**P1** (not_law) https://www.legislation.gov.uk/sdsi/2022/9780111052754/signature
+**P4** (verified) https://www.legislation.gov.uk/sdsi/2022/9780111052754/regulation/2
 
-> Name
-> Authorised to sign by the Scottish Ministers
-> St Andrew’s House,
-> Edinburgh
-> Date
-> EXPLANATORY NOTE
-> (This note is not part of the Regulations)
-> These Regulations alter the arrangements for registering certain documents in the registers under the management and control of the Keeper of the Registers of Scotland.
-> They make provision for registration in the Land Register of Scotland and the Register of Sasines as part of changes enabling digital copies of traditional (e.g. paper) documents sent electronically to be registered in the Land Register on a permanent basis, a change to be proposed by forthcoming provision by a bill in the Scottish Parliament. These changes would have effect in practice from the re-enactment of the temporary measures in schedule 7 of the Coronavirus (Scotland) Act 2020 and schedule 4 of the Coronavirus (Scotland) (No. 2) Act 2020 which have similar effect.
-> Regulation 2 accordingly amends the Land Register Rules etc. (Scotland) Regulations 2014 to require deeds to be registered in the Land Register by electronic means in circumstances set out in the Regulations. Deeds in the form of traditional documents (e.g. on paper) may still be registered if the computer system is unavailable, the applicant has no computer system with access to the internet, or the Keeper is otherwise satisfied that exceptional circumstances make electronic registration impractical (which includes applications to register deeds submitted by natural persons not engaging the services
+> Submission of digital copy traditional documents in the Land Register
+> 2.—(1) The Land Register Rules etc. (Scotland) Regulations 2014(1) are amended as follows.
+> (2) In regulation 7 (procedure and form to apply for registration in the Land Register)(2)—
+> (a)
+> at the end of the heading, add “- deeds or voluntary registration”,
+> (b)
+> in paragraph (1)(a) after “Act”, insert “(other than by submission of a copy of the deed)”.
+> (3) After regulation 7, insert—
+> “Procedure and form to apply for registration in the Land Register – copy deeds
+> 7A.—(1) An application for registration by submission by electronic means of a copy of a deed which is a traditional document must be sent to the Keeper in accordance with paragraphs (2) and (3).
+> (2) The application must be sent using a computer system under section 99 of the Act unless—
+> (a)
+> the computer system notifies the applicant who attempts to use it that it is unavailable for a period of 48 hours or longer,
+> (b)
+> the applicant has no computer facilities with access to the internet, or
+> (c)
+> the Keeper is otherwise satisfied that exceptional circumstances make it impractical to do so.
+> (3) In particular, paragraph (2)(c) is met—
+> (a)
+> if the applicant is a natural person who granted the deed, or to whom the deed is granted, and
+> (b)
+> the application is not made by a person who, in connection with the grant, acts as a solicitor or other legal adviser to the person.
+> (4) In this regulation “traditional document” bears the meaning it has in the Requirements of
 
 </details>
 
@@ -593,33 +664,37 @@ General information only, not legal advice.
 
 **Statute:**
 
-A natural person may apply to the district council for a certificate of exemption in the respect of a dog if the person is 16 years or older and owns the dog [1].
+[1]
 
 Sources:
-[1] The Dangerous Dogs (Compensation and Exemption Schemes) (England and Wales) Order 2023, article 6 (version 2026-11-01) — https://www.legislation.gov.uk/uksi/2023/1204/article/6
+[1] The Dangerous Dogs (Compensation and Exemption Schemes) Order (Northern Ireland) 2024, article 6 (version 2026-11-01) — https://www.legislation.gov.uk/nisr/2024/155/article/6
 
 General information only, not legal advice.
 
 <details><summary>Cited passage text</summary>
 
-**P2** (verified) https://www.legislation.gov.uk/uksi/2023/1204/article/6
+**P1** (verified) https://www.legislation.gov.uk/nisr/2024/155/article/6
 
 > Application for a certificate of exemption
-> 6.—(1) A natural person may apply to the Secretary of State for a certificate of exemption in respect of a dog if the person is 16 years or older and owns the dog.
-> (2) An application for a certificate of exemption must contain such particulars, be in such form and be accompanied by such evidence as the Secretary of State may reasonably require.
-> (3) A person applying for a certificate of exemption must pay the Secretary of State a fee of £92.40.
-> (4) On receipt of an application for a certificate of exemption, the Secretary of State must grant the application and issue a certificate of exemption in respect of the dog to which the application relates if—
+> 6.—(1) The keeper of a dog may apply to the district council for a certificate of exemption in the respect of that dog.
+> (2) A rehoming organisation may apply to the district council for a certificate of exemption in respect of a dog if—
 > (a)
-> the application for the certificate is made on or before the relevant time;
+> the dog was taken into its care before 5th July 2024; or
 > (b)
-> the Secretary of State is satisfied that the application meets the requirements in paragraph (2); and
-> (c)
-> the application fee referred to in paragraph (3) has been paid to the Secretary of State on or before the relevant time.
-> (5) For the purposes of paragraph (4), an application is made, and the application fee in relation to that application is paid, on or before the relevant time if—
+> the dog is a puppy born before the appointed day to a female dog which was in the care of the rehoming organisation at the time of its birth, having been taken into the care of the rehoming organisation before 5th July 2024.
+> (3) An application for a certificate of exemption must contain such particulars, be in such form and be accompanied by such evidence as the district council may reasonably require for the purpose of satisfying itself that—
 > (a)
-> in the case of an application which is sent by post or by email, the application and the application fee is received by the Secretary of State on or before 15th January 2024;
+> the dog is one to which Article 25A of the Order applies;
 > (b)
-> in the case of an application which is submitted through the online portal that is made available for any application under this article, th
+> the applicant is either—
+> (i)
+> the keeper; or
+> (ii)
+> a rehoming organisation applying for a certificate of exemption for a dog to which paragraph 2(a) or (b) applies.
+> (4) The applicant must pay a fee of £92.40 to the district council for a certificate of exemption.
+> (5) On receipt of an application for a certificate of exemption, the district council must grant the application and issue a certificate of exemption in respect of the dog to which the application relates if—
+> (a)
+> the application for the certificate is made at or before the relevant time unless the court has made an order in respect of the dog under Article 33(1), 33(1A) or 33(
 
 </details>
 
@@ -629,56 +704,11 @@ General information only, not legal advice.
 
 **Statute:**
 
-- is in residential care throughout the qualifying week [1].
-
-Sources:
-[1] The Social Fund Winter Fuel Payment Regulations (Northern Ireland) 2024, regulation 4 (version 2025-09-15) — https://www.legislation.gov.uk/nisr/2024/160/regulation/4  ⚠ live text differs from the indexed copy — check the source
+No provision found.
 
 General information only, not legal advice.
 
 <details><summary>Cited passage text</summary>
-
-**P1** (not_law) https://www.legislation.gov.uk/nisr/2024/160/note
-
-> EXPLANATORY NOTE
-> (This note is not part of the Regulations)
-> These Regulations require the Department to pay a winter fuel payment to a person who, in the week beginning on the third Monday in September in any year, has reached pensionable age, and
-> is ordinarily resident in Northern Ireland and entitled to income support, income-based jobseeker’s allowance, state pension credit, income-related employment and support allowance or universal credit (“relevant benefits”) or an award of child tax credit or working tax credit of not less than £26 in respect of the tax year 2024-25; or
-> is habitually resident in one of the countries listed in Schedule 1 and demonstrates an entitlement to a benefit in that country which is equivalent to a relevant benefit, if that person is covered by the Withdrawal Agreement or one of the other Agreements listed in regulation 2(3)(b) and they are able to demonstrate a genuine and sufficient link to the United Kingdom.
-> A person is not entitled to a winter fuel payment where the person:
-> is a member of a couple where the Department has paid a winter fuel payment in respect of the qualifying week to the other member of the couple;
-> is a member of a polygamous marriage where the Department has paid a winter fuel payment in respect of the qualifying week to another member of that marriage.
-> has been in hospital getting free treatment for more than a year;
-> is in prison serving a sentence throughout the qualifying week;
-> is in residential care throughout the qua
-
-**P6** (text_differs) https://www.legislation.gov.uk/nisr/2024/160/regulation/4
-
-> Persons not entitled to a Winter Fuel Payment
-> 4.—(1) Regulation 2 does not apply in respect of a person who—
-> (a)
-> throughout the qualifying week, is—
-> (i)
-> one member of a couple where the Department has paid a winter fuel payment in respect of the qualifying week to the other member of that couple;
-> (ii)
-> a member of a polygamous marriage where the Department has paid a winter fuel payment in respect of the qualifying week to another member of that marriage;
-> (iii)
-> receiving free in-patient treatment and has been receiving free in-patient treatment for a period of at least 52 weeks ending immediately before the qualifying week;
-> (iv)
-> detained in custody under a sentence imposed by a court; or
-> (v)
-> in residential care and has been in residential care for a period of at least 12 weeks ending immediately before the qualifying week;
-> (b)
-> having been ordinarily resident in Northern Ireland on a day falling within the qualifying week, becomes ordinarily resident in England and Wales or Scotland by the last day of that week; or
-> (c)
-> subject to paragraph (2), has not made a claim for a winter fuel payment on or before 31st March following the qualifying week in respect of the winter following that week.
-> (2) Paragraph (1)(c) does not apply where—
-> (a)
-> a payment has been made by virtue of regulation 5(1) in respect of the winter following the qualifying week; or
-> (b)
-> regulation 5(2) applies.
-> (3) In this regulation—
-> “nursing home” has the meaning assigned to it by Article 11 of the Health and Pers
 
 </details>
 
@@ -746,10 +776,11 @@ General information only, not legal advice.
 
 **Statute:**
 
-For statutory parental bereavement pay, the notice must be given to the liable party before the end of the 28-day period starting from the first day of the period for which pay is claimed, or as soon as reasonably practicable if this is not possible [1]. Evidence of entitlement must include the claimant's name and the date of the deceased's death, and a declaration meeting conditions prescribed by the regulations [1].
+For statutory parental bereavement pay, the notice must be given before the end of the 28-day period starting from the first day of the period for which payment is to be made, or as soon as reasonably practicable if it is not feasible to give it within this period [1, 2]. Evidence of entitlement must include the claimant's name and the date of the deceased's death, and a declaration that the claimant meets the prescribed conditions [1, 2].
 
 Sources:
 [1] The Statutory Parental Bereavement Pay (General) Regulations 2020, regulation 8 (version 2026-04-06) — https://www.legislation.gov.uk/uksi/2020/233/regulation/8
+[2] The Statutory Parental Bereavement Pay (General) (No. 2) Regulations (Northern Ireland) 2023, regulation 8 (version 2026-04-06) — https://www.legislation.gov.uk/nisr/2023/155/regulation/8
 
 General information only, not legal advice.
 
@@ -777,6 +808,28 @@ General information only, not legal advice.
 > (5) The declaration referred to in paragraph (2)(b) must be provided at the same time as a notice is first given under paragraph (1) in respect of C's death.
 > (6) Where notice under paragraph (1) is given prior to the start of the 
 
+**P3** (verified) https://www.legislation.gov.uk/nisr/2023/155/regulation/8
+
+> Notice and evidence requirements for statutory parental bereavement pay
+> 8.—(1) The notice provided for in section 167ZZ10(1) of the 1992 Act (notice to be given stating the week or weeks in respect of which payments are to be made) must be given to whoever will be liable to pay statutory parental bereavement pay—
+> (a)
+> before the end of the period of 28 days beginning with the first day of the period in respect of which payment of statutory parental bereavement pay is to be made; or
+> (b)
+> in a case where it is not reasonably practicable for the person to give the notice in accordance with sub-paragraph (a), as soon as reasonably practicable.
+> (2) A person must provide evidence of entitlement to statutory parental bereavement pay by providing in writing to whoever will be liable to pay statutory parental bereavement pay—
+> (a)
+> the information specified in paragraph (3); and
+> (b)
+> a declaration that the person meets one of the conditions prescribed in regulation 4(1).
+> (3) The information referred to in paragraph (2)(a) is as follows—
+> (a)
+> the name of the person claiming the statutory parental bereavement pay; and
+> (b)
+> the date of C’s death.
+> (4) The information referred to in paragraph (3) must be provided at the same time as a notice is given under paragraph (1).
+> (5) The declaration referred to in paragraph (2)(b) must be provided at the same time as a notice is first given under paragraph (1) in respect of C’s death.
+> (6) Where notice under paragraph (1) is given prior to the start of the
+
 </details>
 
 ---
@@ -785,7 +838,7 @@ General information only, not legal advice.
 
 **Statute:**
 
-Eligible employers can reclaim Statutory Sick Pay (SSP) costs from HMRC if the employee's period of incapacity for work is related to coronavirus and any day of incapacity falls on or after 21st December 2021 [1]. The amount an eligible employer can reclaim is limited to £192.70 per employee, with a total limit based on the number of employees enrolled in PAYE schemes on 30th November 2021 [1]. Employers cannot claim if receiving such aid would exceed the maximum temporary aid amount or if the employee is furloughed due to COVID-19 [1].
+Eligible employers can reclaim Statutory Sick Pay (SSP) costs from HMRC if the employee's period of incapacity for work is related to coronavirus and any day of incapacity for work falls on or after 21st December 2021 [1]. The amount an eligible employer can reclaim is limited to £192.70 per employee, with a total limit based on the number of employees enrolled in PAYE schemes on 30th November 2021 [1]. Employers cannot claim if receiving such a reimbursement would exceed the maximum temporary aid amount or if the employee is entitled to a government grant due to furlough [1].
 
 Sources:
 [1] The Statutory Sick Pay (Coronavirus) (Funding of Employers’ Liabilities) (Northern Ireland) Regulations 2022, regulation 3 (version 2022-03-17) — https://www.legislation.gov.uk/uksi/2022/9/regulation/3
@@ -825,11 +878,40 @@ General information only, not legal advice.
 
 **Statute:**
 
-No provision found.
+Amendments to Article 4 include changing the reference from "the Community" to "Great Britain" in various places, and defining "appropriate authority" as the Secretary of State, Welsh Ministers, or Scottish Ministers, depending on the jurisdiction [1]. The reference to "Community agreements" is changed to "agreements between the United Kingdom and" [1].
+
+Sources:
+[1] The Import of, and Trade in, Animals and Animal Products (Miscellaneous Amendments) (EU Exit) Regulations 2020, regulation 53 (version 2020-01-01) — https://www.legislation.gov.uk/ukdsi/2020/9780348213928/regulation/53
 
 General information only, not legal advice.
 
 <details><summary>Cited passage text</summary>
+
+**P6** (verified) https://www.legislation.gov.uk/ukdsi/2020/9780348213928/regulation/53
+
+> Commission Regulation (EC) No 798/2008 laying down a list of third countries, territories, zones or compartments from which poultry and poultry products may be imported into and transit through the Community and the veterinary certification requirements
+> 53.—(1) Commission Regulation (EC) No 798/2008 laying down a list of third countries, territories, zones or compartments from which poultry and poultry products may be imported into and transit through the Community and the veterinary certification requirements is amended as follows.
+> (2) In Article 1—
+> (a)
+> in paragraph 1—
+> (i)
+> in the words before point (a), for “the Community” substitute “Great Britain”,
+> (ii)
+> in the words after point (b), for “the Community” substitute “Great Britain”;
+> (b)
+> in paragraph 3, for “Community agreements with” substitute “agreements between the United Kingdom and”.
+> (3) In Article 2, after the definition in numbered point (20), insert—
+> “(21) ‘appropriate authority’ means the Secretary of State (in relation to England), the Welsh Ministers (in relation to Wales) and the Scottish Ministers (in relation to Scotland); but the ‘appropriate authority’ is the Secretary of State if consent is given by:
+> (a)
+> in relation to Wales, the Welsh Ministers;
+> (b)
+> in relation to Scotland, the Scottish Ministers.
+> (22) ‘third country’ means any country or territory other than the British Islands.”.
+> (4) In Article 3—
+> (a)
+> in the heading for “the Community” substitute “Great Britain”;
+> (b)
+> in the text, for “the Community” substi
 
 </details>
 
@@ -843,13 +925,13 @@ The ISIL (Da’esh) and Al-Qaida (United Nations Sanctions) (EU Exit) Regulation
 
 Sources:
 [1] The Sanctions (EU Exit) (Consequential Provisions) (Amendment) Regulations 2020, regulation 2 (version 2020-01-01) — https://www.legislation.gov.uk/ukdsi/2020/9780348211986/regulation/2
-[2] The ISIL (Da’esh) and Al-Qaida (United Nations Sanctions) (Overseas Territories) Order 2020, article 2 (version unknown) — https://www.legislation.gov.uk/uksi/2020/1608/article/2/made
+[2] The ISIL (Da’esh) and Al-Qaida (United Nations Sanctions) (Overseas Territories) Order 2020, article 2 (as made 2020-12-16) — https://www.legislation.gov.uk/uksi/2020/1608/article/2/made
 [3] The Sanctions (EU Exit) (Miscellaneous Amendments) (No.3) Regulations 2020, regulation 6 (version 2020-12-31) — https://www.legislation.gov.uk/uksi/2020/950/regulation/6
 [4] The Sanctions (EU Exit) (Consequential Provisions) (Amendment) Regulations 2020, regulation 2 (version 2020-12-31) — https://www.legislation.gov.uk/uksi/2020/1289/regulation/2
-[5] The Sanctions (Humanitarian Exception) (Amendment) Regulations 2023, regulation 6 (version unknown) — https://www.legislation.gov.uk/uksi/2023/121/regulation/6/made
+[5] The Sanctions (Humanitarian Exception) (Amendment) Regulations 2023, regulation 6 (as made 2023-02-06) — https://www.legislation.gov.uk/uksi/2023/121/regulation/6/made
 [6] The Sanctions (EU Exit) (Miscellaneous Amendments) Regulations 2020, regulation 6 (version 2020-12-31) — https://www.legislation.gov.uk/uksi/2020/591/regulation/6
-[7] The Sanctions (EU Exit) (Miscellaneous Amendments) Regulations 2024, regulation 6 (version unknown) — https://www.legislation.gov.uk/uksi/2024/644/regulation/6/made
-[8] The Sanctions (EU Exit) (Miscellaneous Amendments) Regulations 2022, regulation 6 (version unknown) — https://www.legislation.gov.uk/uksi/2022/819/regulation/6/made
+[7] The Sanctions (EU Exit) (Miscellaneous Amendments) Regulations 2024, regulation 6 (as made 2024-05-14) — https://www.legislation.gov.uk/uksi/2024/644/regulation/6/made
+[8] The Sanctions (EU Exit) (Miscellaneous Amendments) Regulations 2022, regulation 6 (as made 2022-07-14) — https://www.legislation.gov.uk/uksi/2022/819/regulation/6/made
 
 General information only, not legal advice.
 
@@ -1037,14 +1119,14 @@ General information only, not legal advice.
 
 **Statute:**
 
-[1] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020 amend the ordinary residence requirements for persons granted stateless leave and their family members across various student support regulations.
-[2] A person granted stateless leave who is ordinarily resident in England on the first day of the first academic year of the course is considered an eligible student.
-[3] A person granted stateless leave who is ordinarily resident in the United Kingdom on the first day of the designated further education course is considered an eligible student.
+These amendments update the criteria for eligibility based on ordinary residence in the United Kingdom or England on the first day of the academic year [1, 2, 3, 4, 5].
 
 Sources:
-[1] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 24 (version unknown) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/24/made
-[2] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 22 (version unknown) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/22/made
-[3] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 21 (version unknown) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/21/made
+[1] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 24 (as made 2020-11-03) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/24/made
+[2] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 23 (as made 2020-11-03) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/23/made
+[3] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 22 (as made 2020-11-03) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/22/made
+[4] The Education (Student Support, etc.) (Amendment) Regulations (Northern Ireland) 2021, regulation 15 (as made 2021-03-04) — https://www.legislation.gov.uk/nisr/2021/50/regulation/15/made
+[5] The Education (Student Fees, Awards and Support etc.) (Amendment) (No. 3) Regulations 2020, regulation 21 (as made 2020-11-03) — https://www.legislation.gov.uk/uksi/2020/1203/regulation/21/made
 
 General information only, not legal advice.
 
@@ -1077,6 +1159,36 @@ General information only, not legal advice.
 > “Persons granted Calais leave
 > 5C.  A person granted Calais leave who is o
 
+**P3** (verified) https://www.legislation.gov.uk/uksi/2020/1203/regulation/23/made
+
+> Amendments relating to ordinary residence requirements
+> 23.—(1) Part 2 of the Schedule to the Higher Education (Fee Limit Condition) (England) Regulations 2017(1) (qualifying persons: prescribed categories) is amended as follows.
+> (2) In paragraph 5A (persons granted stateless leave and their family members)—
+> (a)
+> for sub-paragraph (1) substitute—
+> “(1) A person granted stateless leave, who is ordinarily resident in the United Kingdom on the first day of the first academic year of the course.”;
+> (b)
+> in sub-paragraph (2), for paragraphs (b) and (c) substitute—
+> “(b)
+> who is ordinarily resident in the United Kingdom and Islands and has not ceased to be so resident since being given leave to enter or remain in the United Kingdom; and
+> (c)
+> who is ordinarily resident in the United Kingdom on the first day of the first academic year of the course.”;
+> (c)
+> in sub-paragraph (3), for paragraphs (c) and (d) substitute—
+> “(c)
+> who is ordinarily resident in the United Kingdom and Islands and has not ceased to be so resident since being given leave to enter or remain in the United Kingdom; and
+> (d)
+> who is ordinarily resident in the United Kingdom on the first day of the first academic year of the course.”.
+> (3) In paragraph 5B (persons granted section 67 leave)—
+> (a)
+> at the end of sub-paragraph (a), insert “and”;
+> (b)
+> for sub-paragraphs (b) to (d) substitute—
+> “(b)
+> is ordinarily resident in the United Kingdom on the first day of the first academic year of the course.”.
+> (4) For paragraph 5D substitute—
+> “Pe
+
 **P5** (verified) https://www.legislation.gov.uk/uksi/2020/1203/regulation/22/made
 
 > Amendments relating to ordinary residence requirements
@@ -1104,6 +1216,41 @@ General information only, not legal advice.
 > (3) For paragraph 4D substitute—
 > “Persons granted Calais leave
 > 4D.  A person granted Calais leave, who is ordinarily resident in England on the
+
+**P6** (verified) https://www.legislation.gov.uk/nisr/2021/50/regulation/15/made
+
+> Amendments relating to persons granted stateless leave and their family members
+> 15.  The Student Fees (Qualifying Courses and Persons) Regulations (Northern Ireland) 2007 are amended as follows —
+> (a)
+> In sub-paragraph (c) of regulation 5(1)—
+> (i)
+> after “4A” insert “4B, 4C, 4D, 4E, 4F”;
+> (b)
+> in paragraph 1(1) of Schedule 1, after the definition of “persons granted indefinite leave to remain as a victim of domestic violence or domestic abuse” insert—
+> ““person granted stateless leave” means a person who—
+> (a)
+> has extant leave to remain as a stateless person under the immigration rules (within the meaning given in section 33(1) of the Immigration Act 1971); and
+> (b)
+> has been ordinarily resident in the United Kingdom and Islands throughout the period since the person was granted such leave.”;
+> (c)
+> after paragraph 4E (as inserted by these regulations), insert—
+> “Persons granted stateless leave and their family members
+> 4F.  —
+> (1) A person granted stateless leave who is ordinarily resident in the United Kingdom on the first day of the first academic year of the course.
+> (2) A person—
+> (a)
+> who—
+> (i)
+> is the spouse or civil partner of a person granted stateless leave; and
+> (ii)
+> on the leave application date, was the spouse or civil partner of the person granted stateless leave; and
+> (b)
+> who is ordinarily resident in the United Kingdom on the first day of the first academic year of the course.
+> (3) A person—
+> (a)
+> who—
+> (i)
+> is the child of a person granted stateless leave or the child of the spouse or c
 
 **P7** (verified) https://www.legislation.gov.uk/uksi/2020/1203/regulation/21/made
 
@@ -1140,11 +1287,11 @@ General information only, not legal advice.
 
 **Statute:**
 
-Enforcement officers in Wales can enter premises during normal working hours without prior notice if they believe it is necessary for official controls or other official activities [1]. Notice is required for routine verification checks, but exceptions include failure to agree an appointment, believing notice would defeat the object of the entry, or having a reasonable suspicion of a contravention [1, 2].
+Enforcement officers in Wales can enter premises during normal working hours without prior notice if they believe it is necessary for official controls or other official activities [1]. Notice is required for routine verification checks, but exceptions apply if reasonable efforts to agree an appointment have failed, or if giving notice would defeat the object of the entry [1, 2].
 
 Sources:
 [1] The Official Controls (Animals, Feed and Food, Plant Health Fees etc.) (Wales) Regulations 2020, regulation 13 (version 2024-01-01) — https://www.legislation.gov.uk/wsi/2020/44/regulation/13
-[2] The Health Protection (Coronavirus Restrictions) (Functions of Local Authorities etc.) (Wales) Regulations 2020, part 4 (version 2022-03-26) — https://www.legislation.gov.uk/wsi/2020/1011/part/4
+[2] The Health Protection (Coronavirus Restrictions) (No. 5) (Wales) Regulations 2020, regulation 34 (version 2022-05-07) — https://www.legislation.gov.uk/wsi/2020/1609/regulation/34
 
 General information only, not legal advice.
 
@@ -1167,43 +1314,24 @@ General information only, not legal advice.
 > (a)
 > that there are reasonable grounds to enter those premises for the purpose of enforcing these Regulations or the [F1O
 
-**P3** (verified) https://www.legislation.gov.uk/wsi/2020/1011/part/4
+**P2** (verified) https://www.legislation.gov.uk/wsi/2020/1609/regulation/34
 
-> PART 4
-> Enforcement
-> Enforcement officers
-> 15.—(1) For the purposes of regulations 16, 17 and 19, an “enforcement officer” means—
+> Power of entry
+> 34.—(1) An enforcement officer may enter premises, if the officer—
 > (a)
-> a constable,
+> has reasonable grounds for suspecting that a requirement imposed by these Regulations is being, has been or is about to be contravened on the premises, and
 > (b)
-> a police community support officer, or
-> (c)
-> a person designated by—
-> (i)
-> the Welsh Ministers,
-> (ii)
-> a local authority,
-> (iii)
-> a National Park authority in Wales, or
-> (iv)
-> Natural Resources Wales,
-> for the purposes of regulations 16 to 19 (but see paragraph (2)).
-> (2) A person designated by a National Park authority or Natural Resources Wales may exercise an enforcement officer's functions only in relation to a contravention (or alleged contravention) of the requirement in regulation 14(4).
+> considers it necessary to enter the premises for the purpose of ascertaining whether the requirement is being, has been or is about to be contravened.
+> (2) An enforcement officer entering premises in accordance with paragraph (1) may take such other persons, equipment and materials onto the premises as appears to the officer to be appropriate.
+> (3) An enforcement officer entering premises in accordance with paragraph (1)—
+> (a)
+> if asked by a person on the premises, must show evidence of the officer's identity and outline the purpose for which the power is exercised;
+> (b)
+> if the premises are unoccupied or the occupier is temporarily absent, must leave the premises as effectively secured against unauthorised entry as when the officer found them.
+> (4) An enforcement officer may enter premises which are wholly or mainly used as a private dwelling only if the enforcement officer is a constable.
 > Commencement Information
 > I1
-> Reg. 15 in force at 18.9.2020 at 12.01 a.m., see reg. 1(3)
-> Enforcement actions
-> 16.—(1) An enforcement officer may give a compliance notice to a person if the officer has reasonable grounds for suspecting that the person—
-> (a)
-> is acting in contravention of a premises direction, event direction or public place direction, or
-> (b)
-> is failing, or has failed, to take the steps required under regulation 5(6), 6(5) or [F17(8)].
-> (2) A compliance notice may specify measures that the person to whom it is given must take as soon as is reasonably practicable so as to—
-> (a)
-> prevent that person from continuing to act in contravention of the direction, or
-> (b)
-> rectify the failure to take the steps.
-> (3) Where a constable has reasonable grounds for suspecting that a person is on premises in contravention of a premises direction, the constable may
+> Reg. 34 in force at 20.12.2020, see reg. 1(3)
 
 </details>
 
@@ -1213,7 +1341,7 @@ General information only, not legal advice.
 
 **Statute:**
 
-An authorised person exercising powers in relation to plant protection products and components may enter premises or inspect records [1]. A person may be required to provide an authorised person with such assistance, information or facilities as the authorised person may reasonably require for the purpose of the execution or enforcement of these Regulations or the Official Controls Regulations [1].
+An authorised person exercising powers in relation to plant protection products and components to enter premises or to inspect records may be accompanied by authorised officers of another competent authority, show records to such officers, and make copies for them [1].
 
 Sources:
 [1] The Official Controls (Plant Protection Products) Regulations 2020, regulation 6 (version 2025-02-27) — https://www.legislation.gov.uk/uksi/2020/552/regulation/6

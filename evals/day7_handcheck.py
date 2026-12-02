@@ -1,5 +1,5 @@
 """Day 7 gate: run the full pipeline on 20 fresh Eval100 questions; save answers + cited passage text for hand review."""
-import json, time
+import json, sys, time
 from pathlib import Path
 
 import httpx
@@ -8,12 +8,14 @@ from statute.pipeline import ask_statute
 from statute.retrieve import Retriever
 
 GOLD = Path("data/gold/eval100/uk-statutecorpus_eval100_2020-2024_v1.0.jsonl")
-OUT_JSONL = Path("evals/answers/day7_pipeline.jsonl")
-OUT_MD = Path("evals/answers/day7_handcheck.md")
+FRESH = "--fresh" in sys.argv          # validation set: never used to find or fix bugs
+OUT_JSONL = Path(f"evals/answers/day7_{'fresh_' if FRESH else ''}pipeline.jsonl")
+OUT_MD = Path(f"evals/answers/day7_{'fresh_' if FRESH else ''}handcheck.md")
 
 queries = {q["qid"]: q["query"] for q in map(json.loads, GOLD.open(encoding="utf-8"))}
 qids = sorted(queries)
-sample = sorted(qids[3::10] + qids[7::10])                   # 20 qids, none in Day 5's qids[0::10]
+# dev set (used to find bugs): qids[3::10] + qids[7::10]; fresh set: qids[5::10] + qids[9::10]. Day 5 used qids[0::10].
+sample = sorted(qids[5::10] + qids[9::10]) if FRESH else sorted(qids[3::10] + qids[7::10])
 
 r = Retriever()
 c = httpx.Client(headers={"User-Agent": "statute-research-client/0.1"}, timeout=120, follow_redirects=True)

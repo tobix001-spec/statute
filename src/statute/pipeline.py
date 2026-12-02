@@ -6,7 +6,7 @@ import re
 import httpx
 
 from statute.answer import answer
-from statute.checks import DISCLAIMER, LABEL, check_answer
+from statute.checks import DISCLAIMER, LABEL, check_answer, normalize
 from statute.prompting import ABSTAIN
 from statute.retrieve import Retriever
 from statute.verify import check_source, format_citation
@@ -37,7 +37,7 @@ def _passage_text(p: dict) -> str:
 def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> dict:
     passages = retriever.search(question, k=K)
     ans = answer(question, [_passage_text(p) for p in passages])
-    text = ans["answer"]
+    text = normalize(ans["answer"])
     cited = sorted({int(n) for g in LABEL.findall(text) for n in re.findall(r"P(\d+)", g) if 1 <= int(n) <= len(passages)})
     checks = {n: check_source(passages[n - 1], client) for n in cited}
 
