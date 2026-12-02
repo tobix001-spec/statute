@@ -1,0 +1,21 @@
+"""select_passages: non-law and duplicate passages never reach the model's prompt."""
+from statute.pipeline import select_passages
+
+U = "https://www.legislation.gov.uk/ssi/2020/154"
+
+
+def p(i, part, text):
+    return {"chunk_id": f"c{i}", "source_url": f"{U}/{part}", "content": text}
+
+
+def test_skips_signature_note_and_duplicates_then_fills_to_k():
+    cands = [p(1, "signature", "Signed by authority of the Scottish Ministers"),
+             p(2, "regulation/11", "11.—(1) A registered producer must collect records."),
+             p(3, "note", "EXPLANATORY NOTE (This note is not part of the Regulations)"),
+             p(4, "regulation/11/made", "11.—(1)  A registered producer must collect records."),   # same text, made copy
+             p(5, "regulation/12", "12. A retailer must accept returns."),
+             p(6, "regulation/13", "13. A return point operator must pay the deposit.")]
+    chosen, skipped = select_passages(cands, k=3)
+    assert [c["chunk_id"] for c in chosen] == ["c2", "c5", "c6"]
+    assert [s["chunk_id"] for s in skipped] == ["c1", "c3", "c4"]
+    assert "duplicate" in skipped[2]["why"]

@@ -8,10 +8,29 @@ import httpx
 from statute.answer import answer
 from statute.checks import DISCLAIMER, LABEL, check_answer, normalize
 from statute.prompting import ABSTAIN
+from statute.quality import classify, text_hash
 from statute.retrieve import Retriever
 from statute.verify import check_source, format_citation
 
 K, MAX_CHARS = 8, 1500                  # most passages that fit the num_ctx 8192 budget (≈500 tokens each)
+POOL = 16                               # Day 8: fetch 2×K, then skip not-law / repealed / duplicate text (DATA_QUALITY.md)
+
+
+def select_passages(candidates: list[dict], k: int = K) -> tuple[list[dict], list[dict]]:
+    """First k candidates that are citable law with text not already chosen; also return what was skipped and why."""
+    chosen, skipped, seen = [], [], set()
+    for p in candidates:
+        q, h = classify(p["source_url"], p["content"]), text_hash(p["content"])
+        if q["kind"] != "law":
+            skipped.append({"chunk_id": p["chunk_id"], "why": q["why"]})
+        elif h in seen:
+            skipped.append({"chunk_id": p["chunk_id"], "why": "duplicate text (e.g. draft and made copy)"})
+        else:
+            seen.add(h)
+            chosen.append(p)
+        if len(chosen) == k:
+            break
+    return chosen, skipped
 CITABLE = {"verified", "text_differs"}  # not_law / editorial / unavailable sources may not support a claim
 SUPPORT_THRESHOLD = 0.5                 # fixed Day 7 before re-testing: share of a sentence's content words in its cited text
 STOP = set("that this with from have been which their there these those must shall under such other into where when "
@@ -35,7 +54,7 @@ def _passage_text(p: dict) -> str:
 
 
 def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> dict:
-    passages = retriever.search(question, k=K)
+    passages, skipped = select_passages(retriever.search(question, k=POOL))
     ans = answer(question, [_passage_text(p) for p in passages])
     text = normalize(ans["answer"])
     cited = sorted({int(n) for g in LABEL.findall(text) for n in re.findall(r"P(\d+)", g) if 1 <= int(n) <= len(passages)})
@@ -68,6 +87,6 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> di
                for n in used]
     return {"question": question, "answer": "\n".join([final, "", "Sources:", *sources, "", DISCLAIMER]) if used
             else f"{ABSTAIN}\n\n{DISCLAIMER}",
-            "passages": [p["chunk_id"] for p in passages], "source_checks": checks, "repaired": ans["repaired"],
+            "passages": [p["chunk_id"] for p in passages], "skipped_passages": skipped, "source_checks": checks, "repaired": ans["repaired"],
             "stripped": ans["stripped"], "unsupported": unsupported, "raw_answer": ans["first_answer"],
             "seconds": ans["seconds"], "final_checks": final_checks}
