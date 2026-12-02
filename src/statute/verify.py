@@ -8,7 +8,18 @@ from pathlib import Path
 import httpx
 from lxml import etree
 
-NS = {"dct": "http://purl.org/dc/terms/"}
+NS = {"dct": "http://purl.org/dc/terms/", "ukm": "http://www.legislation.gov.uk/namespaces/metadata"}
+
+
+def _version(root) -> tuple[str | None, str]:
+    """Revised text has dct:valid; '/made' and '/enacted' versions don't, so fall back to the made/enactment date."""
+    if v := root.findtext(".//dct:valid", namespaces=NS):
+        return v, "version"
+    for tag, kind in (("ukm:Made", "as made"), ("ukm:EnactmentDate", "as enacted")):
+        el = root.find(f".//{tag}", NS)
+        if el is not None and el.get("Date"):
+            return el.get("Date"), kind
+    return None, "version"
 MATCH_THRESHOLD = 0.80          # fixed on Day 7 from the Day 6 spot-check (genuine passages scored 85–96%)
 CACHE = Path.home() / ".cache" / "statute" / "source_checks.json"
 EDITORIAL = re.compile(r"\btextual amendments\b|\brevoked\b|^\s*f\d+\b")
@@ -63,8 +74,9 @@ def check_source(passage: dict, client: httpx.Client) -> dict:
             status = "editorial"
         else:
             status = "verified" if overlap >= MATCH_THRESHOLD else "text_differs"
+        version_date, version_kind = _version(root)
         result = {"status": status, "overlap": round(overlap, 3), "url": url, "note": NOT_LAW_PARTS.get(part),
-                  "version_date": root.findtext(".//dct:valid", namespaces=NS), "checked_on": str(date.today())}
+                  "version_date": version_date, "version_kind": version_kind, "checked_on": str(date.today())}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     cache[passage["chunk_id"]] = result
     CACHE.write_text(json.dumps(cache, indent=1))
@@ -72,5 +84,6 @@ def check_source(passage: dict, client: httpx.Client) -> dict:
 
 
 def format_citation(passage: dict, check: dict) -> str:
-    version = f"version {check['version_date']}" if check.get("version_date") else "version unknown"
+    version = (f"{check.get('version_kind', 'version')} {check['version_date']}" if check.get("version_date")
+               else "version unknown")
     return f"{passage['title'].splitlines()[0]}, {provision_label(check['url'])} ({version}) — {check['url']}"

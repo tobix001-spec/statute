@@ -52,8 +52,8 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> di
             continue
         kept.append(line)
     body = [l for l in kept if l.strip() and l.strip() != DISCLAIMER]
-    if not any(LABEL.search(l) for l in body) and not (body and body[0].startswith(ABSTAIN)):
-        body = [ABSTAIN]
+    if not any(LABEL.search(l) for l in body) or body[0].startswith(ABSTAIN):
+        body = [ABSTAIN]                                    # an abstention carries no claims or sources (Q0004)
     final_checks = check_answer("\n".join(body + [DISCLAIMER]), len(passages))   # BEFORE renumbering [P#] -> [#]
 
     used = sorted({int(n) for l in body for g in LABEL.findall(l) for n in re.findall(r"P(\d+)", g)})

@@ -35,6 +35,13 @@ def test_matching_source_is_verified_with_version_date(tmp_path, monkeypatch):
     assert result["status"] == "verified" and result["version_date"] == "2024-01-01"
 
 
+def test_made_version_falls_back_to_made_date():
+    from lxml import etree
+    made = (b'<Legislation xmlns:ukm="http://www.legislation.gov.uk/namespaces/metadata">'
+            b'<ukm:Made Date="2020-11-30"/></Legislation>')
+    assert V._version(etree.fromstring(made)) == ("2020-11-30", "as made")
+
+
 def test_explanatory_note_is_not_law(tmp_path, monkeypatch):
     monkeypatch.setattr(V, "CACHE", tmp_path / "cache.json")
     monkeypatch.setattr(V.time, "sleep", lambda s: None)

@@ -1,0 +1,38 @@
+"""Day 7 gate: run the full pipeline on 20 fresh Eval100 questions; save answers + cited passage text for hand review."""
+import json, time
+from pathlib import Path
+
+import httpx
+
+from statute.pipeline import ask_statute
+from statute.retrieve import Retriever
+
+GOLD = Path("data/gold/eval100/uk-statutecorpus_eval100_2020-2024_v1.0.jsonl")
+OUT_JSONL = Path("evals/answers/day7_pipeline.jsonl")
+OUT_MD = Path("evals/answers/day7_handcheck.md")
+
+queries = {q["qid"]: q["query"] for q in map(json.loads, GOLD.open(encoding="utf-8"))}
+qids = sorted(queries)
+sample = sorted(qids[3::10] + qids[7::10])                   # 20 qids, none in Day 5's qids[0::10]
+
+r = Retriever()
+c = httpx.Client(headers={"User-Agent": "statute-research-client/0.1"}, timeout=120, follow_redirects=True)
+text_of = lambda cid: r.db.execute("SELECT content FROM passages WHERE chunk_id = %s", (cid,)).fetchone()[0]
+
+md = ["# Day 7 hand-check — 20 answers\n", "For each sentence: SUPPORTED / NOT SUPPORTED / PARTLY by its cited source.\n"]
+with OUT_JSONL.open("w", encoding="utf-8") as f:
+    for qid in sample:
+        t0 = time.time()
+        res = ask_statute(queries[qid], r, c)
+        res |= {"qid": qid, "total_seconds": round(time.time() - t0, 1)}
+        f.write(json.dumps(res, ensure_ascii=False) + "\n")
+        fc = res["final_checks"]
+        print(f"{qid} {res['total_seconds']:5.1f}s abstain={fc['abstained']!s:<5} uncited={len(fc['uncited_sentences'])} "
+              f"sources={[v['status'] for v in res['source_checks'].values()]}")
+        md += [f"\n---\n## {qid}\n**Q:** {queries[qid]}\n\n**Statute:**\n\n{res['answer']}\n",
+               "\n<details><summary>Cited passage text</summary>\n"]
+        for n, chk in res["source_checks"].items():
+            md.append(f"\n**P{n}** ({chk['status']}) {chk.get('url')}\n\n> " + text_of(res["passages"][n - 1])[:1500].replace("\n", "\n> ") + "\n")
+        md.append("\n</details>\n")
+OUT_MD.write_text("".join(md), encoding="utf-8")
+print("wrote", OUT_JSONL, "and", OUT_MD)

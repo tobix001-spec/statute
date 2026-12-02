@@ -35,8 +35,11 @@ def answer(question: str, passages: list[str], version: str = "v1", repair: bool
                       prompt_tokens=first["prompt_tokens"] + retry["prompt_tokens"],
                       answer_tokens=first["answer_tokens"] + retry["answer_tokens"],
                       seconds=first["seconds"] + retry["seconds"])
-        # Keep the retry only if it is no worse; a repair that adds problems is discarded (Q0041, Day 5).
-        if len(retry_checks["uncited_sentences"]) <= len(checks["uncited_sentences"]) and not retry_checks["bad_labels"]:
+        # Keep the retry only if it is no worse (Q0041, Day 5) AND cites no passage the first answer didn't:
+        # on Day 7 repairs swapped correct sources for wrong ones (Q0008 P3,P4 -> P5; Q0054 NI -> E&W).
+        new_labels = set(retry_checks["cited_labels"]) - set(checks["cited_labels"])
+        if (len(retry_checks["uncited_sentences"]) <= len(checks["uncited_sentences"])
+                and not retry_checks["bad_labels"] and not new_labels):
             result["answer"], checks = retry["answer"], retry_checks
         else:
             result["repair_rejected"] = True

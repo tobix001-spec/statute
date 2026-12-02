@@ -31,6 +31,14 @@ def test_worse_repair_is_rejected_and_original_stripped(monkeypatch):
     assert r["answer"] == f"A thing must be done [P1].\n{DISCLAIMER}"
 
 
+def test_repair_that_introduces_a_new_source_is_rejected(monkeypatch):
+    # Day 7 Q0008/Q0054: the repair "fixed" an uncited sentence by citing a different (wrong) passage.
+    monkeypatch.setattr(A, "ask", fake_model([f"A thing must be done [P1]. Summary.\n{DISCLAIMER}",
+                                             f"A thing must be done [P2]. Summary [P2].\n{DISCLAIMER}"]))
+    r = A.answer("q?", PASSAGES)
+    assert r["repair_rejected"] and r["answer"] == f"A thing must be done [P1].\n{DISCLAIMER}"
+
+
 def test_everything_uncited_falls_back_to_abstain(monkeypatch):
     monkeypatch.setattr(A, "ask", fake_model([f"Uncited claim.\n{DISCLAIMER}", f"Still uncited.\n{DISCLAIMER}"]))
     r = A.answer("q?", PASSAGES)
