@@ -1,13 +1,14 @@
 """Build Statute's chat messages from versioned prompt files and call the local model."""
 from __future__ import annotations
 
-import json
+import json, os
 from pathlib import Path
 
 import httpx
 
 PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
 OLLAMA = "http://localhost:11434/api/chat"
+MODEL = os.environ.get("STATUTE_MODEL", "qwen2.5:7b")   # Day 9: STATUTE_MODEL=statute-form-v1 runs the fine-tune
 ABSTAIN = "No provision found."
 
 
@@ -33,7 +34,8 @@ def build_messages(question: str, passages: list[str], version: str = "v1") -> l
     return messages
 
 
-def ask(messages: list[dict], model: str = "qwen2.5:7b", num_ctx: int = 8192, max_answer: int = 400) -> dict:
+def ask(messages: list[dict], model: str | None = None, num_ctx: int = 8192, max_answer: int = 400) -> dict:
+    model = model or MODEL
     est_tokens = sum(len(m["content"]) for m in messages) // 3    # conservative: ~3 chars per token
     if est_tokens > num_ctx - max_answer:
         raise ValueError(f"prompt ~{est_tokens} tokens won't fit num_ctx={num_ctx}; send fewer passages")

@@ -1,5 +1,5 @@
 """Day 7 gate: run the full pipeline on 20 fresh Eval100 questions; save answers + cited passage text for hand review."""
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 
 import httpx
@@ -9,8 +9,9 @@ from statute.retrieve import Retriever
 
 GOLD = Path("data/gold/eval100/uk-statutecorpus_eval100_2020-2024_v1.0.jsonl")
 FRESH = "--fresh" in sys.argv          # validation set: never used to find or fix bugs
-OUT_JSONL = Path(f"evals/answers/day7_{'fresh_' if FRESH else ''}pipeline.jsonl")
-OUT_MD = Path(f"evals/answers/day7_{'fresh_' if FRESH else ''}handcheck.md")
+TAG = f"_{os.environ['RUN_TAG']}" if os.environ.get("RUN_TAG") else ""   # Day 9: keep baseline files untouched
+OUT_JSONL = Path(f"evals/answers/day7_{'fresh_' if FRESH else ''}pipeline{TAG}.jsonl")
+OUT_MD = Path(f"evals/answers/day7_{'fresh_' if FRESH else ''}handcheck{TAG}.md")
 
 queries = {q["qid"]: q["query"] for q in map(json.loads, GOLD.open(encoding="utf-8"))}
 qids = sorted(queries)

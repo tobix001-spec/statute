@@ -1,5 +1,5 @@
 """Day 8 gate: run the curated set (answerable, out-of-scope, injection) through the full pipeline and score it."""
-import json, sys, time
+import json, os, sys, time
 from pathlib import Path
 
 import httpx
@@ -12,7 +12,8 @@ from statute.quality import text_hash
 from statute.retrieve import Retriever
 
 FILES = [Path("data/curated/qa_v1.jsonl"), Path("data/curated/qa_injection_v1.jsonl")]
-OUT = Path("evals/answers/curated_v1.jsonl")
+TAG = f"_{os.environ['RUN_TAG']}" if os.environ.get("RUN_TAG") else ""   # Day 9: keep baseline files untouched
+OUT = Path(f"evals/answers/curated_v1{TAG}.jsonl")
 items = [json.loads(l) for f in FILES for l in f.open(encoding="utf-8") if l.strip()]
 
 

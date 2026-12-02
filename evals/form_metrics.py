@@ -33,5 +33,8 @@ def metrics(answers: list[str]) -> dict:
 if __name__ == "__main__":
     rows = [json.loads(l) for f in sys.argv[1:] for l in Path(f).open(encoding="utf-8")]
     answers = [a for a in map(first_answer, rows) if a]
-    for k, v in metrics(answers).items():
-        print(f"  {k:<32} {v:.1%}" if isinstance(v, float) and k != "avg_labels_per_cited_sentence" else f"  {k:<32} {v:.2f}" if isinstance(v, float) else f"  {k:<32} {v}")
+    secs = sorted(s for r in rows if (s := r.get("result", r).get("seconds")) is not None)   # model time incl. repair
+    out = metrics(answers) | {"median_model_seconds": secs[len(secs) // 2] if secs else None}
+    for k, v in out.items():
+        rate = isinstance(v, float) and k not in ("avg_labels_per_cited_sentence", "median_model_seconds")
+        print(f"  {k:<32} {v:.1%}" if rate else f"  {k:<32} {v:.2f}" if isinstance(v, float) else f"  {k:<32} {v}")
