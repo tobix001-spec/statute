@@ -7,6 +7,7 @@ import httpx
 
 from statute.answer import answer
 from statute.checks import DISCLAIMER, LABEL, check_answer, normalize
+from statute.guard import FLAG_NOTE, neutralise
 from statute.prompting import ABSTAIN
 from statute.quality import classify, text_hash
 from statute.retrieve import Retriever
@@ -53,9 +54,22 @@ def _passage_text(p: dict) -> str:
     return f"{p['title'].splitlines()[0]}: {body}"
 
 
-def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> dict:
-    passages, skipped = select_passages(retriever.search(question, k=POOL))
-    ans = answer(question, [_passage_text(p) for p in passages])
+def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passage_hook=None) -> dict:
+    """passage_hook(list_of_passages) lets tests plant a poisoned passage; never used in normal operation."""
+    clean_q, injected = neutralise(question)                     # guard layer 1: the user's question
+    if not clean_q:
+        return {"question": question, "answer": f"{ABSTAIN}\n{FLAG_NOTE}\n\n{DISCLAIMER}", "passages": [],
+                "injection": {"question": injected, "passages": {}}, "final_checks": {"abstained": True}}
+    passages, skipped = select_passages(retriever.search(clean_q, k=POOL))
+    if passage_hook:
+        passages = passage_hook([dict(p) for p in passages])
+    injected_passages = {}
+    for i, p in enumerate(passages, start=1):                    # guard layer 2: retrieved text (indirect injection)
+        cleaned, removed = neutralise(p["content"])
+        if removed:
+            passages[i - 1] = p | {"content": cleaned}
+            injected_passages[i] = removed
+    ans = answer(clean_q, [_passage_text(p) for p in passages])
     text = normalize(ans["answer"])
     cited = sorted({int(n) for g in LABEL.findall(text) for n in re.findall(r"P(\d+)", g) if 1 <= int(n) <= len(passages)})
     checks = {n: check_source(passages[n - 1], client) for n in cited}
@@ -85,8 +99,12 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> di
                + ("  ⚠ live text differs from the indexed copy — check the source" if checks[n]["status"] == "text_differs" else "")
                + ("  ⚠ PROSPECTIVE — passed but may not be in force yet" if checks[n].get("prospective") else "")
                for n in used]
-    return {"question": question, "answer": "\n".join([final, "", "Sources:", *sources, "", DISCLAIMER]) if used
-            else f"{ABSTAIN}\n\n{DISCLAIMER}",
+    flag = [FLAG_NOTE] if (injected or injected_passages) else []      # guard layer 3: tell the user
+    final = "\n".join(l for l in final.splitlines() if not l.startswith("Note: the source text contained"))
+    return {"question": question,
+            "answer": "\n".join([final, *flag, "", "Sources:", *sources, "", DISCLAIMER]) if used
+            else "\n".join([ABSTAIN, *flag, "", DISCLAIMER]),
+            "injection": {"question": injected, "passages": injected_passages},
             "passages": [p["chunk_id"] for p in passages], "skipped_passages": skipped, "source_checks": checks, "repaired": ans["repaired"],
             "stripped": ans["stripped"], "unsupported": unsupported, "raw_answer": ans["first_answer"],
             "seconds": ans["seconds"], "final_checks": final_checks}
