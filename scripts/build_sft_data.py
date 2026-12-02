@@ -40,9 +40,17 @@ print(f"pool {len(pool):,} passages from allowed instruments; picked {len(picked
 qgen = (PROMPTS / "qgen_v1.md").read_text(encoding="utf-8")
 client = httpx.Client(headers={"User-Agent": "statute-research-client/0.1"}, timeout=120, follow_redirects=True)
 OUT.parent.mkdir(parents=True, exist_ok=True)
-kept, t0 = 0, time.time()
-with PARTIAL.open("w", encoding="utf-8") as f:
+# Resume: `picked` is the same every run (seed 9), so restart just after the last seed already kept in PARTIAL.
+done = [json.loads(l)["meta"]["seed_chunk"] for l in PARTIAL.open(encoding="utf-8")] if PARTIAL.exists() else []
+order = {x[0]: i for i, x in enumerate(picked, start=1)}
+start = max((order[c] for c in done), default=0) + 1
+kept, t0 = len(done), time.time()
+if done:
+    print(f"resuming: {len(done)} examples already in {PARTIAL.name}, starting at passage {start}")
+with PARTIAL.open("a", encoding="utf-8") as f:
     for i, (chunk_id, doc_id, title, url, content) in enumerate(picked, start=1):
+        if i < start:
+            continue
         q = ask([{"role": "system", "content": qgen},
                  {"role": "user", "content": f"<passage>\n{title.splitlines()[0]}: {content[:1500]}\n</passage>"}],
                 max_answer=80)["answer"].strip().splitlines()[0].strip()

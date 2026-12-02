@@ -49,6 +49,14 @@ def support(sentence: str, cited_texts: list[str]) -> float:
     return len(words & source) / len(words) if words else 1.0
 
 
+def drop_bad_labels(line: str, n_passages: int) -> str:
+    """Remove labels that point past the passages shown, e.g. [P3, P9] with 8 passages -> [P3] (Day 9 crash)."""
+    def fix(m):
+        ok = [n for n in re.findall(r"P(\d+)", m.group(1)) if 1 <= int(n) <= n_passages]
+        return "[" + ", ".join(f"P{n}" for n in ok) + "]" if ok else "[P0]"   # P0 = invalid; line gets dropped below
+    return LABEL.sub(fix, line)
+
+
 def _passage_text(p: dict) -> str:
     body = p["content"] if len(p["content"]) <= MAX_CHARS else p["content"][:MAX_CHARS] + " …[passage truncated]"
     return f"{p['title'].splitlines()[0]}: {body}"
@@ -76,7 +84,8 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passa
 
     kept, unsupported = [], []
     for line in text.splitlines():
-        labels = {int(n) for g in LABEL.findall(line) for n in re.findall(r"P(\d+)", g)}
+        line = drop_bad_labels(line, len(passages))
+        labels ={int(n) for g in LABEL.findall(line) for n in re.findall(r"P(\d+)", g)}
         usable = [n for n in labels if checks.get(n, {}).get("status") in CITABLE]
         if labels and not usable:
             continue                                        # every source behind this line is unusable

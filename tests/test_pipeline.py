@@ -1,5 +1,5 @@
 """select_passages: non-law and duplicate passages never reach the model's prompt."""
-from statute.pipeline import select_passages
+from statute.pipeline import drop_bad_labels, select_passages
 
 U = "https://www.legislation.gov.uk/ssi/2020/154"
 
@@ -19,3 +19,9 @@ def test_skips_signature_note_and_duplicates_then_fills_to_k():
     assert [c["chunk_id"] for c in chosen] == ["c2", "c5", "c6"]
     assert [s["chunk_id"] for s in skipped] == ["c1", "c3", "c4"]
     assert "duplicate" in skipped[2]["why"]
+
+
+def test_drop_bad_labels_keeps_valid_and_marks_all_invalid():
+    assert drop_bad_labels("A must pay [P3, P9].", 8) == "A must pay [P3]."
+    assert drop_bad_labels("A must pay [P9].", 8) == "A must pay [P0]."      # P0 never has a source -> line dropped
+    assert drop_bad_labels("No labels here.", 8) == "No labels here."
