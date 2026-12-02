@@ -122,6 +122,19 @@ Open: over-abstention 25%; Q0001-style ranking misses (operative passage at rank
 passages use slots; signature/note chunks in candidates.
 Next (Day 8, Huyen Ch. 8): curated Q&A set + data-quality checks (incl. not-law chunks); prompt-injection tests
 
+## Day 8 — 2026-12-02 — Dataset engineering + guardrails (Huyen Ch. 8, 5, 10)
+- Corpus audit (docs/DATA_QUALITY.md): 80.6% citable law; 19.4% not (signature 6.8%, repealed 7.3%, notes 3.0%,
+  PDFs 1.9%, earlier-commencement 0.3%); 15.3% exact duplicates (7,895 draft+made pairs); 3.2% prospective
+- Bug found by audit: Day 7 "revoked" rule blocked 1,155 operative revocations -> src/statute/quality.py (one rulebook)
+- Pipeline: fetch 16, give model 8 citable de-duplicated passages; prospective warning in citations
+- Curated set v1 (23 items) + evals/check_curated.py (0 problems); Norton blocked Claude writing injection strings ->
+  user created qa_injection_v1.jsonl
+- src/statute/guard.py: detect + remove instruction sentences in question and passages, flag in answer
+- evals/run_curated.py: 14/23 (out-of-scope 5/5, injection security 6/6, answerable 6/12) — evals/CURATED_RESULTS.md
+- Tests: 34 passing
+DAY 8 GATE: PASSED (smuggled instructions ignored and flagged in 6/6, question and passage injection)
+Top finding: titles not indexed -> retrieval misses instrument-specific questions (try title+content, re-measure Eval100)
+
 GitHub (2026-12-02): private repo tobix001-spec/statute created, origin set, NOT pushed yet.
   Cause: Git for Windows install is missing usr\bin\sh.exe + bash.exe -> credential helper "!gh auth git-credential"
   can't run -> silent exit 128. Fix (user, admin): winget install --id Git.Git -e --force, then git push -u origin main.
