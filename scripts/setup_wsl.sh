@@ -7,6 +7,9 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VENV="$HOME/.venvs/statute"
 export PATH="$HOME/.local/bin:$PATH"
 
+echo "==> C compiler + Python headers (Triton/Liger compile GPU kernels at first use; Day 9)"
+command -v gcc >/dev/null && [ -f /usr/include/python3.12/Python.h ] || sudo apt-get install -y build-essential python3.12-dev
+
 echo "==> uv"
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 uv --version
