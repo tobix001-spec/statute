@@ -135,6 +135,21 @@ Next (Day 8, Huyen Ch. 8): curated Q&A set + data-quality checks (incl. not-law 
 DAY 8 GATE: PASSED (smuggled instructions ignored and flagged in 6/6, question and passage injection)
 Top finding: titles not indexed -> retrieval misses instrument-specific questions (try title+content, re-measure Eval100)
 
+## Day 9 — 2026-12-02 — QLoRA fine-tune for answer FORM (Huyen Ch. 7, 8)
+- Pre-registered adoption rules first (docs/EXPERIMENT_QLORA.md), then data, then training
+- SFT data: 400 seed passages (no Eval100/curated instrument) -> synthetic question (qgen_v1) -> full pipeline ->
+  keep clean only + grounding filter (must cite seed instrument): 249 kept; dropped 25 with an excluded instrument in
+  retrieved context + 1 bad form -> 223 (data/sft/form_v1_train.jsonl). Only 2% had needed repair (low headroom)
+- Bug found: model cited [P9] with 8 passages -> crash; fix drop_bad_labels() in pipeline + test (35 passing)
+- QLoRA: Qwen2.5-7B-Instruct NF4, LoRA r16/a32 all-linear, completion-only loss, Liger; 2 epochs, 52 steps, 22 min,
+  peak 7.5 GiB; eval loss 0.107 -> 0.085 (min step 50), flat/up in epoch 2 (mild overfit)
+- Import: shard-wise merge (RAM ~4 GB) -> llama.cpp GGUF Q4_K_M (Ollama -q has no K-quants) -> statute-form-v1,
+  baseline TEMPLATE/SYSTEM copied: only the weights differ
+- 63-question test, both models same day, same pipeline: uncited first answers 14.5% -> 9.7% (primary rule <= 7%: FAIL);
+  paired 9 fixed vs 6 newly uncited (exact McNemar p ~ 0.61, not significant); all other rules passed
+DAY 9 RESULT: TRIED, NOT ADOPTED — keep qwen2.5:7b (pre-registered rule 1 not met). Gate (experiment run and recorded): PASSED
+Lesson: rejection-sampled data from the same model mostly re-teaches what it already does; the hard cases were filtered out
+
 GitHub (2026-12-02): private repo tobix001-spec/statute created, origin set, NOT pushed yet.
   Cause: Git for Windows install is missing usr\bin\sh.exe + bash.exe -> credential helper "!gh auth git-credential"
   can't run -> silent exit 128. Fix (user, admin): winget install --id Git.Git -e --force, then git push -u origin main.
