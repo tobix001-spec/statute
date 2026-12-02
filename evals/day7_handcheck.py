@@ -22,19 +22,20 @@ c = httpx.Client(headers={"User-Agent": "statute-research-client/0.1"}, timeout=
 text_of = lambda cid: r.db.execute("SELECT content FROM passages WHERE chunk_id = %s", (cid,)).fetchone()[0]
 
 md = ["# Day 7 hand-check — 20 answers\n", "For each sentence: SUPPORTED / NOT SUPPORTED / PARTLY by its cited source.\n"]
-with OUT_JSONL.open("w", encoding="utf-8") as f:
-    for qid in sample:
-        t0 = time.time()
-        res = ask_statute(queries[qid], r, c)
-        res |= {"qid": qid, "total_seconds": round(time.time() - t0, 1)}
-        f.write(json.dumps(res, ensure_ascii=False) + "\n")
-        fc = res["final_checks"]
-        print(f"{qid} {res['total_seconds']:5.1f}s abstain={fc['abstained']!s:<5} uncited={len(fc['uncited_sentences'])} "
-              f"sources={[v['status'] for v in res['source_checks'].values()]}")
-        md += [f"\n---\n## {qid}\n**Q:** {queries[qid]}\n\n**Statute:**\n\n{res['answer']}\n",
-               "\n<details><summary>Cited passage text</summary>\n"]
-        for n, chk in res["source_checks"].items():
-            md.append(f"\n**P{n}** ({chk['status']}) {chk.get('url')}\n\n> " + text_of(res["passages"][n - 1])[:1500].replace("\n", "\n> ") + "\n")
-        md.append("\n</details>\n")
+rows = []                                    # collect everything first; write only when ALL questions finish,
+for qid in sample:                           # so an interrupted run never overwrites earlier results
+    t0 = time.time()
+    res = ask_statute(queries[qid], r, c)
+    res |= {"qid": qid, "total_seconds": round(time.time() - t0, 1)}
+    rows.append(res)
+    fc = res["final_checks"]
+    print(f"{qid} {res['total_seconds']:5.1f}s abstain={fc['abstained']!s:<5} uncited={len(fc['uncited_sentences'])} "
+          f"sources={[v['status'] for v in res['source_checks'].values()]}")
+    md += [f"\n---\n## {qid}\n**Q:** {queries[qid]}\n\n**Statute:**\n\n{res['answer']}\n",
+           "\n<details><summary>Cited passage text</summary>\n"]
+    for n, chk in res["source_checks"].items():
+        md.append(f"\n**P{n}** ({chk['status']}) {chk.get('url')}\n\n> " + text_of(res["passages"][n - 1])[:1500].replace("\n", "\n> ") + "\n")
+    md.append("\n</details>\n")
+OUT_JSONL.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), encoding="utf-8")
 OUT_MD.write_text("".join(md), encoding="utf-8")
 print("wrote", OUT_JSONL, "and", OUT_MD)
