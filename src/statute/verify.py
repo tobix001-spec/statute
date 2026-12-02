@@ -38,12 +38,21 @@ def check_source(passage: dict, client: httpx.Client) -> dict:
     if passage["chunk_id"] in cache:
         return cache[passage["chunk_id"]]
     url = passage["source_url"].rstrip("/")
-    resp = client.get(url + "/data.xml")
-    time.sleep(1.0)                                          # polite to legislation.gov.uk
-    if resp.status_code != 200:
-        result = {"status": "unavailable", "http": resp.status_code, "url": url}
+    root, error = None, None
+    for attempt in range(2):                                 # one retry: public sites are sometimes slow
+        try:
+            resp = client.get(url + "/data.xml")
+            time.sleep(1.0)                                  # polite to legislation.gov.uk
+            if resp.status_code != 200:
+                error = f"HTTP {resp.status_code}"
+                break                                        # a 404 won't fix itself on retry
+            root = etree.fromstring(resp.content)
+            break
+        except (httpx.HTTPError, etree.XMLSyntaxError) as e:
+            error = type(e).__name__
+    if root is None:
+        return {"status": "unavailable", "error": error, "url": url}   # not cached: try again next time
     else:
-        root = etree.fromstring(resp.content)
         mine = _shingles(_norm(passage["content"]))
         overlap = len(mine & _shingles(_norm(" ".join(root.itertext())))) / max(1, len(mine))
         editorial = bool(EDITORIAL.search(_norm(passage["content"])[:300]))
