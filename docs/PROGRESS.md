@@ -110,6 +110,9 @@ DAY 5 GATE: PASSED (A/B on the same 10 questions with numbers; no uncited answer
   (Day 7, reuse fetch.py); some passages are editorial/revoked notices ("F1 ... revoked") -> filter (Day 8).
 DAY 6 GATE: PASSED (20+ instruments: 12,604; 5 passages spot-checked vs source/URL/version; nDCG@10 0.3950 vs
 BM25 0.2781 and MRR@10 0.5684 vs 0.4208, each stage significant vs the previous adopted system)
+GitHub (2026-12-02): private repo tobix001-spec/statute created, origin set, NOT pushed yet.
+  Cause: Git for Windows install is missing usr\bin\sh.exe + bash.exe -> credential helper "!gh auth git-credential"
+  can't run -> silent exit 128. Fix (user, admin): winget install --id Git.Git -e --force, then git push -u origin main.
 Next (Day 7, Huyen Ch. 6 agents): wire retrieval -> answer; citation verifier (version date fetch, support check);
 "no provision found" path; 20 answers checked by hand
 
