@@ -67,6 +67,12 @@ Postgres + pgvector in Docker.
 - **Generator model v0:** `qwen2.5:7b` (Ollama, Q4, 4.8 GB, 100% GPU), compared
   against one newer 7–8B model on Day 5 with numbers.
 - **Sampling:** temperature 0 for answers (repeatable, testable output).
+- **Citation unit (Day 7):** every sentence must carry a citation, OR sit in a paragraph whose closing
+  citation covers it. Each paragraph must still pass the support check (≥50% of its content words in
+  the cited passages). Sources must pass a live check (text match ≥80%, not an explanatory note or
+  signature block) and show their version date ("version", "as made" or "as enacted").
+- **Failure mode chosen:** when in doubt, abstain ("No provision found") rather than risk a wrong citation.
+  Measured cost on the Day 7 fresh set: 5/20 over-abstentions, 0 wrong citations.
 - **Context budget:** never send more than fits. Measured on Day 2: when a prompt
   exceeds `num_ctx`, Ollama silently keeps only ~num_ctx/2 tokens (4096 → 2050,
   8192 → 4098), and the model then answers confidently from the wrong text.
