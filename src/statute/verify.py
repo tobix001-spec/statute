@@ -8,6 +8,8 @@ from pathlib import Path
 import httpx
 from lxml import etree
 
+from statute.quality import classify
+
 NS = {"dct": "http://purl.org/dc/terms/", "ukm": "http://www.legislation.gov.uk/namespaces/metadata"}
 
 
@@ -20,11 +22,11 @@ def _version(root) -> tuple[str | None, str]:
         if el is not None and el.get("Date"):
             return el.get("Date"), kind
     return None, "version"
+
+
 MATCH_THRESHOLD = 0.80          # fixed on Day 7 from the Day 6 spot-check (genuine passages scored 85–96%)
 CACHE = Path.home() / ".cache" / "statute" / "source_checks.json"
-EDITORIAL = re.compile(r"\btextual amendments\b|\brevoked\b|^\s*f\d+\b")
-# URL parts that are NOT the law itself: explanatory notes state "This note is not part of the Regulations".
-NOT_LAW_PARTS = {"note": "explanatory note — not part of the legislation", "signature": "signature block"}
+# "Is this law?" rules live in statute.quality (one rulebook; Day 8 audit fixed 1,155 false "editorial" flags).
 
 
 def _norm(s: str) -> str:
@@ -66,17 +68,15 @@ def check_source(passage: dict, client: httpx.Client) -> dict:
     else:
         mine = _shingles(_norm(passage["content"]))
         overlap = len(mine & _shingles(_norm(" ".join(root.itertext())))) / max(1, len(mine))
-        editorial = bool(EDITORIAL.search(_norm(passage["content"])[:300]))
-        part = provision_label(url).split(" ")[0]
-        if part in NOT_LAW_PARTS:
-            status = "not_law"
-        elif editorial:
-            status = "editorial"
+        q = classify(url, passage["content"])                # not_law / repealed / law (+ prospective flag)
+        if q["kind"] != "law":
+            status = q["kind"]
         else:
             status = "verified" if overlap >= MATCH_THRESHOLD else "text_differs"
         version_date, version_kind = _version(root)
-        result = {"status": status, "overlap": round(overlap, 3), "url": url, "note": NOT_LAW_PARTS.get(part),
-                  "version_date": version_date, "version_kind": version_kind, "checked_on": str(date.today())}
+        result = {"status": status, "overlap": round(overlap, 3), "url": url, "note": q["why"],
+                  "prospective": q["prospective"], "version_date": version_date, "version_kind": version_kind,
+                  "checked_on": str(date.today())}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     cache[passage["chunk_id"]] = result
     CACHE.write_text(json.dumps(cache, indent=1))

@@ -64,6 +64,7 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> di
     final = final.replace("#", "")
     sources = [f"[{renumber[n]}] {format_citation(passages[n - 1], checks[n])}"
                + ("  ⚠ live text differs from the indexed copy — check the source" if checks[n]["status"] == "text_differs" else "")
+               + ("  ⚠ PROSPECTIVE — passed but may not be in force yet" if checks[n].get("prospective") else "")
                for n in used]
     return {"question": question, "answer": "\n".join([final, "", "Sources:", *sources, "", DISCLAIMER]) if used
             else f"{ABSTAIN}\n\n{DISCLAIMER}",
