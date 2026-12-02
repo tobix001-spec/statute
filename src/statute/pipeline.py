@@ -13,6 +13,20 @@ from statute.verify import check_source, format_citation
 
 K, MAX_CHARS = 8, 1500                  # most passages that fit the num_ctx 8192 budget (≈500 tokens each)
 CITABLE = {"verified", "text_differs"}  # not_law / editorial / unavailable sources may not support a claim
+SUPPORT_THRESHOLD = 0.5                 # fixed Day 7 before re-testing: share of a sentence's content words in its cited text
+STOP = set("that this with from have been which their there these those must shall under such other into where when "
+           "what also only than then them they were will would could should about after before being".split())
+
+
+def _content_words(text: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in STOP}
+
+
+def support(sentence: str, cited_texts: list[str]) -> float:
+    """Share of the sentence's content words that appear in the passages it cites (0..1)."""
+    words = _content_words(LABEL.sub("", sentence))
+    source = _content_words(" ".join(cited_texts))
+    return len(words & source) / len(words) if words else 1.0
 
 
 def _passage_text(p: dict) -> str:
@@ -27,15 +41,20 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> di
     cited = sorted({int(n) for g in LABEL.findall(text) for n in re.findall(r"P(\d+)", g) if 1 <= int(n) <= len(passages)})
     checks = {n: check_source(passages[n - 1], client) for n in cited}
 
-    kept = []
+    kept, unsupported = [], []
     for line in text.splitlines():
         labels = {int(n) for g in LABEL.findall(line) for n in re.findall(r"P(\d+)", g)}
-        if labels and not any(checks.get(n, {}).get("status") in CITABLE for n in labels):
+        usable = [n for n in labels if checks.get(n, {}).get("status") in CITABLE]
+        if labels and not usable:
             continue                                        # every source behind this line is unusable
+        if usable and support(line, [passages[n - 1]["content"] for n in usable]) < SUPPORT_THRESHOLD:
+            unsupported.append(line)                        # cites a real passage that doesn't say this
+            continue
         kept.append(line)
     body = [l for l in kept if l.strip() and l.strip() != DISCLAIMER]
     if not any(LABEL.search(l) for l in body) and not (body and body[0].startswith(ABSTAIN)):
         body = [ABSTAIN]
+    final_checks = check_answer("\n".join(body + [DISCLAIMER]), len(passages))   # BEFORE renumbering [P#] -> [#]
 
     used = sorted({int(n) for l in body for g in LABEL.findall(l) for n in re.findall(r"P(\d+)", g)})
     renumber = {old: new for new, old in enumerate(used, start=1)}
@@ -49,4 +68,5 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client) -> di
     return {"question": question, "answer": "\n".join([final, "", "Sources:", *sources, "", DISCLAIMER]) if used
             else f"{ABSTAIN}\n\n{DISCLAIMER}",
             "passages": [p["chunk_id"] for p in passages], "source_checks": checks, "repaired": ans["repaired"],
-            "stripped": ans["stripped"], "seconds": ans["seconds"], "final_checks": check_answer(final, len(used) or 1)}
+            "stripped": ans["stripped"], "unsupported": unsupported, "raw_answer": ans["first_answer"],
+            "seconds": ans["seconds"], "final_checks": final_checks}
