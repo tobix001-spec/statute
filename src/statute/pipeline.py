@@ -105,6 +105,10 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passa
             "answer": "\n".join([final, *flag, "", "Sources:", *sources, "", DISCLAIMER]) if used
             else "\n".join([ABSTAIN, *flag, "", DISCLAIMER]),
             "injection": {"question": injected, "passages": injected_passages},
+            # For fine-tuning data (Day 9): the checked answer still using the model's [P#] labels, the cleaned
+            # question, and the exact passage texts the model was shown.
+            "answer_p_labels": "\n".join(body + [DISCLAIMER]), "clean_question": clean_q,
+            "passage_texts": [_passage_text(p) for p in passages],
             "passages": [p["chunk_id"] for p in passages], "skipped_passages": skipped, "source_checks": checks, "repaired": ans["repaired"],
             "stripped": ans["stripped"], "unsupported": unsupported, "raw_answer": ans["first_answer"],
             "seconds": ans["seconds"], "final_checks": final_checks}
