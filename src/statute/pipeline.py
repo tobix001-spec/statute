@@ -1,7 +1,7 @@
 """Statute end to end: retrieve -> answer (check/repair/strip) -> verify cited sources -> cited answer."""
 from __future__ import annotations
 
-import re
+import re, time
 
 import httpx
 
@@ -68,7 +68,9 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passa
     if not clean_q:
         return {"question": question, "answer": f"{ABSTAIN}\n{FLAG_NOTE}\n\n{DISCLAIMER}", "passages": [],
                 "injection": {"question": injected, "passages": {}}, "final_checks": {"abstained": True}}
+    t0 = time.perf_counter()                                     # Day 11: per-stage timings for the request log
     passages, skipped = select_passages(retriever.search(clean_q, k=POOL))
+    t_retrieved = time.perf_counter()
     if passage_hook:
         passages = passage_hook([dict(p) for p in passages])
     injected_passages = {}
@@ -78,9 +80,11 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passa
             passages[i - 1] = p | {"content": cleaned}
             injected_passages[i] = removed
     ans = answer(clean_q, [_passage_text(p) for p in passages])
+    t_answered = time.perf_counter()
     text = normalize(ans["answer"])
     cited = sorted({int(n) for g in LABEL.findall(text) for n in re.findall(r"P(\d+)", g) if 1 <= int(n) <= len(passages)})
     checks = {n: check_source(passages[n - 1], client) for n in cited}
+    t_verified = time.perf_counter()
 
     kept, unsupported = [], []
     for line in text.splitlines():
@@ -120,4 +124,6 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passa
             "passage_texts": [_passage_text(p) for p in passages],
             "passages": [p["chunk_id"] for p in passages], "skipped_passages": skipped, "source_checks": checks, "repaired": ans["repaired"],
             "stripped": ans["stripped"], "unsupported": unsupported, "raw_answer": ans["first_answer"],
-            "seconds": ans["seconds"], "final_checks": final_checks}
+            "seconds": ans["seconds"], "final_checks": final_checks,
+            "timings": {"retrieve_s": round(t_retrieved - t0, 3), "answer_s": round(t_answered - t_retrieved, 3),
+                        "verify_s": round(t_verified - t_answered, 3), "total_s": round(time.perf_counter() - t0, 3)}}

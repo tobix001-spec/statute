@@ -26,7 +26,10 @@ def fill(template: str, passages: list[str], question: str) -> str:
     return template.replace("{passages}", "\n\n".join(passages)).replace("{question}", question)
 
 
-def build_messages(question: str, passages: list[str], version: str = "v1") -> list[dict]:
+PROMPT_VERSION = "v1"                                    # adopted Day 5 (src/prompts/ITERATION_LOG.md)
+
+
+def build_messages(question: str, passages: list[str], version: str = PROMPT_VERSION) -> list[dict]:
     system, user, fewshot = load_prompts(version)
     labelled = [f"[P{i}] {text}" for i, text in enumerate(passages, start=1)]
     messages = [{"role": "system", "content": system}]
