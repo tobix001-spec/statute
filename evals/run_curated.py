@@ -12,8 +12,11 @@ from statute.quality import text_hash
 from statute.retrieve import Retriever
 
 FILES = [Path("data/curated/qa_v1.jsonl"), Path("data/curated/qa_injection_v1.jsonl")]
+if os.environ.get("CURATED_FILES"):                     # Day 12: score another set, e.g. data/curated/qa_expansion_v1.jsonl
+    FILES = [Path(f) for f in os.environ["CURATED_FILES"].split(",")]
+NAME = "curated_v1" if not os.environ.get("CURATED_FILES") else FILES[0].stem
 TAG = f"_{os.environ['RUN_TAG']}" if os.environ.get("RUN_TAG") else ""   # Day 9: keep baseline files untouched
-OUT = Path(f"evals/answers/curated_v1{TAG}.jsonl")
+OUT = Path(f"evals/answers/{NAME}{TAG}.jsonl")
 items = [json.loads(l) for f in FILES for l in f.open(encoding="utf-8") if l.strip()]
 
 

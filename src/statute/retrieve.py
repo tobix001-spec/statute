@@ -1,8 +1,9 @@
 """Statute's retriever = the adopted Day 6 system: BM25 + bge-small/pgvector, RRF k=60, then bge-reranker-base."""
 from __future__ import annotations
 
-import gzip, json, zipfile
+import gzip, hashlib, json, zipfile
 from collections import defaultdict
+from collections.abc import Iterator
 from pathlib import Path
 
 import bm25s
@@ -14,25 +15,54 @@ from sentence_transformers import CrossEncoder, SentenceTransformer
 REPO = Path(__file__).resolve().parents[2]
 ZIP = REPO / "data/external/uk-statutecorpus_v1.0.zip"
 CORPUS = "uk-statutecorpus_v1.0/corpus/uk-statutecorpus_passages_2020-2024_v1.0.jsonl.gz"
-CACHE = Path.home() / ".cache" / "statute" / "bm25_v1"          # outside OneDrive
+CACHE_ROOT = Path.home() / ".cache" / "statute"                   # outside OneDrive
+EXPANSION = REPO / "data/processed/expansion"                     # Day 12: extra Acts (scripts/expand_corpus.py)
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 DEPTH, RRF_K = 100, 60
 
 
-def _load_bm25() -> tuple[bm25s.BM25, list[str]]:
-    if (CACHE / "ids.json").exists():
-        return bm25s.BM25.load(str(CACHE), show_progress=False), json.loads((CACHE / "ids.json").read_text())
-    ids, texts = [], []
+def expansion_files() -> list[Path]:
+    return sorted(EXPANSION.glob("*.jsonl")) if EXPANSION.exists() else []
+
+
+def iter_corpus() -> Iterator[tuple[str, str]]:
+    """(chunk_id, content) for every passage BM25 should index: the corpus zip, then any expansion files.
+    The same rows are in the `passages` table, so BM25 and dense search see the same collection."""
     with zipfile.ZipFile(ZIP) as z, z.open(CORPUS) as raw:
         for line in gzip.open(raw, "rt", encoding="utf-8"):
             p = json.loads(line)
-            ids.append(p["metadata"]["chunk_id"])
-            texts.append(p["content"])
+            yield p["metadata"]["chunk_id"], p["content"]
+    for f in expansion_files():
+        for line in f.open(encoding="utf-8"):
+            p = json.loads(line)
+            yield p["chunk_id"], p["content"]
+
+
+def bm25_cache_dir() -> Path:
+    """bm25_v1 = corpus only (Days 4-11). With expansion files, a new folder named after their names + sizes, so a
+    changed collection can never reuse a stale index (the Day 4 cache had no invalidation)."""
+    files = expansion_files()
+    if not files:
+        return CACHE_ROOT / "bm25_v1"
+    key = hashlib.sha1("|".join(f"{f.name}:{f.stat().st_size}" for f in files).encode()).hexdigest()[:10]
+    return CACHE_ROOT / f"bm25_v2_{key}"
+
+
+def build_bm25() -> tuple[bm25s.BM25, list[str]]:
+    ids, texts = map(list, zip(*iter_corpus()))
     bm = bm25s.BM25(k1=1.5, b=0.75)
     bm.index(bm25s.tokenize(texts, stopwords="english", show_progress=False), show_progress=False)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    bm.save(str(CACHE), show_progress=False)
-    (CACHE / "ids.json").write_text(json.dumps(ids))
+    return bm, ids
+
+
+def _load_bm25() -> tuple[bm25s.BM25, list[str]]:
+    cache = bm25_cache_dir()
+    if (cache / "ids.json").exists():
+        return bm25s.BM25.load(str(cache), show_progress=False), json.loads((cache / "ids.json").read_text())
+    bm, ids = build_bm25()
+    cache.mkdir(parents=True, exist_ok=True)
+    bm.save(str(cache), show_progress=False)
+    (cache / "ids.json").write_text(json.dumps(ids))
     return bm, ids
 
 

@@ -1,5 +1,5 @@
 """Rerank hybrid top-100 candidates with a cross-encoder -> evals/runs/hybrid_rrf_rerank_bge_base_v1.json"""
-import json, time
+import json, os, time
 from pathlib import Path
 
 import psycopg
@@ -8,8 +8,9 @@ from sentence_transformers import CrossEncoder
 
 MODEL = "BAAI/bge-reranker-base"
 GOLD = Path("data/gold/eval100/uk-statutecorpus_eval100_2020-2024_v1.0.jsonl")
-CANDIDATES = Path("evals/runs/hybrid_rrf_v1_top100.json")
-OUT = Path("evals/runs/hybrid_rrf_rerank_bge_base_v1.json")
+TAG = f"_{os.environ['RUN_TAG']}" if os.environ.get("RUN_TAG") else ""   # Day 12: keep the adopted run files intact
+CANDIDATES = Path(f"evals/runs/hybrid_rrf_v1{TAG}_top100.json")
+OUT = Path(f"evals/runs/hybrid_rrf_rerank_bge_base_v1{TAG}.json")
 CONFIG = {"system": "hybrid_rrf + rerank", "candidates": CANDIDATES.name, "reranker": MODEL,
           "rerank_depth": 100, "max_length": 512, "k": 10}
 env = dotenv_values(".env")

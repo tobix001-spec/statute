@@ -1,5 +1,5 @@
 """Hybrid retrieval: BM25 top-100 + dense top-100 fused with RRF (k=60) -> top-10 run + top-100 candidates."""
-import gzip, json, zipfile
+import json, os
 from collections import defaultdict
 from pathlib import Path
 
@@ -9,23 +9,17 @@ from dotenv import dotenv_values
 from pgvector.psycopg import register_vector
 from sentence_transformers import SentenceTransformer
 
-ZIP = Path("data/external/uk-statutecorpus_v1.0.zip")
-CORPUS = "uk-statutecorpus_v1.0/corpus/uk-statutecorpus_passages_2020-2024_v1.0.jsonl.gz"
+from statute.retrieve import build_bm25, expansion_files
+
 GOLD = Path("data/gold/eval100/uk-statutecorpus_eval100_2020-2024_v1.0.jsonl")
 DEPTH, RRF_K = 100, 60
+TAG = f"_{os.environ['RUN_TAG']}" if os.environ.get("RUN_TAG") else ""   # Day 12: keep the adopted run files intact
 CONFIG = {"system": "hybrid_rrf", "bm25": "bm25s k1=1.5 b=0.75 english stopwords", "dense": "BAAI/bge-small-en-v1.5 pgvector",
-          "depth_each": DEPTH, "rrf_k": RRF_K, "k": 10}
+          "depth_each": DEPTH, "rrf_k": RRF_K, "k": 10, "expansion": [f.name for f in expansion_files()]}
 env = dotenv_values(".env")
 queries = [json.loads(line) for line in GOLD.open(encoding="utf-8")]
 
-ids, texts = [], []                                            # --- BM25 top-100 (same settings as Day 4)
-with zipfile.ZipFile(ZIP) as z, z.open(CORPUS) as raw:
-    for line in gzip.open(raw, "rt", encoding="utf-8"):
-        p = json.loads(line)
-        ids.append(p["metadata"]["chunk_id"])
-        texts.append(p["content"])
-bm25 = bm25s.BM25(k1=1.5, b=0.75)
-bm25.index(bm25s.tokenize(texts, stopwords="english"))
+bm25, ids = build_bm25()                                       # --- BM25 top-100: corpus + expansion, same as the app
 idx, _ = bm25.retrieve(bm25s.tokenize([q["query"] for q in queries], stopwords="english"), k=DEPTH)
 bm25_lists = {q["qid"]: [ids[i] for i in row] for q, row in zip(queries, idx.tolist())}
 
@@ -50,6 +44,7 @@ for q in queries:
     fused = sorted(score, key=score.get, reverse=True)
     candidates[q["qid"]], run[q["qid"]] = fused[:DEPTH], fused[:10]
 
-Path("evals/runs/hybrid_rrf_v1.json").write_text(json.dumps({"config": CONFIG, "run": run}, indent=1))
-Path("evals/runs/hybrid_rrf_v1_top100.json").write_text(json.dumps({"config": CONFIG, "run": candidates}))
-print("wrote evals/runs/hybrid_rrf_v1.json (top-10) and hybrid_rrf_v1_top100.json (candidates for reranking)")
+Path(f"evals/runs/hybrid_rrf_v1{TAG}.json").write_text(json.dumps({"config": CONFIG, "run": run}, indent=1))
+Path(f"evals/runs/hybrid_rrf_v1{TAG}_top100.json").write_text(json.dumps({"config": CONFIG, "run": candidates}))
+print(f"wrote evals/runs/hybrid_rrf_v1{TAG}.json (top-10) and hybrid_rrf_v1{TAG}_top100.json (for reranking); "
+      f"BM25 over {len(ids):,} passages")
