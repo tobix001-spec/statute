@@ -39,7 +39,7 @@ STOP = set("that this with from have been which their there these those must sha
 
 
 def _content_words(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z]{4,}", text.lower()) if w not in STOP}
+    return {w for w in re.findall(r"[a-z]{4,}", text.lower ()) if w not in STOP}
 
 
 def support(sentence: str, cited_texts: list[str]) -> float:
@@ -97,7 +97,8 @@ def ask_statute(question: str, retriever: Retriever, client: httpx.Client, passa
             unsupported.append(line)                        # cites a real passage that doesn't say this
             continue
         kept.append(line)
-    body = [l for l in kept if l.strip() and l.strip() != DISCLAIMER]
+    kept = [l.replace(DISCLAIMER, "").rstrip() for l in kept]   # Day 14: model often ends a claim line with it
+    body = [l for l in kept if l.strip()]                       # -> it was printed twice; added once below
     if not any(LABEL.search(l) for l in body) or body[0].startswith(ABSTAIN):
         body = [ABSTAIN]                                    # an abstention carries no claims or sources (Q0004)
     final_checks = check_answer("\n".join(body + [DISCLAIMER]), len(passages))   # BEFORE renumbering [P#] -> [#]

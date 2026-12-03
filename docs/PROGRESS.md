@@ -205,3 +205,22 @@ DAY 12 RESULT: corpus expansion v1 KEPT. Gate: PASSED (run autonomously per user
   Recall 0.4267 -> 0.4633; every component better; Fisher p = 0.188 (nDCG) -> rule 1 not met
 DAY 13 RESULT: title+content TRIED, NOT ADOPTED (not significant on 100 questions); production unchanged.
   passages_tc kept until the user confirms dropping it. Gate: PASSED (analysis + experiment run and recorded)
+
+## Day 14 — 2026-12-03 — README, demo, final summary
+- README rewritten: what it does, data + licences, results tables, setup, run, evaluate, rules, limitations
+- scripts/demo.py + docs/DEMO.md (verbatim run): 3 cited answers, 1 out of scope -> "No provision found.", 1 injection flagged
+- Demo found a bug: the model ends a claim line with the disclaimer -> printed twice. Fix in pipeline.py (strip it
+  inside lines, add once) + test. Re-run after the fix: curated 16/23 and coverage 9/12, same items pass as before;
+  answers with a duplicate disclaimer 3/23 -> 0/23 and 1/12 -> 0/12. Tests 42 passing.
+DAY 14 GATE: PASSED (run autonomously per user instruction 2026-12-03)
+
+## Final summary (14 days)
+Production system: hybrid BM25 + bge-small (pgvector) -> RRF -> bge-reranker-base over UK-StatuteCorpus + 6 core Acts;
+Qwen2.5-7B-Instruct-AWQ on vLLM; guardrails (injection neutralise, live source check, support filter, abstain);
+Streamlit / FastAPI / CLI; JSONL request + feedback logs.
+- Eval100 nDCG@10: BM25 baseline 0.2781 -> production 0.3923 (0.3950 before the expansion; the change was not significant)
+- Curated: 16/23 (answerable 7/12, out-of-scope 5/5, injection security 6/6); coverage of added Acts 0/12 -> 9/12
+- Serving: p50 1.6 s (vLLM) vs 3.5 s (Ollama)
+- Tried, not adopted (pre-registered rules not met): QLoRA form fine-tune (Day 9), title + content indexing (Day 13)
+Open for the user: push to GitHub (reinstall Git: winget install --id Git.Git -e --force, then git push -u origin main);
+confirm or refuse deletions: ~/statute, ~/probe, AGENTS.original.md, MASTER_PROPMT.md, table passages_tc.
