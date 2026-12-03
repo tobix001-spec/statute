@@ -159,7 +159,7 @@ Lesson: rejection-sampled data from the same model mostly re-teaches what it alr
   8 users: vLLM 133 vs Ollama 103 tok/s, TTFT p50 0.94 vs 7.51 s (Ollama queues after 4); GPU energy 49 vs 68 Wh/1k answers
 - Quality check (pre-registered, 63 questions): uncited first answers 4.8% vs 14.5%, answerable 7/12, OOS 5/5,
   injection security 6/6, final disclaimer 63/63, median model 1.35 s vs 1.46 s -> all rules pass
-DAY 10 RESULT: vLLM ADOPTED as default backend (STATUTE_BACKEND=vllm; Ollama fallback). Gate: PASSED (user confirmed 2026-12-03)
+DAY 10 RESULT (see below for Day 11): vLLM ADOPTED as default backend (STATUTE_BACKEND=vllm; Ollama fallback). Gate: PASSED (user confirmed 2026-12-03)
 
 GitHub (2026-12-02): private repo tobix001-spec/statute created, origin set, NOT pushed yet.
   Cause: Git for Windows install is missing usr\bin\sh.exe + bash.exe -> credential helper "!gh auth git-credential"
@@ -171,3 +171,14 @@ Day 2 old next-list: gate items — user explains tokens/context/sampling; user 
 
 Day 2 plan (original): SPEC.md; tokens/context/sampling; choose 7-8B model; legislation.gov.uk /data.xml fetcher; ingest 3 Acts
 Open questions: Antigravity WSL remote support; Ollama update 0.40.19 available
+
+## Day 11 — 2026-12-03 — Architecture, observability, web UI (Huyen Ch. 10)
+- docs/ARCHITECTURE.md: layers = context construction -> guardrails -> model gateway (STATUTE_BACKEND) -> observability
+- Pipeline returns stage timings (retrieve / answer / verify / total)
+- src/statute/logs.py: one JSONL record per request in ~/statute-artifacts/logs (outside repo/OneDrive): request id,
+  config (backend, model, prompt version, K, POOL, commit + "-dirty"), retrieved + cited chunks, guardrail events, timings
+- src/statute/cli.py: python -m statute.cli "question"
+- src/statute/web.py (FastAPI 0.165.1, uvicorn 0.55.0; dependency group "web") on 127.0.0.1:8200 + static/index.html
+  (textContent only, links only to legislation.gov.uk, disclaimer always shown); input 3-1000 chars else HTTP 422
+- Checked live: answerable 1.9 s cited, out-of-scope -> "No provision found.", empty -> 422; tests 38 passing
+- Seen in first log: Budget Act question cites 4 near-identical Budget Acts (only [3] is the Act asked about) -> Day 13
