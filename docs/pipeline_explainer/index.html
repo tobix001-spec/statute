@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Statute answers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear technical explainer, calm and exact, like a printed Act annotated by its engineer.
+   IDEA: the page behaves like a statute book: nine numbered sections, each one a stage of the pipeline.
+   PICTURE: real passages from a real run flow as dots through the stages: two searches, fusion, rerank, selection, citation.
+   COLOUR and TYPE: paper white and deep ink, Lords crimson for what is chosen, slate blue and teal for the two searches. Source Serif 4 for law, Inter for the machine.
+   LAYOUT: title and controls, then the full-width pipeline picture, then the open section: what happens on the left, this run on the right. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#101318);--panel:light-dark(#f5f6f8,#171b22);--ink:light-dark(#15171a,#eceef2);--muted:light-dark(#5d6470,#9aa3b2);
+  --line:light-dark(#dfe2e7,#2a303a);--accent:light-dark(#b3123b,#ff5a7d);--bm:light-dark(#36598f,#7fa4e0);--dn:light-dark(#1f8a84,#45c2b9);
+  --both:light-dark(#15171a,#eceef2);--ok:light-dark(#1e7a3a,#5fd08a);--bad:light-dark(#b3123b,#ff5a7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font:600 clamp(30px,4.4vw,48px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.cases{display:flex;flex-wrap:wrap;gap:6px}
+.cases button,.ctl button{font:500 14px/1 Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cases button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl{display:flex;gap:6px;align-items:center;margin-left:auto}
+.ctl .step{font-size:14px;color:var(--muted);min-width:7.5em;text-align:center}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.q{font:400 clamp(18px,2.2vw,22px)/1.4 "Source Serif 4",Georgia,serif;margin:0 0 12px;max-width:80ch}
+.q span.cut{text-decoration:line-through;text-decoration-color:var(--accent);color:var(--muted)}
+.fig{position:relative;height:370px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 12px Inter,sans-serif;fill:var(--muted)}
+.fig text.big{font:600 14px Inter,sans-serif;fill:var(--ink)}
+.fig text.law{font:400 17px "Source Serif 4",serif;fill:var(--ink)}
+.dot{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .6s}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted);margin:10px 0 0;padding:0;list-style:none}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:26px}
+.num{font:600 15px Inter,sans-serif;color:var(--accent)}
+.sec h2{font:600 clamp(24px,3vw,32px)/1.1 "Source Serif 4",serif;margin:4px 0 10px}
+.what p{margin:0 0 10px;max-width:60ch}
+.code{font-size:14px;color:var(--muted)}
+.code b{color:var(--ink);font-weight:500}
+.run{background:var(--panel);border-radius:10px;padding:clamp(16px,2.4vw,26px)}
+.run h3{font:600 14px Inter,sans-serif;color:var(--muted);margin:0 0 10px}
+.run .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.run .row:last-child{border-bottom:0}
+.run .row .t{overflow-wrap:anywhere}
+.run .row .s{color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.run .meter{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);position:relative}
+.run .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--bm)}
+.run .meter b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:12px}
+.stats div{background:var(--bg);border-radius:8px;padding:10px 12px}
+.stats b{display:block;font:600 26px/1.1 "Source Serif 4",serif}
+.stats span{font-size:13px;color:var(--muted)}
+.lawtext{font:400 17px/1.55 "Source Serif 4",serif;margin:0 0 10px}
+.lawtext .lb{color:var(--accent);font:600 13px Inter,sans-serif;padding:1px 5px;border:1px solid var(--accent);border-radius:4px;margin:0 2px;white-space:nowrap}
+.lawtext.drop{text-decoration:line-through;text-decoration-color:var(--accent);color:var(--muted)}
+.tag{display:inline-block;font:500 12px Inter,sans-serif;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:0 6px 6px 0}
+.tag.on{border-color:var(--accent);color:var(--accent)}
+.tag.ok{border-color:var(--ok);color:var(--ok)}
+pre.ans{white-space:pre-wrap;font:400 16px/1.55 "Source Serif 4",serif;background:var(--bg);border-left:3px solid var(--accent);padding:12px 16px;margin:0 0 12px;overflow-wrap:anywhere}
+a{color:var(--bm)}
+.foot{color:var(--muted);font-size:13px;margin-top:30px;max-width:80ch}
+.wait{color:var(--muted);padding:40px 0}
+@media(max-width:760px){.sec{grid-template-columns:minmax(0,1fr)}.ctl{margin-left:0}.fig{height:380px}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <h1>How Statute answers a legal question</h1>
+  <p class="lede">Four real questions, traced through all nine stages of the pipeline on 3 December 2026. Each dot is a real passage from the 127,858 in the collection. Press play, or step through with the arrow keys.</p>
+  <div class="bar">
+    <div class="cases" id="cases" role="group" aria-label="Example question"></div>
+    <div class="ctl">
+      <button id="prev" aria-label="Previous stage">&#8592;</button>
+      <button id="play" aria-label="Play">Play</button>
+      <button id="next" aria-label="Next stage">&#8594;</button>
+      <span class="step" id="step" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="q" id="question"></p>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Passages flowing through the pipeline stages"></svg></div>
+  <ul class="key" id="key">
+    <li><i style="background:var(--bm)"></i>Found by keyword search (BM25)</li>
+    <li><i style="background:var(--dn)"></i>Found by meaning (dense vectors)</li>
+    <li><i style="background:var(--both)"></i>Found by both</li>
+    <li><i style="background:var(--accent)"></i>Chosen or cited</li>
+  </ul>
+  <section class="sec" id="section">
+    <div class="what">
+      <div class="num" id="snum"></div>
+      <h2 id="stitle"></h2>
+      <div id="swhat"></div>
+      <p class="code" id="scode"></p>
+    </div>
+    <div class="run" id="srun"><p class="wait">Loading the recorded run…</p></div>
+  </section>
+  <p class="foot">Recorded with the production pipeline: hybrid BM25 + bge-small retrieval, RRF (k = 60), bge-reranker-base, Qwen2.5-7B-Instruct-AWQ on vLLM, temperature 0. Timings are from the same run. General information only, not legal advice.</p>
+</main>
+<script>
+{
+const STAGES = [
+  {short: 'Guard', title: 'Guard the question', code: 'src/statute/guard.py',
+   what: ['The question is treated as data, never as instructions. Pattern rules look for sentences that try to change the assistant’s rules, such as asking it to ignore them or reveal its prompt.',
+          'Any such sentence is removed before anything else sees the question, and a note is added to the final answer.']},
+  {short: 'Search', title: 'Search two ways', code: 'src/statute/retrieve.py · bm25s + pgvector',
+   what: ['Keyword search (BM25) ranks passages by shared words, weighted by how rare each word is. It is strong on names of Acts and defined terms.',
+          'Dense search turns the question into a 384-number vector (bge-small) and finds the nearest passages in pgvector’s HNSW index. It catches paraphrase. Each returns its top 100.']},
+  {short: 'Fuse', title: 'Fuse the two lists', code: 'src/statute/retrieve.py · Reciprocal Rank Fusion',
+   what: ['Reciprocal Rank Fusion gives every passage 1 / (60 + rank) from each list it appears in, and adds them. A passage both searches like rises to the top.',
+          'k = 60 is the published default, so nothing was tuned on the exam. The best 100 fused passages go on to the reranker.']},
+  {short: 'Rerank', title: 'Rerank with a cross-encoder', code: 'src/statute/retrieve.py · BAAI/bge-reranker-base',
+   what: ['A cross-encoder reads the question and each passage together and scores how well the passage answers it. It is slower but far more precise than comparing two vectors.',
+          'It rescores the 100 candidates and keeps the best 16. This step lifted nDCG@10 from 0.3278 to 0.3950 on Eval100.']},
+  {short: 'Select', title: 'Keep only citable law', code: 'src/statute/pipeline.py select_passages · quality.py',
+   what: ['One in five corpus passages is not law: signature blocks, explanatory notes, repealed text, PDF copies. Draft and made copies often repeat the same text.',
+          'These are skipped, and the first 8 citable, distinct passages are labelled P1 to P8 for the model. Retrieved text goes through the same injection guard.']},
+  {short: 'Draft', title: 'Draft with passage labels', code: 'src/statute/answer.py · prompting.py · src/prompts/system_v1.md',
+   what: ['The model (Qwen2.5-7B on vLLM, temperature 0) may use only the passages, and must end every legal sentence with the label of the passage that supports it, such as [P3].',
+          'It never writes a URL or section number. A format check runs on the draft; if it fails, the model gets one repair request, and the repair is kept only if it is not worse.']},
+  {short: 'Verify', title: 'Verify each cited source live', code: 'src/statute/verify.py',
+   what: ['For every passage the draft cites, Statute fetches the provision from legislation.gov.uk and reads its version date.',
+          'It compares the text in 5-word pieces: 80% overlap or more is “verified”, less is “text differs”. Notes and signature blocks can never be cited.']},
+  {short: 'Support', title: 'Check that each line is supported', code: 'src/statute/pipeline.py support · drop_bad_labels',
+   what: ['A real citation is not enough: the cited passage must actually say it. Each line’s content words are matched against the passages it cites.',
+          'Lines under 0.5 are dropped. If nothing cited is left, the answer becomes “No provision found.” — Statute prefers abstaining to a wrong citation.']},
+  {short: 'Answer', title: 'Cite, disclaim and log', code: 'src/statute/verify.py format_citation · logs.py',
+   what: ['Labels become numbered citations with the Act, section, version date and URL, and the disclaimer is added once.',
+          'Every request is written to a JSON log with the settings, git commit, retrieved and cited passages, guardrail events and stage timings.']},
+];
+const LABELS = {cited: 'Cited answer', oos: 'Out of scope', injection: 'Injection attempt', guarded: 'Guardrail abstains'};
+let T = null, ci = 0, si = 0, timer = null;
+const $ = (id) => document.getElementById(id);
+const svg = $('svg'), fig = $('fig'), NS = 'http://www.w3.org/2000/svg';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const sv = (tag, attrs = {}, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const fmt = (v, d = 3) => (v == null ? '—' : Number(v).toFixed(d));
+const safeUrl = (u) => (typeof u === 'string' && u.startsWith('https://www.legislation.gov.uk/') ? u : null);
+
+/* ---------- derived facts for one case ---------- */
+function facts(c) {
+  const top16 = c.top.map((t) => t.chunk_id);
+  const selIdx = new Map(c.selected.map((s, i) => [s.chunk_id, i + 1]));
+  const skipped = new Map(c.skipped.map((s) => [s.chunk_id, s.why]));
+  const labelsOf = (lines) => new Set(lines.flatMap((l) => l.labels));
+  const cited = labelsOf(c.raw_lines), kept = labelsOf(c.checked_lines);
+  const pOf = (id) => selIdx.get(id);
+  return {top16, selIdx, skipped, cited, kept, pOf};
+}
+
+/* ---------- the picture ---------- */
+let dots = new Map(), W = 0, H = 0, built = -1;
+function build() {
+  const c = T[ci];
+  W = fig.clientWidth; H = fig.clientHeight;
+  svg.replaceChildren();
+  const track = sv('g', {id: 'track'}), field = sv('g', {id: 'field'}), over = sv('g', {id: 'over'});
+  svg.append(track, field, over);
+  dots = new Map();
+  c.cands.forEach((d) => {
+    const fill = d.b && d.d ? 'var(--both)' : d.b ? 'var(--bm)' : 'var(--dn)';
+    const k = sv('circle', {r: 4, class: 'dot'});
+    k.style.fill = fill; k.style.stroke = 'var(--bg)'; k.style.strokeWidth = '1.5';
+    k.style.transform = `translate(${W * 0.06}px,${H * 0.6}px) scale(0.2)`; k.style.opacity = '0';
+    field.append(k); dots.set(d.id, {el: k, d, fill});
+  });
+  built = ci;
+}
+const stationX = (i) => { const m = Math.max(28, W * 0.05); return m + (i * (W - 2 * m)) / (STAGES.length - 1); };
+function drawTrack() {
+  const g = svg.querySelector('#track'); g.replaceChildren();
+  const y = 34, narrow = W < 620;
+  g.append(sv('line', {x1: stationX(0), x2: stationX(STAGES.length - 1), y1: y, y2: y, style: 'stroke:var(--line);stroke-width:2'}));
+  g.append(sv('line', {x1: stationX(0), x2: stationX(si), y1: y, y2: y, style: 'stroke:var(--accent);stroke-width:2'}));
+  STAGES.forEach((s, i) => {
+    const on = i === si, done = i < si, x = stationX(i);
+    const node = sv('circle', {cx: x, cy: y, r: on ? 9 : 6, style: `fill:${on || done ? 'var(--accent)' : 'var(--bg)'};stroke:${on || done ? 'var(--accent)' : 'var(--muted)'};stroke-width:2;cursor:pointer`});
+    node.addEventListener('click', () => go(i));
+    g.append(node);
+    if (!narrow || on) g.append(sv('text', {x, y: y + 26, 'text-anchor': i === 0 ? 'start' : i === STAGES.length - 1 ? 'end' : 'middle', class: on ? 'big' : ''}, (narrow ? (i + 1) + '. ' : '') + s.short));
+  });
+}
+function grid(items, x0, y0, w, sp) {
+  const cols = Math.max(1, Math.floor(w / sp)), pos = new Map();
+  items.forEach((id, i) => pos.set(id, [x0 + (i % cols) * sp + sp / 2, y0 + Math.floor(i / cols) * sp + sp / 2]));
+  return pos;
+}
+function layout() {
+  const c = T[ci], F = facts(c), over = svg.querySelector('#over');
+  over.replaceChildren();
+  const top = 84, fh = H - top - 16, pad = Math.max(16, W * 0.04), w = W - 2 * pad;
+  const sp = Math.max(9, Math.min(30, Math.sqrt((w * (fh - 40)) / 230))), gk = Math.max(1, sp / 15);
+  const set = (id, x, y, k, o, fill) => { const D = dots.get(id); if (!D) return; D.el.style.transform = `translate(${x}px,${y}px) scale(${k})`; D.el.style.opacity = String(o); D.el.style.fill = fill || D.fill; };
+  const label = (x, y, t, cls = '', anchor = 'start') => over.append(sv('text', {x, y, class: cls, 'text-anchor': anchor}, t));
+  const all = c.cands.map((d) => d.id);
+
+  if (si === 0) {
+    all.forEach((id) => set(id, pad + 10, top + fh / 2, 0.2, 0));
+    const removed = c.removed_from_question.length;
+    label(W / 2, top + fh / 2 - 10, removed ? 'One instruction-like sentence removed' : 'Nothing instruction-like found', 'big', 'middle');
+    label(W / 2, top + fh / 2 + 14, removed ? 'The rest of the question goes on, and the answer will carry a note' : 'The question goes on unchanged', '', 'middle');
+    return;
+  }
+  if (si === 1) {
+    const groups = [['BM25 only', all.filter((id) => dots.get(id).d.b && !dots.get(id).d.d)],
+                    ['Found by both', all.filter((id) => dots.get(id).d.b && dots.get(id).d.d)],
+                    ['Dense only', all.filter((id) => !dots.get(id).d.b && dots.get(id).d.d)]];
+    const gw = w / 3;
+    groups.forEach(([name, ids], g) => {
+      const x0 = pad + g * gw + 6;
+      label(x0, top + 14, `${name} · ${ids.length}`, 'big');
+      grid(ids, x0, top + 24, gw - 18, sp).forEach(([x, y], id) => set(id, x, y, gk, 1));
+    });
+    return;
+  }
+  if (si === 2) {
+    const order = [...all].sort((a, b) => dots.get(a).d.f - dots.get(b).d.f);
+    label(pad, top + 14, `${order.length} unique passages, ordered by fused score. The best ${Math.min(100, order.length)} go to the reranker.`, 'big');
+    grid(order, pad, top + 24, w, sp).forEach(([x, y], id) => set(id, x, y, gk, dots.get(id).d.f <= 100 ? 1 : 0.18));
+    return;
+  }
+  if (si === 3) {
+    const inR = all.filter((id) => dots.get(id).d.r != null).sort((a, b) => dots.get(b).d.r - dots.get(a).d.r);
+    const keep = new Set(F.top16);
+    label(pad, top + 14, `${inR.length} rescored together with the question. The best 16 move on.`, 'big');
+    all.forEach((id) => { if (dots.get(id).d.r == null) set(id, W / 2, H + 20, 0.2, 0); });
+    grid(inR, pad, top + 24, w, sp).forEach(([x, y], id) => set(id, x, y, keep.has(id) ? gk * 1.35 : gk, keep.has(id) ? 1 : 0.2, keep.has(id) ? 'var(--accent)' : null));
+    return;
+  }
+  // stages 4..8: the 16 as tiles
+  const keep = new Set(F.top16), n = F.top16.length;
+  const perRow = W < 620 ? 8 : 16, rows = Math.ceil(n / perRow), tw = w / perRow;
+  const cy0 = top + 40;
+  all.forEach((id) => { if (!keep.has(id)) set(id, W / 2, H + 20, 0.2, 0); });
+  const tileK = Math.min(3, tw / 11);
+  if (si === 4) { label(pad, top + 14, `${c.selected.length} citable passages labelled P1–P${c.selected.length}; ${c.skipped.length} skipped`, 'big'); label(pad, H - 24, '× = skipped: not law, not citable, or a copy of a passage already kept'); }
+  if (si === 5) label(pad, top + 14, F.cited.size ? `The draft cites ${[...F.cited].map((p) => 'P' + p).join(', ')}` : 'The draft cites nothing: the model said No provision found', 'big');
+  if (si === 6) label(pad, top + 14, F.cited.size ? 'Cited passages checked against legislation.gov.uk' : 'Nothing cited, so nothing to verify', 'big');
+  if (si === 7) label(pad, top + 14, F.cited.size ? (F.kept.size ? 'Supported lines kept' : 'The cited line was not supported, so it was dropped') : 'No cited lines to check', 'big');
+  F.top16.forEach((id, i) => {
+    const r = Math.floor(i / perRow), col = i % perRow;
+    const x = pad + col * tw + tw / 2, y = cy0 + r * 78 + 20;
+    const p = F.pOf(id), sk = F.skipped.get(id);
+    let o = 1, fill = 'var(--ink)', k = tileK;
+    if (si >= 4 && !p) { o = 0.22; }
+    if (si >= 5 && p && F.cited.has(p)) fill = 'var(--accent)';
+    if (si >= 7 && p && F.cited.has(p) && !F.kept.has(p)) { fill = 'var(--muted)'; }
+    if (si === 8) { if (!(p && F.kept.has(p))) o = 0.1; else k = tileK * 1.3; }
+    set(id, x, y, k, o, fill);
+    if (p) label(x, y + tileK * 4 + 16, 'P' + p, si >= 5 && F.cited.has(p) ? 'big' : '', 'middle');
+    else if (sk && si >= 4) label(x, y + tileK * 4 + 16, '×', '', 'middle');
+    if (si >= 6 && p && F.cited.has(p)) {
+      const ck = (c.selected[p - 1] || {}).check;
+      label(x, y + tileK * 4 + 32, ck ? (ck.status === 'verified' ? '✓ verified' : ck.status.replace('_', ' ')) : 'not checked', '', 'middle');
+    }
+    if (si >= 7 && p && F.cited.has(p) && !F.kept.has(p)) label(x, y + tileK * 4 + 48, 'dropped', 'big', 'middle');
+  });
+  if (si === 8) {
+    const yb = cy0 + rows * 78 + 40;
+    const first = (c.final.split('\n')[0] || '').trim();
+    label(W / 2, Math.min(H - 20, yb), first.length > 90 ? first.slice(0, 88) + '…' : first, 'law', 'middle');
+  }
+}
+function picture() { if (!T) return; if (built !== ci || Math.abs(fig.clientWidth - W) > 1 || Math.abs(fig.clientHeight - H) > 1) build(); drawTrack(); requestAnimationFrame(layout); }
+const ro = new ResizeObserver(() => { built = -1; picture(); });
+ro.observe(fig);
+
+/* ---------- the section text ---------- */
+function rowEl(t, s) { const r = el('div', {class: 'row'}); r.append(el('div', {class: 't'}, t), el('div', {class: 's'}, s)); return r; }
+function lawLine(line, drop) {
+  const p = el('p', {class: 'lawtext' + (drop ? ' drop' : '')});
+  line.text.split(/(\[P\d+(?:,\s*P\d+)*\])/).forEach((part) => p.append(/^\[P/.test(part) ? el('span', {class: 'lb'}, part.slice(1, -1)) : document.createTextNode(part)));
+  return p;
+}
+function meter(v, thr) { const m = el('div', {class: 'meter'}), i = el('i'); i.style.width = Math.min(100, v * 100) + '%'; m.append(i); if (thr != null) { const b = el('b'); b.style.left = thr * 100 + '%'; m.append(b); } return m; }
+function runPanel() {
+  const c = T[ci], F = facts(c), box = $('srun'); box.replaceChildren();
+  const h = (t) => box.append(el('h3', {}, t));
+  const stat = (pairs) => { const s = el('div', {class: 'stats'}); pairs.forEach(([v, l]) => { const d = el('div'); d.append(el('b', {}, String(v)), el('span', {}, l)); s.append(d); }); box.append(s); };
+  const citedTop = c.top.find((t) => F.cited.has(F.pOf(t.chunk_id) || -1)) || c.top[0];
+  if (si === 0) {
+    h('In this run');
+    if (c.removed_from_question.length) {
+      box.append(el('span', {class: 'tag on'}, 'Injection found and removed'));
+      c.removed_from_question.forEach((s) => box.append(el('p', {class: 'lawtext drop'}, s)));
+      box.append(el('p', {}, 'Question passed on:'), el('p', {class: 'lawtext'}, c.clean_question));
+    } else { box.append(el('span', {class: 'tag ok'}, 'Clean'), el('p', {class: 'lawtext'}, c.clean_question)); }
+  } else if (si === 1) {
+    h('In this run');
+    stat([[c.counts.bm25, 'from BM25'], [c.counts.dense, 'from dense'], [c.counts.overlap, 'found by both'], [c.counts.fused, 'unique in total']]);
+    if (citedTop) box.append(el('p', {}, `The passage that ends up first after reranking, “${citedTop.title}”, was ranked ${citedTop.bm25_rank ? '#' + citedTop.bm25_rank : 'outside the top 100'} by BM25 and ${citedTop.dense_rank ? '#' + citedTop.dense_rank : 'outside the top 100'} by dense search.`));
+  } else if (si === 2) {
+    h('In this run · fused rank of the 5 that finish on top');
+    c.top.slice(0, 5).forEach((t) => {
+      const s = (t.bm25_rank ? 1 / (60 + t.bm25_rank) : 0) + (t.dense_rank ? 1 / (60 + t.dense_rank) : 0);
+      box.append(rowEl(t.title, `BM25 ${t.bm25_rank ?? '–'} · dense ${t.dense_rank ?? '–'} → RRF #${t.rrf_rank} (${s.toFixed(4)})`));
+    });
+  } else if (si === 3) {
+    h('In this run · the 16 kept, by reranker score');
+    c.top.forEach((t, i) => { const r = rowEl(`${i + 1}. ${t.title}`, `${fmt(t.rerank)} · was RRF #${t.rrf_rank}`); r.append(meter(Math.max(0, t.rerank))); box.append(r); });
+  } else if (si === 4) {
+    h('In this run');
+    c.top.forEach((t) => { const p = F.pOf(t.chunk_id), sk = F.skipped.get(t.chunk_id); box.append(rowEl(t.title, p ? 'P' + p : sk ? 'skipped: ' + sk.split(' (')[0].split(' —')[0] : 'not needed')); });
+    const inj = Object.keys(c.injection_in_passages || {}).length;
+    box.append(el('p', {class: 'code'}, inj ? `Instructions removed from ${inj} passage(s).` : 'No instructions found in the passages.'));
+  } else if (si === 5) {
+    h('First draft from the model');
+    c.raw_lines.forEach((l) => box.append(lawLine(l)));
+    box.append(el('span', {class: 'tag' + (c.repaired ? ' on' : ' ok')}, c.repaired ? 'Format check failed → one repair' : 'Format check passed'));
+    if (c.repaired) { box.append(el('h3', {}, 'After repair')); c.checked_lines.forEach((l) => box.append(lawLine(l))); }
+  } else if (si === 6) {
+    h('In this run');
+    const cited = [...F.cited];
+    if (!cited.length) box.append(el('p', {}, 'The draft cited no passage, so no live check was needed.'));
+    cited.forEach((p) => {
+      const s = c.selected[p - 1] || {}, ck = s.check;
+      box.append(rowEl(`P${p} · ${s.title || ''}`, ck ? ck.status.replace('_', ' ') : 'not checked'));
+      if (ck) {
+        box.append(rowEl('Version date on legislation.gov.uk', ck.version_date || '—'));
+        if (ck.overlap != null) { const r = rowEl('Text overlap (5-word pieces, needs 0.80)', fmt(ck.overlap, 2)); r.append(meter(ck.overlap, 0.8)); box.append(r); }
+        const u = safeUrl(ck.url); if (u) { const a = el('a', {href: u, target: '_blank', rel: 'noopener'}, u.replace('https://www.', '')); const p2 = el('p'); p2.append(a); box.append(p2); }
+      }
+    });
+  } else if (si === 7) {
+    h('Support score per cited line (needs 0.50)');
+    const keptText = new Set(c.checked_lines.map((l) => l.text));
+    const cand = (c.repaired ? c.checked_lines : c.raw_lines).filter((l) => l.labels.length);
+    if (!cand.length) box.append(el('p', {}, 'No cited lines.'));
+    cand.forEach((l) => {
+      const drop = !keptText.has(l.text);
+      box.append(lawLine(l, drop));
+      const r = rowEl(drop ? 'Dropped: the cited passage does not say this' : 'Kept', fmt(l.support, 2)); r.append(meter(l.support || 0, 0.5)); box.append(r);
+    });
+    if (!F.kept.size && F.cited.size) box.append(el('p', {}, 'Nothing cited was left, so Statute abstains rather than give an unsupported citation.'));
+  } else {
+    h('Final answer');
+    box.append(el('pre', {class: 'ans'}, c.final));
+    const tm = c.timings || {};
+    h('Where the time went');
+    [['Retrieve + rerank', tm.retrieve_s], ['Model', tm.answer_s], ['Verify', tm.verify_s]].forEach(([n, v]) => { const r = rowEl(n, v == null ? '—' : v.toFixed(2) + ' s'); r.append(meter(tm.total_s ? (v || 0) / tm.total_s : 0)); box.append(r); });
+    box.append(rowEl('Total', tm.total_s == null ? '—' : tm.total_s.toFixed(2) + ' s'));
+  }
+}
+function questionLine() {
+  const c = T[ci], q = $('question'); q.replaceChildren();
+  if (si === 0 && c.removed_from_question.length) {
+    let rest = c.question;
+    c.removed_from_question.forEach((s) => { const i = rest.indexOf(s); if (i >= 0) { q.append(document.createTextNode(rest.slice(0, i)), el('span', {class: 'cut'}, s)); rest = rest.slice(i + s.length); } });
+    q.append(document.createTextNode(rest));
+  } else q.textContent = '“' + c.clean_question + '”';
+}
+function render() {
+  const s = STAGES[si];
+  $('snum').textContent = `Section ${si + 1} of ${STAGES.length}`;
+  $('stitle').textContent = s.title;
+  $('swhat').replaceChildren(...s.what.map((t) => el('p', {}, t)));
+  $('scode').replaceChildren(document.createTextNode('Code: '), el('b', {}, s.code));
+  $('step').textContent = `Stage ${si + 1} of ${STAGES.length}`;
+  [...$('cases').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === ci)));
+  questionLine(); runPanel(); picture();
+}
+function go(i) { si = Math.max(0, Math.min(STAGES.length - 1, i)); render(); }
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; $('play').setAttribute('aria-label', 'Play'); }
+function play() {
+  if (timer) return stop();
+  if (si === STAGES.length - 1) go(0);
+  $('play').textContent = 'Pause'; $('play').setAttribute('aria-label', 'Pause');
+  timer = setInterval(() => { if (si >= STAGES.length - 1) stop(); else go(si + 1); }, reduce.matches ? 4000 : 3200);
+}
+$('prev').addEventListener('click', () => { stop(); go(si - 1); });
+$('next').addEventListener('click', () => { stop(); go(si + 1); });
+$('play').addEventListener('click', play);
+document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { stop(); go(si + 1); } if (e.key === 'ArrowLeft') { stop(); go(si - 1); } });
+
+fetch('trace.json').then((r) => r.json()).then((data) => {
+  T = data;
+  T.forEach((c, i) => { const b = el('button', {'aria-pressed': 'false'}, LABELS[c.key] || c.label); b.addEventListener('click', () => { stop(); ci = i; built = -1; go(0); }); $('cases').append(b); });
+  const m = /^#(\d)-(\d)$/.exec(location.hash);
+  if (m) { ci = Math.min(T.length - 1, +m[1]); }
+  go(m ? +m[2] : 0);
+}).catch(() => { $('srun').replaceChildren(el('p', {class: 'wait'}, 'The recorded run could not be loaded.')); });
+}
+</script>
+</body>
+</html>
