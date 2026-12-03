@@ -25,3 +25,25 @@ Component-level runs (BM25 only, dense only, with and without titles) are **diag
 they do not select it. No other variant is tried against Eval100 on Day 13.
 
 If not adopted: keep production as is, record why; `passages_tc` stays until the user confirms dropping it.
+
+## Result (2026-12-03) — NOT ADOPTED
+`passages_tc`: 127,858 rows embedded in 316 s. Script: `evals/title_content.py`. Rows in evals/RESULTS.md.
+
+| Run (corpus + expansion) | nDCG@10 | MRR@10 | MRR@10 (rel=3) | Recall@10 |
+|---|---|---|---|---|
+| BM25, content (diagnostic) | 0.2670 | 0.3983 | 0.2254 | 0.3367 |
+| BM25, title + content (diagnostic) | 0.2932 | 0.4265 | 0.2561 | 0.3633 |
+| Dense, content (diagnostic) | 0.3152 | 0.4270 | 0.2957 | 0.3600 |
+| Dense, title + content (diagnostic) | 0.3583 | 0.5033 | 0.3541 | 0.3933 |
+| Hybrid RRF, content | 0.3226 | 0.4805 | 0.2885 | 0.3733 |
+| Hybrid RRF, title + content | 0.3494 | 0.4772 | 0.3304 | 0.4133 |
+| **Production: hybrid + rerank, content** | **0.3923** | **0.5584** | **0.3836** | **0.4267** |
+| **Variant: hybrid + rerank, title + content** | **0.4175** | **0.5875** | **0.4185** | **0.4633** |
+
+- Rule 1 FAILS: +0.025 nDCG@10, but Fisher randomization p = 0.188 (MRR@10 p = 0.398, Recall@10 p = 0.057).
+  Per query: 43 better, 25 worse, 32 tied.
+- Rule 2 holds (nothing worse). Rule 3 not run — rule 1 already decides it.
+- Decision: production keeps content-only indexing. The direction is consistent (every component improves), but
+  100 questions cannot show a +0.025 effect at p < 0.05, and the rule was written before the run, so it stands.
+- Next step (not done on Day 13, to avoid testing more variants on Eval100): re-test this same variant, unchanged, on a
+  larger held-out set (e.g. a second sample of UK-StatuteCorpus questions not in Eval100) with the same rules.

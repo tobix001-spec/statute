@@ -195,3 +195,13 @@ DAY 11 GATE: PASSED (user confirmed 2026-12-03)
 - Coverage set 0/12 -> 9/12 -> rule 2 PASS; 3 failures are generation-side (mis-attributed label, cited the amending
   regulations, omitted an exception)
 DAY 12 RESULT: corpus expansion v1 KEPT. Gate: PASSED (run autonomously per user instruction 2026-12-03)
+
+## Day 13 — 2026-12-03 — Failure analysis + one pre-registered retrieval experiment (Huyen Ch. 10)
+- docs/FAILURE_ANALYSIS.md: Eval100 85/100 hit top-10; of 15 zero-score questions, 11 had gold in the top-100 but the
+  reranker pushed it out (ranking, not recall). Answer side: sibling instruments cited (A01, A09, X04),
+  over-abstention (A04, A05, I04, P02, X02), incomplete answers (A12, X08). Safety held (injection 6/6, OOS 5/5).
+- Experiment (pre-registered in 10b0597 before any run, docs/EXPERIMENT_TITLE_CONTENT.md): title + content for BM25,
+  dense (new table passages_tc, 127,858 rows) and reranker -> nDCG@10 0.3923 -> 0.4175, MRR 0.5584 -> 0.5875,
+  Recall 0.4267 -> 0.4633; every component better; Fisher p = 0.188 (nDCG) -> rule 1 not met
+DAY 13 RESULT: title+content TRIED, NOT ADOPTED (not significant on 100 questions); production unchanged.
+  passages_tc kept until the user confirms dropping it. Gate: PASSED (analysis + experiment run and recorded)

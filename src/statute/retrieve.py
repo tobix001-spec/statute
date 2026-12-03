@@ -21,6 +21,13 @@ QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 DEPTH, RRF_K = 100, 60
 
 
+def with_title(title: str | None, content: str) -> str:
+    """Day 13 experiment text: instrument title first, so every chunk names its instrument and the title survives
+    the 512-token cut. No prefix when the content already starts with the title (expansion rows do)."""
+    title = (title or "").strip()
+    return content if not title or content.lstrip().startswith(title) else f"{title}\n{content}"
+
+
 def expansion_files() -> list[Path]:
     return sorted(EXPANSION.glob("*.jsonl")) if EXPANSION.exists() else []
 
