@@ -16,7 +16,7 @@ LOG_DIR = Path(os.environ.get("STATUTE_LOG_DIR", Path.home() / "statute-artifact
 
 
 def _git_commit() -> str:
-    """Short commit hash, plus '-dirty' if tracked files have uncommitted changes (Day 11: first log said 07c5bcd
+    """Short commit hash, plus '-dirty' if tracked files have uncommitted changes (Day 11: first log said 6e0bfb0
     although logs.py itself was not committed yet)."""
     repo = Path(__file__).resolve().parents[2]
     try:

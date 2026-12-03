@@ -7,7 +7,7 @@ Gate evidence:
 - ollama ps: qwen2.5:7b 4.8 GB, 100% GPU, ctx 4096 (Ollama 0.40.18 on Windows)
 - torch 2.15.0+cu132, torch.cuda.is_available() True, capability (12,0), GPU matmul OK
 - Docker 29.10.1 / Compose v5.8.1; pgvector/pgvector:pg17; CREATE EXTENSION vector -> 0.8.7
-- First commit 426be84
+- First commit b9df520
 Environment: uv 0.13.10; DB on 127.0.0.1:5432, creds in .env (gitignored)
 Moved (2026-12-01, user's choice): repo now in C:\Users\himal\OneDrive\Desktop\Project.
 - venv recreated at ~/.venvs/statute (torch 2.15.0+cu132, cuda True, numpy 2.5.4)
@@ -200,7 +200,7 @@ DAY 12 RESULT: corpus expansion v1 KEPT. Gate: PASSED (run autonomously per user
 - docs/FAILURE_ANALYSIS.md: Eval100 85/100 hit top-10; of 15 zero-score questions, 11 had gold in the top-100 but the
   reranker pushed it out (ranking, not recall). Answer side: sibling instruments cited (A01, A09, X04),
   over-abstention (A04, A05, I04, P02, X02), incomplete answers (A12, X08). Safety held (injection 6/6, OOS 5/5).
-- Experiment (pre-registered in 10b0597 before any run, docs/EXPERIMENT_TITLE_CONTENT.md): title + content for BM25,
+- Experiment (pre-registered in 5a7b152 before any run, docs/EXPERIMENT_TITLE_CONTENT.md): title + content for BM25,
   dense (new table passages_tc, 127,858 rows) and reranker -> nDCG@10 0.3923 -> 0.4175, MRR 0.5584 -> 0.5875,
   Recall 0.4267 -> 0.4633; every component better; Fisher p = 0.188 (nDCG) -> rule 1 not met
 DAY 13 RESULT: title+content TRIED, NOT ADOPTED (not significant on 100 questions); production unchanged.

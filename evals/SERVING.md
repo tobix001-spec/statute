@@ -42,7 +42,7 @@ Statute's default backend becomes vLLM only if ALL hold:
    the vLLM number includes the network hop, so the comparison is slightly unfavourable to vLLM)
 Otherwise Ollama stays the default and vLLM is recorded as "faster, not adopted" with the reason.
 
-### Result (2026-12-03, commit 56749a8 pipeline)
+### Result (2026-12-03, commit 4986068 pipeline)
 | Rule | Threshold | Ollama re-run (Day 9) | vLLM AWQ | Pass? |
 |---|---|---|---|---|
 | 1. Uncited first answers | ≤ 14.5% | 14.5% (9/62) | **4.8% (3/62)** | yes |

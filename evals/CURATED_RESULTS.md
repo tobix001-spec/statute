@@ -3,7 +3,7 @@
 Set: `data/curated/qa_v1.jsonl` + `qa_injection_v1.jsonl` (23 items; answerable items drafted by Claude from
 passages of instruments Eval100 never uses, verified by the user; `evals/check_curated.py`: 0 problems).
 Run: `evals/run_curated.py` (scores fixed before running). Answers: `evals/answers/curated_v1.jsonl`.
-Pipeline at commit d4e7dca + scorer fix (identical-text draft/made copies count as the expected source).
+Pipeline at commit eae6b81 + scorer fix (identical-text draft/made copies count as the expected source).
 
 | Kind | Automatic | Notes |
 |---|---|---|

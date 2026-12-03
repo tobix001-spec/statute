@@ -4,7 +4,7 @@ Agreed with the user on 2026-12-02, **before any training data was built or any 
 Fine-tuning is for form, not facts (Huyen Ch. 7): the goal is that the model's FIRST answer follows Statute's
 citation format, so fewer answers need repair/stripping (which cost latency and cause over-abstention).
 
-## Baseline (qwen2.5:7b via Ollama, prompt v1, pipeline at commit ca527ee)
+## Baseline (qwen2.5:7b via Ollama, prompt v1, pipeline at commit 10bcdfe)
 Measured by `evals/form_metrics.py` on 62 saved first answers (Day 7 dev 20 + Day 7 fresh 20 + curated 23,
 one without a first answer):
 | Metric | Baseline |
@@ -37,15 +37,15 @@ to produce first time what the checks currently produce after repair/strip.
 - Data: 400 seeds → 249 kept (also required: answer cites the seed's instrument) → **223** after dropping 25 examples
   whose retrieved context contained an Eval100/curated instrument (strict rule 8) and 1 answer starting mid-sentence.
   Only 4/249 (2%) had needed repair, 1 stripping: most kept answers were already-clean first answers.
-- Training (`scripts/train_qlora.py`, commit 9f94804): Qwen/Qwen2.5-7B-Instruct (snapshot a09a354), 4-bit NF4 + double
+- Training (`scripts/train_qlora.py`, commit 3ade3ea): Qwen/Qwen2.5-7B-Instruct (snapshot a09a354), 4-bit NF4 + double
   quant, LoRA r=16 α=32 dropout 0.05 all-linear, loss on the final answer only, lr 1e-4 cosine, warmup 5%, batch 1×8,
   2 epochs (52 steps), 201 train / 22 held out. Eval loss 0.107 → 0.0847 (step 50) → 0.0873 (end).
 - Serving: adapter merged into bf16 (W + 2·BA), converted with llama.cpp and quantised to **Q4_K_M** (same as baseline),
   imported as `statute-form-v1` with the baseline's TEMPLATE and SYSTEM. Known residual difference: our llama.cpp
   version vs the one Ollama used for `qwen2.5:7b`.
 
-## Results — same 63 questions, same pipeline (commit 1df6cd7), both models run 2026-12-02
-| Rule | Threshold | Baseline (pre-reg, ca527ee) | Baseline re-run | Fine-tune `statute-form-v1` | Pass? |
+## Results — same 63 questions, same pipeline (commit 3109f71), both models run 2026-12-02
+| Rule | Threshold | Baseline (pre-reg, 10bcdfe) | Baseline re-run | Fine-tune `statute-form-v1` | Pass? |
 |---|---|---|---|---|---|
 | 1. First answers with any uncited sentence | ≤ 7% | 14.5% (9/62) | 14.5% (9/62) | **9.7% (6/62)** | **NO** |
 | 2. No citation at all | ≤ 6.5% | 6.5% | 4.8% | 1.6% | yes |
