@@ -27,3 +27,12 @@ pgdata/
 # Local copies of the user's original files (kept on disk, not tracked)
 AGENTS.original.md
 MASTER_PROPMT.md
+
+# Personal / agent working files and regenerable data (kept on disk, not published)
+CLAUDE.md
+AGENTS.md
+prompts/MASTER_PROMPT.md
+.vscode/
+data/sft/
+# Word lock files
+~$*
