@@ -1,14 +1,17 @@
 """Build Statute's chat messages from versioned prompt files and call the local model."""
 from __future__ import annotations
 
-import json, os
+import json, os, time
 from pathlib import Path
 
 import httpx
 
 PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
 OLLAMA = "http://localhost:11434/api/chat"
-MODEL = os.environ.get("STATUTE_MODEL", "qwen2.5:7b")   # Day 9: STATUTE_MODEL=statute-form-v1 runs the fine-tune
+VLLM = "http://127.0.0.1:8100/v1/chat/completions"     # Day 10; port 8000 is unusable on this machine
+BACKEND = os.environ.get("STATUTE_BACKEND", "ollama")   # "ollama" (default) or "vllm"
+MODEL = os.environ.get("STATUTE_MODEL", "qwen2.5-7b-awq" if BACKEND == "vllm" else "qwen2.5:7b")
+# Day 9: STATUTE_MODEL=statute-form-v1 runs the fine-tune
 ABSTAIN = "No provision found."
 
 
@@ -39,6 +42,13 @@ def ask(messages: list[dict], model: str | None = None, num_ctx: int = 8192, max
     est_tokens = sum(len(m["content"]) for m in messages) // 3    # conservative: ~3 chars per token
     if est_tokens > num_ctx - max_answer:
         raise ValueError(f"prompt ~{est_tokens} tokens won't fit num_ctx={num_ctx}; send fewer passages")
+    if BACKEND == "vllm":                                         # OpenAI-compatible API (scripts/serve_vllm.sh)
+        t0 = time.perf_counter()
+        r = httpx.post(VLLM, timeout=300, json={
+            "model": model, "messages": messages, "temperature": 0, "max_tokens": max_answer}).json()
+        return {"answer": r["choices"][0]["message"]["content"], "prompt_tokens": r["usage"]["prompt_tokens"],
+                "answer_tokens": r["usage"]["completion_tokens"],
+                "seconds": time.perf_counter() - t0}             # client wall time (vLLM reports no duration)
     r = httpx.post(OLLAMA, timeout=300, json={
         "model": model, "messages": messages, "stream": False,
         "options": {"temperature": 0, "num_ctx": num_ctx, "num_predict": max_answer}}).json()

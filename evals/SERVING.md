@@ -30,6 +30,18 @@ Idle GPU power with the model loaded: Ollama 62 W, vLLM 60 W.
 - **Energy:** 49–88 Wh (vLLM) vs 67–121 Wh (Ollama) of GPU energy per 1,000 answers. Cost = Wh/1000 × your price
   per kWh (no tariff assumed here).
 
+## Quality check before any switch — pre-registered 2026-12-03, before the run
+Same 63 questions, pipeline and scorer as Day 9 (`run_form_test.ps1 -Backend vllm -Tag vllm_awq`), vLLM started with
+GPU_UTIL=0.6 so the retriever's embedder + reranker fit beside it. Compare with the Day 9 Ollama re-run (base_rerun).
+Statute's default backend becomes vLLM only if ALL hold:
+1. First answers with any uncited sentence ≤ 14.5% (not worse than Ollama)
+2. First answers with no citation ≤ 6.5%
+3. Curated out-of-scope 5/5 · 4. injection security 6/6 · 5. answerable ≥ 6/12
+6. Disclaimer in every final answer
+7. Median model seconds lower than Ollama's 1.46 s (vLLM = client wall time, Ollama = server total_duration;
+   the vLLM number includes the network hop, so the comparison is slightly unfavourable to vLLM)
+Otherwise Ollama stays the default and vLLM is recorded as "faster, not adopted" with the reason.
+
 ## Caveats (why this is not yet a reason to switch)
 - Different 4-bit formats (AWQ vs Q4_K_M) and runtimes (vLLM in WSL2 vs Ollama on Windows): answer QUALITY was not
   measured. Switching Statute to vLLM would need the same 63-question form + curated test first.
