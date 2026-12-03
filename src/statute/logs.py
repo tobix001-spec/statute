@@ -48,7 +48,18 @@ def log_request(res: dict, source: str = "cli") -> str:
         "uncited_final": len(res.get("final_checks", {}).get("uncited_sentences", [])),
         "timings": res.get("timings", {}),
     }
-    LOG_DIR.mkdir(parents=True, exist_ok=True)
-    with (LOG_DIR / f"requests-{now:%Y-%m-%d}.jsonl").open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    _append(f"requests-{now:%Y-%m-%d}.jsonl", record)
     return rid
+
+
+def log_feedback(request_id: str, rating: str, comment: str = "", source: str = "ui") -> None:
+    """User feedback on one answer, joined to its request record by request_id (rating: 'up' or 'down')."""
+    now = datetime.now(timezone.utc)
+    _append(f"feedback-{now:%Y-%m-%d}.jsonl", {"request_id": request_id, "time_utc": now.isoformat(timespec="seconds"),
+                                               "rating": rating, "comment": comment.strip()[:1000], "source": source})
+
+
+def _append(name: str, record: dict) -> None:
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    with (LOG_DIR / name).open("a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
