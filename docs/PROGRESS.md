@@ -150,6 +150,15 @@ Top finding: titles not indexed -> retrieval misses instrument-specific question
 DAY 9 RESULT: TRIED, NOT ADOPTED — keep qwen2.5:7b (pre-registered rule 1 not met). Gate (experiment run and recorded): PASSED
 Lesson: rejection-sampled data from the same model mostly re-teaches what it already does; the hard cases were filtered out
 
+## Day 10 — 2026-12-03 — Inference optimisation and serving (Huyen Ch. 9)
+- vLLM 0.34.0 in its own WSL venv (~/.venvs/vllm; pins torch 2.14.0+cu130, sm_120 ok); frozen list env/vllm-requirements.txt
+- Model Qwen/Qwen2.5-7B-Instruct-AWQ (5.6 GB); KV cache 44,032 tokens (0.75 of 12 GB); prefix caching on
+- Port 8000 unusable on this machine (TCP connect never completes, WSL or Windows; 8100 fine) -> vLLM on 8100
+- evals/bench_serving.py on 40 real Statute prompts, c=1/4/8 (evals/SERVING.md):
+  one user: vLLM latency p50 1.6 s vs Ollama 3.5 s (TTFT 0.70 vs 2.66 s; decode same ~8.5 ms/token)
+  8 users: vLLM 133 vs Ollama 103 tok/s, TTFT p50 0.94 vs 7.51 s (Ollama queues after 4); GPU energy 49 vs 68 Wh/1k answers
+- Not switched: answer quality under AWQ/vLLM not yet measured (needs the 63-question test)
+
 GitHub (2026-12-02): private repo tobix001-spec/statute created, origin set, NOT pushed yet.
   Cause: Git for Windows install is missing usr\bin\sh.exe + bash.exe -> credential helper "!gh auth git-credential"
   can't run -> silent exit 128. Fix (user, admin): winget install --id Git.Git -e --force, then git push -u origin main.

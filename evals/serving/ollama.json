@@ -1,0 +1,50 @@
+{
+  "server": "ollama",
+  "prompts": 40,
+  "max_tokens": 400,
+  "idle_watts": 61.778999999999996,
+  "runs": [
+    {
+      "concurrency": 1,
+      "wall_s": 143.8699742999961,
+      "output_tokens": 4535,
+      "throughput_tok_s": 31.52151810734092,
+      "ttft_p50": 2.6617101000010734,
+      "ttft_p90": 2.8032797999985632,
+      "tpot_p50_ms": 8.442855855858536,
+      "latency_p50": 3.5118776000017533,
+      "latency_p90": 4.194277299997339,
+      "vram_peak_mib": 6479.0,
+      "avg_watts": 120.65109433962265,
+      "wh_per_1k_answers": 120.54215167991609
+    },
+    {
+      "concurrency": 4,
+      "wall_s": 44.75081840000348,
+      "output_tokens": 4543,
+      "throughput_tok_s": 101.51769648976178,
+      "ttft_p50": 3.278419700000086,
+      "ttft_p90": 4.443895100004738,
+      "tpot_p50_ms": 8.447305839355819,
+      "latency_p50": 4.160457999998471,
+      "latency_p90": 6.290892800003348,
+      "vram_peak_mib": 6472.0,
+      "avg_watts": 214.69915662650604,
+      "wh_per_1k_answers": 66.72196506129636
+    },
+    {
+      "concurrency": 8,
+      "wall_s": 44.24224289999984,
+      "output_tokens": 4543,
+      "throughput_tok_s": 102.6846674629151,
+      "ttft_p50": 7.512993199998164,
+      "ttft_p90": 8.961103699999512,
+      "tpot_p50_ms": 8.43174077673008,
+      "latency_p50": 8.323648800003866,
+      "latency_p90": 10.176486500000465,
+      "vram_peak_mib": 6473.0,
+      "avg_watts": 219.90134146341464,
+      "wh_per_1k_answers": 67.56200391014025
+    }
+  ]
+}
