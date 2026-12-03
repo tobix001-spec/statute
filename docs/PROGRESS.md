@@ -182,3 +182,6 @@ Open questions: Antigravity WSL remote support; Ollama update 0.40.19 available
   (textContent only, links only to legislation.gov.uk, disclaimer always shown); input 3-1000 chars else HTTP 422
 - Checked live: answerable 1.9 s cited, out-of-scope -> "No provision found.", empty -> 422; tests 38 passing
 - Seen in first log: Budget Act question cites 4 near-identical Budget Acts (only [3] is the Act asked about) -> Day 13
+- Streamlit UI (src/statute/ui.py, 127.0.0.1:8501): chat, example questions, source cards (live-check badge,
+  provision text, link), abstain explanation, injection notice, server status, thumbs feedback -> feedback log
+DAY 11 GATE: PASSED (user confirmed 2026-12-03)

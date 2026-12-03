@@ -52,11 +52,17 @@ def log_request(res: dict, source: str = "cli") -> str:
     return rid
 
 
-def log_feedback(request_id: str, rating: str, comment: str = "", source: str = "ui") -> None:
-    """User feedback on one answer, joined to its request record by request_id (rating: 'up' or 'down')."""
+REASONS = ["Wrong or irrelevant law", "Missing part of the answer", "Should have answered (said no provision)",
+           "Citation does not support the claim", "Hard to understand", "Too slow"]
+
+
+def log_feedback(request_id: str, rating: str, comment: str = "", source: str = "ui", reasons: list[str] | None = None) -> None:
+    """User feedback on one answer, joined to its request record by request_id (rating: 'up' or 'down').
+    A thumbs-down may be followed by a second record with reasons/comment; the report keeps the latest per request."""
     now = datetime.now(timezone.utc)
     _append(f"feedback-{now:%Y-%m-%d}.jsonl", {"request_id": request_id, "time_utc": now.isoformat(timespec="seconds"),
-                                               "rating": rating, "comment": comment.strip()[:1000], "source": source})
+                                               "rating": rating, "reasons": [r for r in (reasons or []) if r in REASONS],
+                                               "comment": comment.strip()[:1000], "source": source})
 
 
 def _append(name: str, record: dict) -> None:

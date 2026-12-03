@@ -15,3 +15,10 @@ def test_log_request_appends_one_record(tmp_path, monkeypatch):
     assert len(lines) == 2 and rid1 != rid2
     assert lines[0]["cited"] == [{"chunk_id": "doc#b", "status": "verified"}]
     assert lines[1]["source"] == "web" and lines[0]["config"]["prompt_version"] == "v1"
+
+
+def test_log_feedback_keeps_only_known_reasons(tmp_path, monkeypatch):
+    monkeypatch.setattr(logs, "LOG_DIR", tmp_path)
+    logs.log_feedback("abc", "down", comment="  wrong year  ", reasons=["Too slow", "made-up reason"])
+    rec = json.loads(next(tmp_path.glob("feedback-*.jsonl")).read_text(encoding="utf-8"))
+    assert rec["request_id"] == "abc" and rec["reasons"] == ["Too slow"] and rec["comment"] == "wrong year"

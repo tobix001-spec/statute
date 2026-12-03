@@ -12,7 +12,7 @@ import streamlit as st
 
 from statute.checks import DISCLAIMER, LABEL
 from statute.guard import FLAG_NOTE
-from statute.logs import log_feedback, log_request
+from statute.logs import REASONS, log_feedback, log_request
 from statute.pipeline import ask_statute
 from statute.prompting import ABSTAIN, BACKEND, MODEL, OLLAMA, VLLM
 from statute.retrieve import Retriever
@@ -110,9 +110,23 @@ def feedback_widget(rid: str) -> None:
     def save():
         val = st.session_state.get(f"fb_{rid}")
         if val is not None:
-            log_feedback(rid, "up" if val == 1 else "down")
+            log_feedback(rid, "up" if val == 1 else "down", source="streamlit")
             st.toast("Thanks — your feedback was saved.", icon="✅")
+
+    def save_details():
+        log_feedback(rid, "down", comment=st.session_state.get(f"why_text_{rid}", ""), source="streamlit",
+                     reasons=st.session_state.get(f"why_{rid}") or [])
+        st.session_state[f"why_done_{rid}"] = True
+        st.toast("Thanks — that helps us fix it.", icon="✅")
+
     st.feedback("thumbs", key=f"fb_{rid}", on_change=save)
+    if st.session_state.get(f"fb_{rid}") == 0 and not st.session_state.get(f"why_done_{rid}"):
+        with st.container(border=True):                        # only after a thumbs-down, and only until sent
+            st.markdown("**What went wrong?** (optional)")
+            st.pills("Reasons", REASONS, selection_mode="multi", key=f"why_{rid}", label_visibility="collapsed")
+            st.text_input("Anything else?", key=f"why_text_{rid}", max_chars=500,
+                          placeholder="e.g. it cited the 2023 Act, I asked about 2024")
+            st.button("Send", key=f"why_send_{rid}", on_click=save_details)
 
 
 # ---------- sidebar: status, how it works, tips ----------
