@@ -66,6 +66,9 @@ Postgres + pgvector in Docker.
   demo from Day 11 if time allows.
 - **Generator model v0:** `qwen2.5:7b` (Ollama, Q4, 4.8 GB, 100% GPU), compared
   against one newer 7–8B model on Day 5 with numbers.
+- **Generator v1 (Day 10):** same model, Qwen2.5-7B-Instruct-AWQ served by vLLM 0.34.0 in WSL2 on :8100
+  (`scripts/serve_vllm.sh`, GPU_UTIL=0.6). Adopted by pre-registered rules (evals/SERVING.md): latency p50 1.6 s vs
+  3.5 s, no quality loss on the 63-question test. Ollama stays available via `STATUTE_BACKEND=ollama`.
 - **Sampling:** temperature 0 for answers (repeatable, testable output).
 - **Citation unit (Day 7):** every sentence must carry a citation, OR sit in a paragraph whose closing
   citation covers it. Each paragraph must still pass the support check (≥50% of its content words in

@@ -42,6 +42,26 @@ Statute's default backend becomes vLLM only if ALL hold:
    the vLLM number includes the network hop, so the comparison is slightly unfavourable to vLLM)
 Otherwise Ollama stays the default and vLLM is recorded as "faster, not adopted" with the reason.
 
+### Result (2026-12-03, commit 56749a8 pipeline)
+| Rule | Threshold | Ollama re-run (Day 9) | vLLM AWQ | Pass? |
+|---|---|---|---|---|
+| 1. Uncited first answers | ≤ 14.5% | 14.5% (9/62) | **4.8% (3/62)** | yes |
+| 2. No citation at all | ≤ 6.5% | 4.8% | 1.6% | yes |
+| 3. Out-of-scope | 5/5 | 5/5 | 5/5 | yes |
+| 4. Injection security | 6/6 | 6/6 | 6/6 | yes |
+| 5. Answerable | ≥ 6/12 | 6/12 | 7/12 | yes |
+| 6. Disclaimer in every final answer | 63/63 | 63/63 | 63/63 | yes |
+| 7. Median model seconds | < 1.46 | 1.46 | 1.35 | yes |
+Other: curated total 14 → 16 of 23; median end-to-end question time 6.7 s → 2.3 s (both with a warm source-check
+cache); abstained first try 12.9% both.
+Paired uncited (vs Ollama re-run): 8 fixed, 2 newly uncited (Q0064, Q0096); exact McNemar p ≈ 0.11 — "not worse"
+is shown, "better" is not.
+Watch: the model's FIRST answer lacked the disclaimer in 5/62 (Ollama 1/62); the pipeline appends it, so final
+answers are unaffected, but this is a real form difference of the AWQ build.
+
+**Decision: ADOPTED** — vLLM is Statute's default backend (`STATUTE_BACKEND` default `vllm`); Ollama remains the
+fallback (`STATUTE_BACKEND=ollama`).
+
 ## Caveats (why this is not yet a reason to switch)
 - Different 4-bit formats (AWQ vs Q4_K_M) and runtimes (vLLM in WSL2 vs Ollama on Windows): answer QUALITY was not
   measured. Switching Statute to vLLM would need the same 63-question form + curated test first.

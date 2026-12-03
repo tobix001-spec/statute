@@ -2,7 +2,7 @@
 #   .\scripts\run_form_test.ps1 -Model qwen2.5:7b      -Tag base_rerun
 #   .\scripts\run_form_test.ps1 -Model statute-form-v1 -Tag ft_v1
 #   .\scripts\run_form_test.ps1 -Model qwen2.5-7b-awq  -Tag vllm_awq -Backend vllm   (Day 10; vLLM on :8100)
-param([Parameter(Mandatory)][string]$Model, [Parameter(Mandatory)][string]$Tag, [string]$Backend = "ollama")
+param([Parameter(Mandatory)][string]$Model, [Parameter(Mandatory)][string]$Tag, [string]$Backend = "vllm")
 $py = "C:\Users\himal\.venvs\statute-win\Scripts\python.exe"
 $env:STATUTE_BACKEND = $Backend
 $env:STATUTE_MODEL = $Model

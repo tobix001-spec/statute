@@ -9,7 +9,7 @@ import httpx
 PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
 OLLAMA = "http://localhost:11434/api/chat"
 VLLM = "http://127.0.0.1:8100/v1/chat/completions"     # Day 10; port 8000 is unusable on this machine
-BACKEND = os.environ.get("STATUTE_BACKEND", "ollama")   # "ollama" (default) or "vllm"
+BACKEND = os.environ.get("STATUTE_BACKEND", "vllm")     # "vllm" (default since Day 10, evals/SERVING.md) or "ollama"
 MODEL = os.environ.get("STATUTE_MODEL", "qwen2.5-7b-awq" if BACKEND == "vllm" else "qwen2.5:7b")
 # Day 9: STATUTE_MODEL=statute-form-v1 runs the fine-tune
 ABSTAIN = "No provision found."

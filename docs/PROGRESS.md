@@ -157,7 +157,9 @@ Lesson: rejection-sampled data from the same model mostly re-teaches what it alr
 - evals/bench_serving.py on 40 real Statute prompts, c=1/4/8 (evals/SERVING.md):
   one user: vLLM latency p50 1.6 s vs Ollama 3.5 s (TTFT 0.70 vs 2.66 s; decode same ~8.5 ms/token)
   8 users: vLLM 133 vs Ollama 103 tok/s, TTFT p50 0.94 vs 7.51 s (Ollama queues after 4); GPU energy 49 vs 68 Wh/1k answers
-- Not switched: answer quality under AWQ/vLLM not yet measured (needs the 63-question test)
+- Quality check (pre-registered, 63 questions): uncited first answers 4.8% vs 14.5%, answerable 7/12, OOS 5/5,
+  injection security 6/6, final disclaimer 63/63, median model 1.35 s vs 1.46 s -> all rules pass
+DAY 10 RESULT: vLLM ADOPTED as default backend (STATUTE_BACKEND=vllm; Ollama fallback). Gate: PASSED pending user confirm
 
 GitHub (2026-12-02): private repo tobix001-spec/statute created, origin set, NOT pushed yet.
   Cause: Git for Windows install is missing usr\bin\sh.exe + bash.exe -> credential helper "!gh auth git-credential"
