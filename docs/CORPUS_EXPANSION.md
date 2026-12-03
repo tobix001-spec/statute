@@ -29,3 +29,18 @@ Rights Act 2025): answers cite the version date, and users must check commenceme
    provision text with the expected URL) — run before and after with the same pipeline and scorer. After: ≥ 8/12 pass
    (expected provision cited, required facts present, not abstained).
 Otherwise: remove the `ext:` rows and the expansion file, and record why.
+
+## Result (2026-12-03) — KEPT
+- Harness check: re-run without expansion reproduced 0.3950 / 0.5684 / 0.3836 / 0.4300 exactly.
+- Ingest: 3,062 passages (489 + 537 + 93 + 485 + 433 + 1,025); skipped 243 repealed, 15 prospective.
+  `passages` 124,796 → 127,858.
+- **Rule 1 — PASS.** Eval100 with expansion: nDCG@10 0.3923 (≥ 0.3850), MRR@10 0.5584, MRR(rel=3) 0.3836,
+  R@10 0.4267. Fisher randomization vs adopted: p = 0.559 (nDCG@10), 0.642 (MRR@10), 1.0 (Recall@10), all ≥ 0.05.
+  Top-10 lists changed for 24/100 queries; 6 `ext:` passages entered top-10 lists; per-query nDCG 2 better / 4 worse.
+- **Rule 2 — PASS.** Coverage set: before 0/12 (6 abstained, 6 cited other legislation) → after **9/12**.
+  Failures are all generation-side (retrieval found the right provision each time):
+  - X02: s.108 retrieved at P1, but the model cited s.94 (P7) for "two years"; support check dropped the line → abstained.
+  - X04: s.6 retrieved; model cited the Equality Act 2010 (Amendment) Regulations 2023 instead of the Act.
+  - X08: s.8 cited correctly, answer omitted the "just and equitable" dispensation exception (incomplete).
+- Decision: expansion v1 stays (rows `ext:*` in `passages`, `data/processed/expansion/acts_v1.jsonl`).
+  Files: `evals/answers/qa_expansion_v1_{before,after}.jsonl`, `evals/runs/*_exp_v1*.json`.

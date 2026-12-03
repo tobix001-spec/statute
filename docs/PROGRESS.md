@@ -185,3 +185,13 @@ Open questions: Antigravity WSL remote support; Ollama update 0.40.19 available
 - Streamlit UI (src/statute/ui.py, 127.0.0.1:8501): chat, example questions, source cards (live-check badge,
   provision text, link), abstain explanation, injection notice, server status, thumbs feedback -> feedback log
 DAY 11 GATE: PASSED (user confirmed 2026-12-03)
+
+## Day 12 — 2026-12-03 — User feedback and corpus growth (Huyen Ch. 10)
+- Streamlit thumbs-down reasons (6 fixed reasons + comment) -> feedback log; evals/feedback_report.py joins ratings
+  to request logs (first report: 3/10 rated, 1 thumbs-down on an out-of-scope question)
+- Feedback + Day 11 logs showed core older Acts missing (corpus is 2020-24 only). User chose 4 areas.
+- Corpus expansion v1 (docs/CORPUS_EXPANSION.md, rules pre-registered before loading): 6 Acts, 3,062 passages, ext:* rows
+- Eval100 with expansion 0.3923 nDCG@10 (adopted 0.3950), not significant (p 0.559 nDCG, 1.0 Recall) -> rule 1 PASS
+- Coverage set 0/12 -> 9/12 -> rule 2 PASS; 3 failures are generation-side (mis-attributed label, cited the amending
+  regulations, omitted an exception)
+DAY 12 RESULT: corpus expansion v1 KEPT. Gate: PASSED (run autonomously per user instruction 2026-12-03)
