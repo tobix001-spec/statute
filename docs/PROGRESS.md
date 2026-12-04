@@ -224,3 +224,11 @@ Streamlit / FastAPI / CLI; JSONL request + feedback logs.
 - Tried, not adopted (pre-registered rules not met): QLoRA form fine-tune (Day 9), title + content indexing (Day 13)
 Open for the user: push to GitHub (reinstall Git: winget install --id Git.Git -e --force, then git push -u origin main);
 confirm or refuse deletions: ~/statute, ~/probe, AGENTS.original.md, MASTER_PROPMT.md, table passages_tc.
+
+## Day 15 (2026-12-04) - Qwen3.6-35B-A3B on colibri: NOT ADOPTED
+- Pre-registered in docs/EXPERIMENT_QWEN36_COLIBRI.md (commit cbad4c0) before any run. Baseline re-run on today's
+  pipeline: 25/35 curated+coverage, 6.5% uncited, median model 1.27 s.
+- colibri (CUDA, --gpu 0 --vram 9, ~40% of experts in VRAM): 15.8 s warm per answer, 160-300+ s per test item;
+  requests timed out while reading the ~3k-token prompt. Rules 7 and 8 fail; quality not measured. vLLM stays default.
+- New: STATUTE_LLM_URL (any OpenAI-compatible server), evals/compare_backends.py, scripts/serve_colibri.ps1.
+

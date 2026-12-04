@@ -46,5 +46,36 @@ more than 1 between the two runs, the result is marked unreliable (colibrì docu
 - Different 4-bit formats and runtimes (AWQ on vLLM vs colibrì int4): the comparison is of the whole served system.
 - Qwen3.6's chat template and colibrì's API are new to this project; any format problems count against the candidate.
 
-## Result
-(not run yet)
+## Result (2026-12-04) — NOT ADOPTED (rules 7 and 8 fail; run stopped early)
+
+**Baseline re-run** (`vllm_awq_d15`, `python evals/compare_backends.py vllm_awq_d15 vllm_awq_d15`): uncited first
+answers 6.5% · no citation 1.6% · curated 16/23 + coverage 9/12 = **25/35** · injection security 6/6 · out-of-scope 5/5 ·
+disclaimer 75/75 · median model 1.27 s · median end-to-end 2.10 s.
+
+**Candidate setup** (`scripts/serve_colibri.ps1`): colibrì v2.3.0 CUDA build, model files SHA-256-verified (42/42).
+Without `--gpu` colibrì ran CPU-only, so the server was started with `--gpu 0 --vram 9` (a 9 GB expert budget, leaving
+room for the retriever): 4,093 of 10,240 experts (~40%) in VRAM, the rest in RAM; GPU 9.7 GB used.
+
+**What happened**
+- One real question through the full pipeline (Equality Act s.13): correct, cited and verified answer, but
+  **266 s** model time cold and **15.8 s** warm (19.4 s end-to-end), vs 1.27 s for the baseline.
+- Test run: the first item (Q0004) took 161.8 s; the next requests hit Statute's 300 s HTTP timeout. colibrì's log
+  shows the client leaving "while the engine was reading the prompt": reading Statute's ~3k-token prompt (system +
+  few-shot + 8 passages) spends ~92 s on routed experts on the CPU, because ~60% of experts are not in VRAM.
+  Decode itself was ~36 ms/token (~28 tok/s), in line with colibrì's published 8 GB-card numbers.
+- During the run VRAM was full (11.8 / 12.2 GB) and 4.1 GB RAM free. The run was stopped after ~20 minutes with 1 of 75
+  items answered; no answer files were written.
+
+| Rule | Result |
+|---|---|
+| 1–6 (form, safety, quality) | **not measured** — the run could not complete |
+| 7 median model ≤ 3.0 s, total ≤ 5.0 s | **FAIL** — 15.8 s warm best case, 160–300+ s per test item |
+| 8 whole test without errors | **FAIL** — requests timed out and were cancelled |
+
+**Decision: NOT ADOPTED.** vLLM + Qwen2.5-7B-AWQ stays Statute's default. The quality question (does a 35B MoE cite
+better?) is still open: the one answer seen was good, but one answer is not evidence.
+
+**Why, and what would change it.** The bottleneck is prompt reading (prefill) with most experts off the GPU; colibrì's
+fast published numbers (~105 tok/s) are on a 24 GB card that holds all experts. On this 12 GB PC the options are:
+(a) a quality-only overnight run with a longer client timeout (answers quality, not speed); (b) shorter prompts
+(fewer few-shot examples / passages) to cut prefill; (c) a 24 GB+ GPU; (d) a dense model that fits fully in VRAM.
