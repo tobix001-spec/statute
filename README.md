@@ -1,5 +1,7 @@
 # Statute
 
+[![tests](https://github.com/tobix001-spec/statute/actions/workflows/tests.yml/badge.svg)](https://github.com/tobix001-spec/statute/actions/workflows/tests.yml)
+
 A cited RAG assistant for UK legislation, built and run on one workstation (RTX 5070, 12 GB). Answers come only
 from legislation text, and every claim cites a provision: Act or instrument, section, version date and
 legislation.gov.uk URL. If nothing in the collection supports an answer, it says **"No provision found."**

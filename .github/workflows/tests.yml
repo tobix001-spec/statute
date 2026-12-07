@@ -1,0 +1,35 @@
+# CI: run the offline test suite (42 tests, no GPU, database, LLM or internet needed) on every push and pull request.
+# Dependencies come from uv.lock (same pinned versions as the local venvs), except torch: the lock pins a CUDA 13.2
+# build for the RTX 5070, so CI installs the same torch version as a CPU-only wheel instead of several GB of CUDA.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned dependencies (CPU torch)
+        run: |
+          uv venv
+          uv export --frozen --no-default-groups --group retrieval --group web --group dev \
+            --no-hashes --no-emit-project --no-header --no-annotate -o requirements-ci.txt
+          grep -Ev '^(torch|triton|nvidia-|cuda-)' requirements-ci.txt > requirements-ci-cpu.txt
+          uv pip install "torch==2.15.0" --index-url https://download.pytorch.org/whl/cpu
+          uv pip install -r requirements-ci-cpu.txt
+
+      - name: Run tests
+        run: uv run --no-sync pytest -q
